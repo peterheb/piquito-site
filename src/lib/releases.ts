@@ -8,6 +8,17 @@ export type Release = { version: string; date: string; notes: string[] };
 
 export const RELEASES: Release[] = [
   {
+    version: "0.9.9",
+    date: "December 9, 2026",
+    notes: [
+      "Speakers are recognized across recordings: name someone once and their name appears in the next transcript. Voices never leave your computer.",
+      "Parakeet Ultra, a more accurate Multilingual model, in Manage models.",
+      "Better speaker results when someone speaks only briefly; a voice too brief to tell apart is shown as Other.",
+      "Linux and Windows: transcription runs on the GPU where it is faster.",
+      "pktito-cli: --cpu, --gpu and --npu choose where it runs; -f is gone (--json, --srt and the like remain).",
+    ],
+  },
+  {
     version: "0.9.8",
     date: "November 22, 2026",
     notes: [
