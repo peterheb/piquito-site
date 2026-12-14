@@ -1,4 +1,4 @@
-// pktito.net: the pages from dist/ (npm run build), the
+// piquito.net: the pages from dist/ (npm run build), the
 // installers from R2 by way of worker.js. See README.md.
 {
   "name": "piquito-net",

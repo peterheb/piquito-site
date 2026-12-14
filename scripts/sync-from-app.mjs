@@ -1,5 +1,5 @@
-// The design system's files and the app's pictures, copied from a pktito-app
-// checkout beside this one (or the path in PKTITO_APP) into this repo, where
+// The design system's files and the app's pictures, copied from a checkout of the
+// app (github.com/peterheb/piquito) beside this one (or the path in PIQUITO_APP) into this repo, where
 // they are committed: the site builds without the app's repo. Run it after
 // the design system or the screenshots change.
 //
@@ -7,9 +7,9 @@
 import { cpSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-const app = resolve(process.env.PKTITO_APP ?? "../pktito-app");
+const app = resolve(process.env.PIQUITO_APP ?? "../piquito");
 if (!existsSync(join(app, "design/tokens.json"))) {
-  console.error(`no pktito-app at ${app}: set PKTITO_APP`);
+  console.error(`no Piquito app at ${app}: set PIQUITO_APP`);
   process.exit(2);
 }
 const copy = (from, to) => {
@@ -29,4 +29,5 @@ copy("ui/mascot.js", "public/mascot/mascot.js");
 copy("ui/mascot-model.js", "public/mascot/mascot-model.js");
 mkdirSync("public/screenshots", { recursive: true });
 for (const f of readdirSync(join(app, "design/screenshots")))
-  if (f.endsWith(".png")) copy(`design/screenshots/${f}`, `public/screenshots/${f}`);
+  if (f.endsWith(".png"))
+    copy(`design/screenshots/${f}`, `public/screenshots/${f}`);
