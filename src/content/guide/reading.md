@@ -18,6 +18,8 @@ On a phone, tap a line's timestamp to play from there.
 
 Press **Ctrl+F** (**⌘F** on a Mac) to find a word or phrase. Matches appear on the waveform, and the arrows step through them. Toggle **Only matches** to hide every other line.
 
+![Find with Bunbury typed: match 2 of 22, the arrows, Only matches beside the field, ticks on the waveform where it's said, and the word highlighted in the lines below.](/shots/find-light.webp)
+
 To search only what one person said, select a speaker from the speaker legend. See [Speakers](/guide/speakers).
 
 ## Copying

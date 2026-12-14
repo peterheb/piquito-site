@@ -41,6 +41,8 @@ Error counts were calculated using an internal set of everyday recordings in eac
 
 Each model shows up to five dots per language, comparing models **within that language**:
 
+![Setup's All models list for English: Cohere nano with five dots and the Recommended tag, its details open; Cohere 2B with five dots; Parakeet Ultra with four; Parakeet v2 with three.](/shots/models-light.webp)
+
 | Dots  | Errors, compared with the most accurate model for that language |
 | ----- | --------------------------------------------------------------- |
 | ●●●●● | within 1 more word wrong in 100                                 |

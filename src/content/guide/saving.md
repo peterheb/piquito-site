@@ -9,12 +9,14 @@ order: 6
 | Choose                    | Format  | Good for                                           |
 | ------------------------- | ------- | -------------------------------------------------- |
 | Text                      | `.txt`  | Notes, email, anything that takes plain text       |
-| Markdown                  | `.md`   | Notes apps and documents that keep headings        |
 | Subtitles                 | `.srt`  | Video editors and media players                    |
 | Podcast and web subtitles | `.vtt`  | Web video and podcast players                      |
-| JSON                      | `.json` | Scripts and automation: every word with its timing |
+| Markdown                  | `.md`   | Notes apps and documents that keep headings        |
+| JSON with word timings    | `.json` | Scripts and automation: every word with its timing |
 
-Press **Ctrl+S** to save as text and **Ctrl+Shift+S** for subtitles (**⌘S** and **⌘⇧S** on a Mac). Toggle **Timestamps in .txt and .md** at the bottom of the Save menu to include each line's start time.
+Press **Ctrl+S** to save as text and **Ctrl+Shift+S** for subtitles (**⌘S** and **⌘⇧S** on a Mac). At the bottom of the **Save as** menu, **Save next to the original** (on at first) puts the file beside the recording without asking where, and **Timestamps in .txt and .md** adds each line's start time.
+
+![The Save as menu: Text, Subtitles, Podcast and web subtitles, Markdown and JSON with word timings, each with its file name, then Save next to the original, checked, and Timestamps in .txt and .md.](/shots/save-light.webp)
 
 On a phone, tap **Share** to send the transcript to another app in any of these formats.
 

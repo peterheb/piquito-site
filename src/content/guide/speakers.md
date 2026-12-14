@@ -12,13 +12,15 @@ Turn on **Speakers** on the start screen before you transcribe. Transcribing tak
 
 The speaker models are a separate ~109 MB download, which Piquito downloads alongside your first speech model. Speakers start as Speaker 1, Speaker 2, and so on, in the order they first speak.
 
-For transcripts made without speaker detection, choose **Find the speakers** in the Speakers menu to add speaker labels to a finished transcript.
+To add speakers to a transcript made without them, click **Speakers** at the top of the transcript.
 
 ## Naming a speaker
 
-Click a speaker's name, then choose **Rename**. The new name updates everywhere they speak.
+Click the name on any of their turns and choose **Rename Jack…** (the menu uses their current name), or click the pencil beside the name in the **Speakers** menu. The new name updates everywhere they speak.
 
-If a line was assigned to the wrong person, reassign it to the right speaker—or choose **New speaker**. **Undo** reverses the change.
+If a turn went to the wrong person, click the name on it and choose the right one under **Who's speaking**, or choose **New speaker**. **Undo** reverses the change.
+
+![The menu from Jack's name on a turn: Who's speaking, with each speaker of the play as a choice and Jack chosen, then Rename Jack… and New speaker.](/shots/speakers-light.webp)
 
 ## Recognizing voices next time
 

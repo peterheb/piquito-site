@@ -16,6 +16,8 @@ Every speech model occasionally misses a stretch of audio, drops words, or gets 
 
 Piquito retries rough patches once on its own; a mark means it still wasn't satisfied.
 
+![A mark between two lines of a transcript: No words for 0:09 of speech, with Try another model… beside it.](/shots/marker-light.webp)
+
 ## Fixing a passage
 
 1. Choose **Try another model…** on the mark.
@@ -23,6 +25,8 @@ Piquito retries rough patches once on its own; a mark means it still wasn't sati
 3. Choose **Transcribe**.
 
 Only that passage changes. The previous version is saved under **Earlier versions**, so you can switch back anytime.
+
+![The Transcribe again dialog for the passage 6:53–7:03: Language English, This passage or Whole recording, Cohere nano and Cohere 2B with their dots, and Cancel and Transcribe.](/shots/again-light.webp)
 
 ## Redoing the whole recording
 

@@ -16,6 +16,8 @@ On first launch, Piquito starts with your system language. Choose **Change** to 
 
 Piquito recommends one speech model for your languages and hardware, and explains why. Choose **Download**. This also downloads the speaker models (109 MB) so Piquito can tell voices apart.
 
+![Piquito's setup on a Mac: Your languages: English, with Change; Recommended and All models; the recommended model, Cohere nano, 472 MB, which covers English and 13 more languages; and Download · 472 MB, plus the speaker models, 109 MB.](/shots/setup-light.webp)
+
 Want to see the other options first? Switch to **All models**. If you already have a model file, choose **All models**, then **Open a model file…**.
 
 [How the recommendation works →](/guide/choosing-a-model)
@@ -23,6 +25,8 @@ Want to see the other options first? Switch to **All models**. If you already ha
 ## 4. Transcribe
 
 On a computer, drop audio or video files onto the window, or click **Choose files…**. On a phone, tap **Choose a file…**, or share a recording to Piquito from another app.
+
+![The start screen on a Mac: the Speakers switch and the model menu at the top, a drop area with Choose files…, and three files under Recent.](/shots/start-light.webp)
 
 The transcript fills in as Piquito works. Drop several files and it transcribes them one after another. Finished transcripts stay on the start screen under **Recent**.
 
