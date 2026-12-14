@@ -6,6 +6,7 @@
 // 1200 px for a column of 600.
 import Base from "../layouts/Base.astro";
 import { APPSTORE, MSSTORE, PLAY } from "../lib/site";
+import Flight from "../components/Flight.astro";
 const who = "The transcript of The Importance of Being Earnest, act 1, each line with its speaker’s name and color, the recording playing at Lane’s line.";
 const follow = "Only Jack’s lines, 127 of them, with the rest of the transcript set aside.";
 ---
@@ -51,7 +52,7 @@ const follow = "Only Jack’s lines, 127 of them, with the rest of the transcrip
     </section>
 
     <section class="band" aria-labelledby="people">
-      <div class="wrap sect">
+      <div class="wrap sect has-flight">
         <div class="sect-head stack-16">
           <h2 class="lead" id="people">Made for regular people</h2>
           <p class="intro">Running local speech recognition usually starts with homework: which model, which size, which quantization—and will it even run on this machine?</p>
@@ -60,6 +61,7 @@ const follow = "Only Jack’s lines, 127 of them, with the rest of the transcrip
           <p>Tell Piquito which languages you speak, and it recommends the best starting model for your device. You can always try others on your own recordings later, and nothing downloads without your say-so.</p>
           <a class="pk-link" href="/guide/choosing-a-model">How Piquito picks a model →</a>
         </div>
+        <Flight variant="loop" class="flight-people" />
       </div>
     </section>
 

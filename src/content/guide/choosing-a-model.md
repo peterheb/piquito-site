@@ -65,8 +65,37 @@ You don't have to download models through Piquito. To use a `.pkf` file you alre
 
 ## Languages
 
-**Cohere Transcribe 2 nano and 2B (14):** Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish, Vietnamese.
+| Language   | Cohere Transcribe 2<br>nano and 2B | Parakeet<br>v3 and Ultra |
+| ---------- | :--------------------------------: | :----------------------: |
+| Arabic     |                 ✓                  |            –             |
+| Bulgarian  |                 –                  |            ✓             |
+| Chinese    |                 ✓                  |            –             |
+| Croatian   |                 –                  |            ✓             |
+| Czech      |                 –                  |            ✓             |
+| Danish     |                 –                  |            ✓             |
+| Dutch      |                 ✓                  |            ✓             |
+| English    |                 ✓                  |            ✓             |
+| Estonian   |                 –                  |            ✓             |
+| Finnish    |                 –                  |            ✓             |
+| French     |                 ✓                  |            ✓             |
+| German     |                 ✓                  |            ✓             |
+| Greek      |                 ✓                  |            –             |
+| Hungarian  |                 –                  |            ✓             |
+| Italian    |                 ✓                  |            ✓             |
+| Japanese   |                 ✓                  |            –             |
+| Korean     |                 ✓                  |            –             |
+| Latvian    |                 –                  |            ✓             |
+| Lithuanian |                 –                  |            ✓             |
+| Maltese    |                 –                  |            ✓             |
+| Polish     |                 ✓                  |            ✓             |
+| Portuguese |                 ✓                  |            ✓             |
+| Romanian   |                 –                  |            ✓             |
+| Russian    |                 –                  |            ✓             |
+| Slovak     |                 –                  |            ✓             |
+| Slovenian  |                 –                  |            ✓             |
+| Spanish    |                 ✓                  |            ✓             |
+| Swedish    |                 –                  |            ✓             |
+| Ukrainian  |                 –                  |            ✓             |
+| Vietnamese |                 ✓                  |            –             |
 
-**Parakeet Ultra (24):** Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Hungarian, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish, Ukrainian. It also transcribes Greek, though Cohere's models make far fewer errors there.
-
-**Parakeet v2:** English.
+Parakeet v2 transcribes English only. Parakeet v3 and Ultra also transcribe Greek, but they get about a third of its words wrong where Cohere's models get under one in ten, so Piquito offers only Cohere's models for Greek.

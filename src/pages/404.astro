@@ -1,4 +1,7 @@
 ---
 import Page from "../layouts/Page.astro";
+import Flight from "../components/Flight.astro";
 ---
-<Page title="Not found · Piquito" description="Nothing lives at this address on piquito.net." heading="Not found." lede={`Nothing lives at this address. <a class="pk-link" href="/">piquito.net <span class="pk-arrow" aria-hidden="true">&rarr;</span></a>`} />
+<Page title="Not found · Piquito" description="Nothing lives at this address on piquito.net." heading="Not found." lede={`Nothing lives at this address. <a class="pk-link" href="/">piquito.net <span class="pk-arrow" aria-hidden="true">&rarr;</span></a>`}>
+  <Flight slot="aside" variant="away" class="flight-away" />
+</Page>

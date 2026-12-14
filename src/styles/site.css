@@ -272,6 +272,80 @@ h2.lead {
 .intro {
   color: var(--ink-muted);
 }
+
+/* the budgie in flight (components/Flight.astro), in the theme's own inks:
+   its blue the plume's, its beak the beak's, its face lit by the ground it
+   flies over (--flight-ground, the surface in a head band) */
+.flight {
+  --flight-ground: var(--ground);
+  display: block;
+  overflow: visible;
+}
+.flight-trail {
+  stroke: var(--ink-muted);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 5 7;
+  opacity: 0.6;
+}
+.flight-bird :is(path, ellipse) {
+  stroke: var(--ink);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.flight-bird .fill {
+  fill: color-mix(in srgb, var(--plume) 38%, var(--flight-ground));
+}
+.flight-bird .wing {
+  fill: color-mix(in srgb, var(--plume) 12%, var(--flight-ground));
+}
+.flight-bird .fine {
+  stroke-width: 0.9;
+  opacity: 0.55;
+}
+.flight-bird .beak {
+  fill: var(--beak);
+  stroke-width: 1.1;
+}
+.flight-bird .feet {
+  stroke-width: 1.1;
+}
+.flight-bird .eye {
+  fill: var(--ink);
+}
+.flight-bird .glint {
+  fill: var(--flight-ground);
+}
+.flight-bird .cheek {
+  fill: var(--plume-press);
+  stroke: none;
+}
+/* the home page's: in the open column beside "Made for regular people",
+   whose words keep to 46em; where that column is narrower than about 300
+   px (under 1180 wide) the bird stays home */
+.sect.has-flight {
+  position: relative;
+}
+.flight-people {
+  position: absolute;
+  right: max(var(--margin-page), env(safe-area-inset-right, 0px));
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(
+    520px,
+    calc(100% - 46em - 2 * var(--margin-page) - var(--space-6))
+  );
+}
+/* the 404's, in the head band's aside */
+.page-head .flight {
+  --flight-ground: var(--surface);
+}
+.flight-away {
+  width: 100%;
+  max-width: 400px;
+  justify-self: end;
+}
 .split {
   display: grid;
   grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
@@ -310,6 +384,33 @@ h2.lead {
     display: none;
   }
   .frame .dark {
+    display: block;
+  }
+}
+
+/* a Guide page's screenshot (lib/prose.ts): the window as the home page
+   frames it, quieter, at most its own size and the column's width */
+.prose .shot {
+  margin: var(--space-4) 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--sunk);
+  box-shadow: 0 8px 24px rgba(16, 27, 51, 0.1);
+  background: var(--ground);
+}
+.prose .shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.prose .shot .dark {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  .prose .shot .light {
+    display: none;
+  }
+  .prose .shot .dark {
     display: block;
   }
 }
@@ -689,6 +790,32 @@ h2.lead {
 .prose td code {
   white-space: nowrap;
 }
+/* a table of marks (lib/prose.ts): a heading breaks only where it was
+   written to, a ✓ is bold ink and a – the muted ink, so the eye finds a
+   row's yes at a glance */
+.prose table.marks th {
+  white-space: nowrap;
+}
+.prose table.marks .yes {
+  font-weight: 700;
+}
+.prose table.marks .no {
+  color: var(--ink-muted);
+}
+@media (max-width: 420px) {
+  .prose table.marks :is(th, td) {
+    padding-inline: 8px;
+  }
+}
+/* words for a screen reader alone */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 /* a table whose last row is unstriped ends at its words, as text does, so
    the band under it is the same 24 as under a striped last row */
 .prose tbody tr:last-child:nth-child(odd) > * {
@@ -979,6 +1106,9 @@ h2.lead {
 
 /* ---------------------------------------------------------- narrower -- */
 @media (max-width: 1180px) {
+  .flight-people {
+    display: none;
+  }
   .docs {
     grid-template-columns: 220px minmax(0, 1fr);
   }
