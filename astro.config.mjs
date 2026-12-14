@@ -1,11 +1,11 @@
-// pktito.net, built to dist/ for the Worker (worker.js, wrangler.jsonc).
+// piquito.net, built to dist/ for the Worker (worker.js, wrangler.jsonc).
 // Pages are files (docs/models.html), which the Worker's assets serve at
 // /docs/models; /models, the old page, goes to the docs' Models page, and
 // each section's address to its first page.
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://pktito.net",
+  site: "https://piquito.net",
   trailingSlash: "never",
   build: { format: "file" },
   redirects: {

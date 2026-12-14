@@ -13,6 +13,9 @@ const { title, description, current = "" } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <!-- piquito.net's address for the page, which pktito.net, the old name
+         that serves the same files, points search engines to -->
+    {!Astro.url.pathname.startsWith("/404") && <link rel="canonical" href={new URL(Astro.url.pathname.replace(/(index)?\.html$/, ""), Astro.site)} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <!-- the first screen's three Archivo weights, fetched with the page
          rather than after tokens.css names them: without this the text

@@ -5,12 +5,12 @@ import { GITHUB } from "../lib/site";
 // the app's About > Privacy (pktito-app, ui/locales/en.json, privacy.*) says
 // the same of the app; the two change together, and keep the date
 ---
-<Base title="Privacy · pktito" description="What pktito sends where: the app transcribes on your computer or phone, and a model download and this site are the only things that reach the internet.">
+<Base title="Privacy · Piquito" description="What Piquito sends where: the app transcribes on your computer or phone, and a model download and this site are the only things that reach the internet.">
   <main class="wrap">
     <section class="page-head">
       <h1 class="display">Privacy</h1>
-      <p class="measure">pktito is local transcription software: it turns speech into text on your computer or phone. Your media files are not uploaded to cloud servers, and the app has no accounts, ads or tracking. This page says what does reach the internet, and what happens to it.</p>
-      <p class="measure legal-date">Last updated November 1, 2026</p>
+      <p class="measure">Piquito is local transcription software: it turns speech into text on your computer or phone. Your media files are not uploaded to cloud servers, and the app has no accounts, ads or tracking. This page says what does reach the internet, and what happens to it.</p>
+      <p class="measure legal-date">Last updated December 14, 2026</p>
     </section>
     <section class="part">
       <h2 class="lead">Downloading a model</h2>
@@ -19,21 +19,26 @@ import { GITHUB } from "../lib/site";
     </section>
     <section class="part">
       <h2 class="lead">This website</h2>
-      <p class="measure">pktito.net sets no cookies and runs no analytics. Cloudflare serves it, and like any web host it handles your IP address and browser details to deliver the pages and protect the site from abuse. When an installer download starts, the site adds one to that file’s count for the day. It keeps nothing else: no addresses, nothing that tells one visitor from another.</p>
+      <p class="measure">piquito.net sets no cookies and runs no analytics; pktito.net, its old name, sends you here. Cloudflare serves it, and like any web host it handles your IP address and browser details to deliver the pages and protect the site from abuse. When an installer download starts, the site adds one to that file’s count for the day. It keeps nothing else: no addresses, nothing that tells one visitor from another.</p>
     </section>
     <section class="part">
       <h2 class="lead">Links</h2>
       <p class="measure">Links in the app and on this site go to other sites, such as GitHub and Hugging Face. Their own privacy policies apply there.</p>
     </section>
     <section class="part">
+      <h2 class="lead">Your files</h2>
+      <p class="measure">On a phone or tablet, Piquito can’t look through your recordings, photos or other files, because it never asks for access to your storage or your photo library. On every system it reads only a file you pick, open with it or share to it, and saves only where you choose. A transcript you share goes to the app you pick.</p>
+    </section>
+    <section class="part">
       <h2 class="lead">Your data</h2>
-      <p class="measure">Everything the app keeps is on your computer, in its data folder: your settings, the models and the recent transcripts. Clearing the recent list deletes its transcripts. Uninstalling pktito leaves its data folder for you to delete. pktito from the Microsoft Store keeps its settings, models and recent transcripts with the app instead, and uninstalling it deletes them, unless pktito’s installer had already made a data folder on the computer: then the Store’s copy uses that folder, and uninstalling leaves it.</p>
-      <p class="measure">On Android, uninstalling the app deletes its settings, its models and its recent transcripts from the device. It opens only the recordings you choose, open with it or share to it, saves only where you choose, and asks for no access to your storage. A transcript you share goes to the app you pick.</p>
+      <p class="measure">Everything the app keeps is on your computer or phone: your settings, the models and the recent transcripts. Clearing the recent list deletes its transcripts.</p>
+      <p class="measure">To recognize the speakers you name, Piquito keeps a short clip of each one on your computer or phone, and never sends them anywhere. You can turn this off, or forget them, in Saved speakers.</p>
+      <p class="measure">On a computer, uninstalling Piquito leaves its data folder for you to delete. Piquito from the Microsoft Store keeps its settings, models and recent transcripts with the app instead, and uninstalling it deletes them, unless Piquito’s installer had already made a data folder on the computer: then the Store’s copy uses that folder, and uninstalling leaves it. On a phone or tablet, uninstalling the app deletes everything it kept.</p>
       <p class="measure">We hold nothing about you to look up, correct or delete.</p>
     </section>
     <section class="part">
       <h2 class="lead">Changes and questions</h2>
-      <p class="measure">If this policy changes, this page changes with it, under a new date, and the app’s copy comes with its next update. Ask questions by email, at <a class="pk-link" id="ask-mail" data-user="peter.hebert" data-domain="pktito.net">peter.hebert at pktito.net</a>, or <Arrow href={`${GITHUB}/issues`}>on GitHub</Arrow></p>
+      <p class="measure">If this policy changes, this page changes with it, under a new date, and the app’s copy comes with its next update. Ask questions by email, at <a class="pk-link" id="ask-mail" data-user="privacy" data-domain="piquito.net">privacy at piquito.net</a>, or <Arrow href={`${GITHUB}/issues`}>on GitHub</Arrow></p>
     </section>
   </main>
   <script is:inline>

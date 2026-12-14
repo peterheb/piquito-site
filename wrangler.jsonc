@@ -24,5 +24,10 @@
       "migrations_dir": "migrations",
     },
   ],
-  "routes": [{ "pattern": "pktito.net", "custom_domain": true }],
+  // piquito.net is the site's name; pktito.net, its old one, serves the same
+  // files, since shipped apps, READMEs and package manifests link to it
+  "routes": [
+    { "pattern": "piquito.net", "custom_domain": true },
+    { "pattern": "pktito.net", "custom_domain": true },
+  ],
 }

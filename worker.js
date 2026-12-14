@@ -1,4 +1,4 @@
-/* pktito.net. The pages and their files are the static assets Astro
+/* piquito.net, and pktito.net, its old name. The pages and their files are the static assets Astro
    builds into dist/ (npm run build), which Cloudflare serves before this runs; what
    reaches it is everything else, and of that it answers the installers,
    from the R2 bucket bound as RELEASES:
