@@ -24,7 +24,7 @@ export async function GET() {
   out.push(
     "## Optional",
     "",
-    "- [Download](https://piquito.net/download): installers for macOS, Windows and Linux, the Microsoft Store (https://apps.microsoft.com/detail/9MW58B2T1ZVW), and piquito-cli alone for macOS, Windows and Linux",
+    "- [Download](https://piquito.net/download): installers for macOS, Windows and Linux, the Mac App Store (https://apps.apple.com/app/id6829990587), the Microsoft Store (https://apps.microsoft.com/detail/9MW58B2T1ZVW), and piquito-cli alone for macOS, Windows and Linux",
     "- [Release notes](https://piquito.net/releases)",
     `- [Source](${GITHUB}): the app and piquito-cli, MIT`,
     "",

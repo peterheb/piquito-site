@@ -1,12 +1,29 @@
 ---
 // /download/<key> is the Worker's: a redirect to the file latest.json names
-// for that key (worker.js), so these links stay put from release to release
+// for that key (worker.js), so these links stay put from release to release.
+// The rows are components/Get.astro's, from lib/site.ts's PLATFORMS, as the
+// home page's are; the version is the newest in lib/releases.ts, the one
+// /download/<key> serves.
 import { getEntry } from "astro:content";
 import Page from "../layouts/Page.astro";
+import Flight from "../components/Flight.astro";
+import Get from "../components/Get.astro";
 import { prepare } from "../lib/prose";
+import { RELEASES } from "../lib/releases";
+import { GITHUB, LIBRARY } from "../lib/site";
 const entry = (await getEntry("pages", "download"))!;
-const { lede, html } = prepare(entry.rendered?.html ?? "");
+const { lede } = prepare(entry.rendered?.html ?? "");
+const latest = RELEASES[0];
 ---
-<Page title={entry.data.title} description={entry.data.description} heading={entry.data.title} lede={lede} current="download">
-  <Fragment set:html={html} />
+<Page title={entry.data.title} description={entry.data.description} heading={entry.data.title} lede={lede} meta={`Version ${latest.version}, ${latest.date}`} current="download" wide>
+  <Flight slot="aside" variant="down" class="flight-head" />
+  <Get mode="full" />
+  <p>
+    Store versions update on their own. Direct downloads don't check for updates, because Piquito only goes online when you ask it to download a model (we're old-fashioned like that). The <a href="/releases">release notes</a> list each new version, and <a href="/download/sha256sums"><code>SHA256SUMS</code></a> has the checksums of this one's files.
+  </p>
+  <h2>Command-line tool</h2>
+  <p>The direct downloads include <code>piquito-cli</code> for scripts and batch jobs. For a server or an agent's sandbox, it comes on its own as well. <a href="/developers/cli">How to use it →</a></p>
+  <Get mode="cli" />
+  <h2>Source code</h2>
+  <p>Piquito is open source under the MIT license: <a href={GITHUB}>the app</a> and <a href={LIBRARY}>the speech engine, libpiquito</a>.</p>
 </Page>

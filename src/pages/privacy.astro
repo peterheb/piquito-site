@@ -3,11 +3,13 @@
 // the same of the app; the two change together, and keep the date
 import { getEntry } from "astro:content";
 import Page from "../layouts/Page.astro";
+import Flight from "../components/Flight.astro";
 import { prepare } from "../lib/prose";
 const entry = (await getEntry("pages", "privacy"))!;
 const { lede, meta, html } = prepare(entry.rendered?.html ?? "");
 ---
 <Page title={`${entry.data.title} · Piquito`} description={entry.data.description} heading={entry.data.title} lede={lede} meta={meta}>
+  <Flight slot="aside" variant="home" class="flight-head" />
   <Fragment set:html={html} />
   <script is:inline>
     // the address put together here rather than written in the page, out of

@@ -5,8 +5,8 @@
 // of Being Earnest, act 1, transcribed with speakers), light and dark,
 // 1200 px for a column of 600.
 import Base from "../layouts/Base.astro";
-import { APPSTORE, MSSTORE, PLAY } from "../lib/site";
 import Flight from "../components/Flight.astro";
+import Get from "../components/Get.astro";
 const who = "The transcript of The Importance of Being Earnest, act 1, each line with its speaker’s name and color, the recording playing at Lane’s line.";
 const follow = "Only Jack’s lines, 127 of them, with the rest of the transcript set aside.";
 ---
@@ -111,16 +111,7 @@ const follow = "Only Jack’s lines, 127 of them, with the rest of the transcrip
           <h2 class="lead" id="get-h">Get Piquito</h2>
           <p class="intro">Free for Mac, Windows, Linux, iPhone, iPad, and Android.</p>
         </div>
-        <ul class="get">
-          <li><span class="os">Mac</span><span class="needs">Apple silicon, macOS 12 or later</span><span class="go"><a class="pk-btn pk-btn-primary" href="/download/macos">Download</a></span></li>
-          <li>
-            <span class="os">Windows</span><span class="needs">Windows 10 or 11 (Intel, AMD, or Arm), or on the Microsoft Store</span>
-            <span class="go"><a class="pk-btn pk-btn-quiet alt" href="/download">Download</a><a class="store-badge" href={MSSTORE}><img src="/ms-store-badge.svg" alt="Download from the Microsoft Store" width="161" height="44" /></a></span>
-          </li>
-          <li><span class="os">Linux</span><span class="needs"><code>.deb</code> for Ubuntu 22.04, Debian 12, and later</span><span class="go"><a class="pk-btn pk-btn-quiet" href="/download">Download</a></span></li>
-          <li><span class="os">iPhone and iPad</span><span class="needs">App Store, iOS 18 or later</span><span class="go"><a class="store-badge" href={APPSTORE}><img src="/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" /></a></span></li>
-          <li><span class="os">Android</span><span class="needs">Google Play, Android 10 or later</span><span class="go"><a class="store-badge play" href={PLAY}><img src="/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" /></a></span></li>
-        </ul>
+        <Get />
       </div>
     </section>
 

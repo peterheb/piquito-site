@@ -67,6 +67,8 @@ You don't have to download models through Piquito. To use a `.pkf` file you alre
 
 ## Languages
 
+Find your language to see which models transcribe it. Parakeet v2 isn't in the table because it transcribes English only.
+
 | Language   | Cohere Transcribe 2<br>nano and 2B | Parakeet<br>v3 and Ultra |
 | ---------- | :--------------------------------: | :----------------------: |
 | Arabic     |                 ✓                  |            –             |
@@ -100,4 +102,4 @@ You don't have to download models through Piquito. To use a `.pkf` file you alre
 | Ukrainian  |                 –                  |            ✓             |
 | Vietnamese |                 ✓                  |            –             |
 
-◐ The model transcribes the language, but makes far more mistakes there than a model marked ✓, so Piquito doesn't offer it for that language. Parakeet v2 transcribes English only.
+◐ The model transcribes the language, but makes far more mistakes there than a model marked ✓, so Piquito doesn't offer it for that language.
