@@ -1,7 +1,7 @@
 // pktito.net: the pages from dist/ (npm run build), the
 // installers from R2 by way of worker.js. See README.md.
 {
-  "name": "pktito-net",
+  "name": "piquito-net",
   "main": "worker.js",
   "compatibility_date": "2026-10-01",
   "assets": {
@@ -9,10 +9,11 @@
     "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
-    // the installers are the Worker's: without this, a browser's click on
-    // /download/macos (Sec-Fetch-Mode: navigate) matched no asset and got
-    // the 404 page, never reaching the Worker, while curl got the file
-    "run_worker_first": ["/download/*"],
+    // every request reaches the Worker first: www.piquito.net's pages are
+    // assets too, and only the Worker sends them to piquito.net; and the
+    // installers are the Worker's (without it, a browser's click on
+    // /download/macos, Sec-Fetch-Mode: navigate, got the 404 page)
+    "run_worker_first": true,
   },
   "r2_buckets": [{ "binding": "RELEASES", "bucket_name": "pktito-releases" }],
   // the download counts: `npx wrangler@4 d1 create pktito-stats` gives the id
@@ -28,6 +29,6 @@
   // files, since shipped apps, READMEs and package manifests link to it
   "routes": [
     { "pattern": "piquito.net", "custom_domain": true },
-    { "pattern": "pktito.net", "custom_domain": true },
+    { "pattern": "www.piquito.net", "custom_domain": true },
   ],
 }

@@ -1,6 +1,6 @@
-/* piquito.net, and pktito.net, its old name. The pages and their files are the static assets Astro
-   builds into dist/ (npm run build), which Cloudflare serves before this runs; what
-   reaches it is everything else, and of that it answers the installers,
+/* piquito.net (www.piquito.net comes here too). The pages and their files are the static assets Astro
+   builds into dist/ (npm run build). Every request comes here first: one to
+   www.piquito.net goes to piquito.net, the installers are answered here,
    from the R2 bucket bound as RELEASES:
 
      /download/macos, /download/windows, /download/windows-arm64,
@@ -26,6 +26,12 @@ const IMMUTABLE = "public, max-age=31536000, immutable";
 
 export default {
   async fetch(request, env, ctx) {
+    // www.piquito.net is the same site at its one name
+    const at = new URL(request.url);
+    if (at.hostname.startsWith("www.")) {
+      at.hostname = at.hostname.slice(4);
+      return Response.redirect(at.toString(), 301);
+    }
     let parts;
     try {
       parts = new URL(request.url).pathname
