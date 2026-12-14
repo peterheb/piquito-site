@@ -18,7 +18,7 @@ order: 5
 
 ## Subtitles and captions
 
-pktito can make the first draft of a video's subtitles. It breaks sentences into caption-friendly cues of one or two lines, at most 42 characters each. Save a finished transcript as SRT or WebVTT to import it into a video editor, player or captioning tool.
+Piquito can make the first draft of a video's subtitles. It breaks sentences into caption-friendly cues of one or two lines, at most 42 characters each. Save a finished transcript as SRT or WebVTT to import it into a video editor, player or captioning tool.
 
 Treat the file as a draft: good captions still need a person's pass for proper names, spelling and consistency.
 
@@ -28,40 +28,40 @@ A JSON transcript holds the file's name, its length in seconds, the model used a
 
 ```json
 {
-  "format": "pktito/1",
+  "format": "piquito/1",
   "file": "wonderland_ch_01.flac",
   "duration": 640.505,
-  "model": "parakeet-tdt-0.6b-v2",
+  "model": "cohere-transcribe-2.0-nano",
   "language": "en",
   "segments": [
     {
-      "start": 27.601,
-      "end": 29.121,
+      "start": 27.661,
+      "end": 29.031,
       "text": "And what's the use of a book?",
       "words": [
-        { "word": "And", "start": 27.601, "end": 27.681 },
-        { "word": "what's", "start": 27.761, "end": 28.081 },
-        { "word": "the", "start": 28.081, "end": 28.161 },
-        { "word": "use", "start": 28.161, "end": 28.401 },
-        { "word": "of", "start": 28.401, "end": 28.481 },
-        { "word": "a", "start": 28.481, "end": 28.641 },
-        { "word": "book?", "start": 28.641, "end": 29.121 }
+        { "word": "And", "start": 27.661, "end": 27.821 },
+        { "word": "what's", "start": 27.821, "end": 28.081 },
+        { "word": "the", "start": 28.081, "end": 28.171 },
+        { "word": "use", "start": 28.171, "end": 28.451 },
+        { "word": "of", "start": 28.451, "end": 28.531 },
+        { "word": "a", "start": 28.531, "end": 28.591 },
+        { "word": "book?", "start": 28.591, "end": 29.031 }
       ]
     }
   ],
   "captions": [
     {
-      "start": 27.601,
-      "end": 29.28,
+      "start": 27.661,
+      "end": 29.25,
       "lines": ["And what's the use of a book?"]
     },
     {
-      "start": 29.28,
-      "end": 32.4,
-      "lines": ["thought Alice,", "without pictures or conversation."]
+      "start": 29.25,
+      "end": 31.9,
+      "lines": ["Thought Alice,", "without pictures or conversation,"]
     }
   ]
 }
 ```
 
-With speakers, it also names them, and says whose each sentence and cue is. `pktito-cli` writes the same file; [its reference](/developers/cli#json-output) lists every field.
+With speakers, it also names them, and says whose each sentence and cue is. `piquito-cli` writes the same file; [its reference](/developers/cli#json-output) lists every field.

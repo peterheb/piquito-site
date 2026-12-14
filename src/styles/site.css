@@ -994,7 +994,7 @@ a.pk-link {
   border-radius: 22px;
   border: 1px solid var(--term-line);
 }
-/* Get pktito: each system, what it needs, and where it comes from */
+/* Get Piquito: each system, what it needs, and where it comes from */
 .get {
   padding-block: var(--space-6);
   display: grid;

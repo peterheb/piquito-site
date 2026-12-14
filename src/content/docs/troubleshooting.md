@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: What pktito's messages mean, and what to do about them.
+description: What Piquito's messages mean, and what to do about them.
 order: 6
 ---
 
@@ -24,30 +24,30 @@ A message's **Details**, or its tooltip, has what the system or the server said.
 
 Network errors (**Can't reach models.pktito.net**, **Connection lost**, **isn't answering**) are retried automatically, and the download resumes where it stopped.
 
-| Message                            | What to do                                                       |
-| ---------------------------------- | ---------------------------------------------------------------- |
-| The download was damaged           | Choose **Try again**.                                            |
-| Not enough disk space              | Free about 650 MB and choose **Try again**.                      |
-| Couldn't save the model            | pktito can't write to its data folder; Details names the folder. |
-| Model not found                    | [Report it](https://github.com/peterheb/pktito/issues).          |
-| … is downloading. Cancel it first. | Cancel the other download, or wait for it to finish.             |
+| Message                            | What to do                                                                 |
+| ---------------------------------- | -------------------------------------------------------------------------- |
+| The download was damaged           | Choose **Try again**.                                                      |
+| Not enough disk space              | Free at least the model's size, shown beside it, and choose **Try again**. |
+| Couldn't save the model            | Piquito can't write to its data folder; Details names the folder.          |
+| Model not found                    | [Report it](https://github.com/peterheb/pktito/issues).                    |
+| … is downloading. Cancel it first. | Cancel the other download, or wait for it to finish.                       |
 
 ## Model files
 
 | Message                          | What to do                                                               |
 | -------------------------------- | ------------------------------------------------------------------------ |
 | Choose a model first             | Choose one from the model menu on the start screen.                      |
-| Needs a newer version of pktito  | Update pktito.                                                           |
-| Not a pktito model               | The file isn't a `.pkf` model.                                           |
+| Needs a newer version of Piquito | Update Piquito.                                                          |
+| Not a Piquito model              | The file isn't a `.pkf` model.                                           |
 | Model file incomplete or damaged | Download it again, and check its SHA-256 against [Models](/docs/models). |
 
 ## Transcribing and playback
 
-| Message                                                            | What to do                                                        |
-| ------------------------------------------------------------------ | ----------------------------------------------------------------- |
-| Not enough memory. Close other apps and try again.                 | Transcribing takes about 700 MB. Then choose **Start again**.     |
-| Can't play: the original file was moved or deleted                 | Put the original back, or transcribe it again from its new place. |
-| Can't play: the original file has changed since it was transcribed | Transcribe it again.                                              |
+| Message                                                            | What to do                                                                                                                                   |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Not enough memory. Close other apps and try again.                 | Transcribing needs memory for the model, a little more than its size. Close other apps, or use a smaller model, then choose **Start again**. |
+| Can't play: the original file was moved or deleted                 | Put the original back, or transcribe it again from its new place.                                                                            |
+| Can't play: the original file has changed since it was transcribed | Transcribe it again.                                                                                                                         |
 
 ## Linux
 
@@ -57,7 +57,7 @@ Network errors (**Can't reach models.pktito.net**, **Connection lost**, **isn't 
 
 ## Install Command Line Tool on a Mac
 
-| Message                                               | What to do                                 |
-| ----------------------------------------------------- | ------------------------------------------ |
-| Installed pktito-cli in /usr/local/bin                | Open a new terminal and run `pktito-cli`.  |
-| pktito-cli is missing from the app. Reinstall pktito. | Download pktito again and replace the app. |
+| Message                                                 | What to do                                  |
+| ------------------------------------------------------- | ------------------------------------------- |
+| Installed piquito-cli in /usr/local/bin                 | Open a new terminal and run `piquito-cli`.  |
+| piquito-cli is missing from the app. Reinstall Piquito. | Download Piquito again and replace the app. |

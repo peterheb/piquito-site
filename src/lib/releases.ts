@@ -2,7 +2,7 @@
 // day it was posted, and what changed for someone using it. The first is the
 // release /download/<key> serves, so it must be the version latest.json names
 // (the R2 bucket pktito-releases); a release adds its entry here when it is
-// posted. pktito-app's history has every change.
+// posted. The app repository's history has every change.
 
 export type Release = { version: string; date: string; notes: string[] };
 

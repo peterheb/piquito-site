@@ -6,15 +6,21 @@ order: 4
 
 ## Turn it on
 
-The **Speakers** switch is on the start screen, beside the model. With it on, pktito tells the voices in a recording apart and starts a new paragraph each time the speaker changes, with the speaker's name at its head: Speaker 1, Speaker 2 and so on, in the order they first talk.
+The **Speakers** switch is on the start screen, beside the model. With it on, Piquito tells the voices in a recording apart and starts a new paragraph each time the speaker changes, with the speaker's name at its head: Speaker 1, Speaker 2 and so on, in the order they first talk.
 
-The first time, pktito asks to download a second model, the speaker model, about 100 MB. Like the speech model it is open source, from NVIDIA, and it runs on your computer. Transcribing takes longer with Speakers on.
+The first time, Piquito asks to download the speaker models, 109 MB together: NVIDIA's Nemotron 3 diarizer, which tells the voices in a recording apart, and the ReDimNet2 voice model, which tells them apart across recordings. Like the speech models they are open, and they run on your computer. Transcribing takes longer with Speakers on.
 
 The switch decides new transcriptions. In a transcript made without speakers, **Find the speakers** in the Speakers menu listens to the recording again and adds them; the words stay as they are.
 
 ## Names
 
 Click a speaker's name in the transcript for **Who's speaking**. **Rename** gives that speaker a name, which shows everywhere they talk and in the files you save. If the line went to the wrong person, pick the right one, or **New speaker**; **Undo** takes it back.
+
+## Saved speakers
+
+Once you name a speaker, Piquito recognizes that voice in your later transcripts and gives it the same name, with a mark beside it to show it was recognized. It does this by speaker grouping with embeddings: the voice model describes a few seconds of each voice as a list of numbers, and a speaker in a new recording whose numbers are close enough to a saved person's gets that name. When none is close enough, the speaker keeps a number for you to name.
+
+**Saved speakers…** in the Speakers menu lists everyone Piquito knows, with a short clip of each voice to play. There you can rename someone, remove a clip that is someone else's, or **Forget** them, and turn off **Recognize speakers in new transcripts**. The clips stay on your computer.
 
 ## Finding a speaker
 

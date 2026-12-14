@@ -10,7 +10,7 @@ const i = pages.findIndex((p) => p.id === id);
 const prev = pages[i - 1], next = pages[i + 1];
 const toc = headings.filter((h) => h.depth === 2);
 ---
-<Base title={`${title} · pktito ${s.title}`} description={description} current={section}>
+<Base title={`${title} · Piquito ${s.title}`} description={description} current={section}>
   <div class="wrap">
     <details class="docs-mobile">
       <summary>{s.title}: {title}</summary>

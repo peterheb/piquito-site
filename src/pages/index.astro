@@ -8,19 +8,19 @@ import { GITHUB } from "../lib/site";
 // light and dark, 1200 px for a 560 px column; the two screens with little
 // on them (setup, start) in windows their height (h), not mostly empty.
 const PLAY = "https://play.google.com/store/apps/details?id=net.pktito.app";
-const APPSTORE = "https://apps.apple.com/us/app/pktito-speech-to-text/id6829990587";
+const APPSTORE = "https://apps.apple.com/app/id6829990587";
 const steps = [
-  { shot: "setup", h: 761, head: "Private and local", text: "Download a speech model once, about 600 MB. After that pktito works with no connection, and your recordings never leave your computer.", alt: "Choosing a speech model: English or multilingual, with the speaker model after it." },
+  { shot: "setup", h: 761, head: "Private and local", text: "Download the speech model Piquito recommends for your languages once, 502 MB for Cohere nano. After that Piquito works with no connection, and your recordings never leave your computer.", alt: "Choosing a speech model: English or multilingual, with the speaker model after it." },
   { shot: "start", h: 644, head: "Open a recording or a video", text: "Drop a file on the window or choose one: MP3, M4A, WAV, FLAC, MP4, MOV and most other audio and video. Recent transcripts stay a click away.", alt: "The start screen: a place to drop audio or video, and three recent recordings." },
-  { shot: "live", head: "Watch the transcript arrive", text: "Lines appear as pktito works, far faster than you could listen: a 45-minute recording took 15 seconds on a Mac mini with M4 Pro, speakers included.", alt: "A recording 42% transcribed at 177 times real time, its lines filling in." },
-  { shot: "rename", head: "Name each speaker", text: "pktito tells up to eight voices apart. Name each one once and every line uses the name. A line that went to the wrong person is a click to fix.", alt: "Renaming Jack, over the transcript of The Importance of Being Earnest." },
+  { shot: "live", head: "Watch the transcript arrive", text: "Lines appear as Piquito works, far faster than you could listen: a 45-minute recording took 15 seconds on a Mac mini with M4 Pro, speakers included.", alt: "A recording 42% transcribed at 177 times real time, its lines filling in." },
+  { shot: "rename", head: "Name each speaker", text: "Piquito tells up to eight voices apart. Name each one once and every line uses the name, and Piquito recognizes that voice in later recordings. A line that went to the wrong person is a click to fix.", alt: "Renaming Jack, over the transcript of The Importance of Being Earnest." },
   { shot: "find", head: "Search every word", text: "Find a word anywhere in hours of audio, and click a line to hear it from that moment.", alt: "Bunbury found 22 times, each match marked in the transcript and on the waveform." },
   { shot: "follow", head: "Search by speaker", text: "Pick a name to see just what they said, and step through their turns one by one.", alt: "Only Jack's lines, 127 of them, with the rest of the transcript set aside." },
 ];
 const who = { alt: "The transcript of The Importance of Being Earnest, act 1, each line with its speaker's name and colour, the recording playing at Lane's line." };
 ---
 
-<Base title="pktito: who said what, in any recording" description="pktito transcribes audio and video on your computer or phone, with each speaker named, for macOS, Windows, Linux, Android, iPhone and iPad. Free and open source.">
+<Base title="Piquito: who said what, in any recording" description="Piquito transcribes audio and video on your computer or phone, with each speaker named, for macOS, Windows, Linux, Android, iPhone and iPad. Free and open source.">
   <main>
     <section class="hero2 wrap">
       <div class="hero2-text">
@@ -41,7 +41,7 @@ const who = { alt: "The transcript of The Importance of Being Earnest, act 1, ea
 
     <div class="band-term">
       <section class="wrap get" aria-labelledby="get">
-        <h2 id="get">Get pktito</h2>
+        <h2 id="get">Get Piquito</h2>
         <ul class="get-list">
           <li><span class="get-os">Mac</span><span class="get-note">macOS 12 or later, Apple silicon</span><a class="pk-btn pk-btn-primary" href="/download/macos">Download</a></li>
           <li><span class="get-os">Windows</span><span class="get-note">Windows 10 and 11, x64 or Arm</span><a class="store-badge" href="https://apps.microsoft.com/detail/9MW58B2T1ZVW"><img src="/ms-store-badge.svg" alt="Download from the Microsoft Store" width="161" height="44" /></a></li>
@@ -94,7 +94,7 @@ const who = { alt: "The transcript of The Importance of Being Earnest, act 1, ea
           </div>
           <div>
             <h3>Your files, as they are</h3>
-            <p>pktito opens common formats like MP3, MP4, WAV and FLAC, and works with ffmpeg for the rest. English, or 25 European languages.</p>
+            <p>Piquito opens common formats like MP3, MP4, WAV and FLAC, and works with ffmpeg for the rest. Its recommended models cover 30 languages, Chinese, Japanese, Korean and Arabic among them.</p>
           </div>
           <div>
             <h3>Save it your way</h3>
@@ -116,30 +116,30 @@ const who = { alt: "The transcript of The Importance of Being Earnest, act 1, ea
             <li><b>Android</b> 10 or later, from <a href={PLAY}>Google Play</a></li>
             <li><b>iPhone and iPad</b> with iOS or iPadOS 18 or later, from the <a href={APPSTORE}>App Store</a></li>
           </ul>
-          <p>The speech model, about 600 MB, is downloaded on first launch.</p>
+          <p>On first launch Piquito downloads the speech model it recommends for your languages, from 502 MB to 2.2 GB.</p>
         </div>
         <div>
           <h3>Do I need a GPU?</h3>
-          <p>No. pktito runs on the CPU, and on selected NPUs where your computer has one: Apple's Neural Engine on a Mac, two to five times as fast as its CPU, and Qualcomm's NPU in Snapdragon X Elite and X2 Elite PCs, which leaves the CPU free. Even a Raspberry Pi 5 transcribes 14 times faster than real time.</p>
+          <p>No. Piquito runs on the CPU, and on Linux and Windows it uses the GPU where that is faster. Where your computer has one, it also uses the NPU, which leaves the CPU free: Apple's Neural Engine on a Mac, and Qualcomm's NPU in Snapdragon X Elite and X2 Elite PCs. Even a Raspberry Pi 5 transcribes more than 14 times faster than real time with Cohere nano or Parakeet Ultra.</p>
         </div>
         <div>
           <h3>How fast is it?</h3>
-          <p>Faster than you can listen. A recent laptop transcribes an hour of speech in about a minute, and a Raspberry Pi 5 in about four. Telling the speakers apart takes longer. <a href="/developers/benchmarks">The benchmark</a> has the figures for each machine.</p>
+          <p>Faster than you can listen. With Cohere nano or Parakeet Ultra, a recent laptop transcribes an hour of speech in about a minute, and a Raspberry Pi 5 in about four; Cohere 2B is more accurate and slower. Telling the speakers apart takes longer. <a href="/developers/benchmarks">The benchmark</a> has the figures for each machine.</p>
         </div>
         <div>
           <h3>Is it really free?</h3>
-          <p>Yes. pktito is open source under the MIT license, with no account, trial or ads, and free for commercial use. NVIDIA publishes its speech models under CC BY 4.0, which allows commercial use too.</p>
+          <p>Yes. Piquito is open source under the MIT license, with no account, trial or ads, and free for commercial use. The models' own licenses, Apache 2.0 for Cohere's, CC BY 4.0 for Parakeet, and OpenMDW and MIT for the speaker models, allow commercial use too.</p>
         </div>
         <div>
           <h3>Does it need the internet?</h3>
-          <p>Only to download the AI speech model, once. Transcription runs fully offline.</p>
+          <p>Only to download the models you choose, once. Transcription runs fully offline.</p>
         </div>
         <div>
           <h3>Is there a command line?</h3>
-          <p><code>pktito-cli</code> comes with the app and can be used in batch jobs or by agents. Its lightweight dependencies are ideal for sandboxes and constrained environments.</p>
-          <pre>pktito-cli interview.mp4 --srt
-pktito-cli --json -o transcripts *.m4a
-pktito-cli bench talks/</pre>
+          <p><code>piquito-cli</code> comes with the app and can be used in batch jobs or by agents. Its lightweight dependencies are ideal for sandboxes and constrained environments.</p>
+          <pre>piquito-cli interview.mp4 --srt
+piquito-cli --json -o transcripts *.m4a
+piquito-cli bench talks/</pre>
         </div>
         <div>
           <h3>Can I build it into my own software?</h3>
