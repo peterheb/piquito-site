@@ -6,14 +6,14 @@ order: 3
 
 ## The models
 
-| Model          | Transcribes                           | Size                               | File                                                                                                  |
-| -------------- | ------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Model          | Transcribes                           | Size                               | File                                                                                                    |
+| -------------- | ------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | Cohere nano    | 14 languages                          | <span class="nowrap">502 MB</span> | [cohere-transcribe-2.0-nano.pkf](https://models.pktito.net/964822bbf938/cohere-transcribe-2.0-nano.pkf) |
 | Cohere 2B      | The same 14, more accurate and slower | <span class="nowrap">2.2 GB</span> | [cohere-transcribe-2.0.pkf](https://models.pktito.net/472947c2e7eb/cohere-transcribe-2.0.pkf)           |
-| Parakeet Ultra | 25 European languages                 | <span class="nowrap">648 MB</span> | [parakeet-ultra.pkf](https://models.pktito.net/e7f9345c8bfc/parakeet-ultra.pkf)                         |
+| Parakeet Ultra | 24 European languages                 | <span class="nowrap">648 MB</span> | [parakeet-ultra.pkf](https://models.pktito.net/e7f9345c8bfc/parakeet-ultra.pkf)                         |
 | Parakeet v2    | English                               | <span class="nowrap">624 MB</span> | [parakeet-tdt-0.6b-v2.pkf](https://models.pktito.net/8bfa6750b83c/parakeet-tdt-0.6b-v2.pkf)             |
 
-Cohere's two models transcribe English, Spanish, French, German, Italian, Portuguese, Dutch, Polish, Greek, Arabic, Chinese, Japanese, Korean and Vietnamese. Parakeet Ultra transcribes Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish and Ukrainian; its [model card](https://huggingface.co/moondream/parakeet-ultra#fleurs) gives the accuracy for each. For Greek, Piquito recommends Cohere's models, which make far fewer errors there.
+Cohere's two models transcribe English, Spanish, French, German, Italian, Portuguese, Dutch, Polish, Greek, Arabic, Chinese, Japanese, Korean and Vietnamese. Parakeet Ultra transcribes Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Hungarian, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish and Ukrainian; its [model card](https://huggingface.co/moondream/parakeet-ultra#fleurs) gives the accuracy for each. It runs on Greek too, but Piquito leaves Greek to Cohere's models, which make far fewer errors there.
 
 On first launch, Piquito recommends one model for your languages. Switch models from the model menu on the start screen, where **Manage models…** downloads the others and deletes the ones you no longer need.
 
@@ -25,8 +25,8 @@ Telling speakers apart adds two small models, 109 MB together, which the app dow
 
 On a Mac with Apple silicon and macOS 15 or later, Piquito runs each model on the Neural Engine, the AI accelerator built into the chip, which is faster than the CPU and leaves the CPU mostly free. The app and `piquito-cli download` get the model's Neural Engine edition there, in two files: the model without its encoder, and the encoder compiled for Core ML.
 
-| Model          | Files                                                                                                                                                                                                                                                          | Size                               |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| Model          | Files                                                                                                                                                                                                                                                        | Size                               |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
 | Cohere nano    | [cohere-transcribe-2.0-nano-slim.pkf](https://models.pktito.net/4109618f292d/cohere-transcribe-2.0-nano-slim.pkf), [cohere-transcribe-2.0-nano-encoder.mlmodelc.aar](https://models.pktito.net/30adc97b95fa/cohere-transcribe-2.0-nano-encoder.mlmodelc.aar) | <span class="nowrap">472 MB</span> |
 | Cohere 2B      | [cohere-transcribe-2.0-slim.pkf](https://models.pktito.net/f217a22fdd8b/cohere-transcribe-2.0-slim.pkf), [cohere-transcribe-2.0-encoder.mlmodelc.aar](https://models.pktito.net/319709482d4b/cohere-transcribe-2.0-encoder.mlmodelc.aar)                     | <span class="nowrap">2.1 GB</span> |
 | Parakeet Ultra | [parakeet-ultra-slim.pkf](https://models.pktito.net/9ce392cb8641/parakeet-ultra-slim.pkf), [parakeet-ultra-encoder.mlmodelc.aar](https://models.pktito.net/958e706e1eb7/parakeet-ultra-encoder.mlmodelc.aar)                                                 | <span class="nowrap">580 MB</span> |
@@ -40,8 +40,8 @@ The Neural Engine computes in its own way, so its transcripts can differ slightl
 
 On a Windows PC with a Snapdragon X Elite or X2 Elite, the app runs each model's encoder on the chip's NPU, Qualcomm's AI accelerator, which is faster than the CPU and leaves the CPU free. The app downloads the edition for its chip, in two files: the model without its encoder, and the encoder compiled for that NPU.
 
-| Model          | Chip     | Files                                                                                                                                                                                                                                         | Size                               |
-| -------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| Model          | Chip     | Files                                                                                                                                                                                                                                        | Size                               |
+| -------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
 | Cohere nano    | X Elite  | [cohere-transcribe-2.0-nano-slim.pkf](https://models.pktito.net/4109618f292d/cohere-transcribe-2.0-nano-slim.pkf), [cohere-transcribe-2.0-nano-x1e80100.qnn](https://models.pktito.net/e28f2df8403b/cohere-transcribe-2.0-nano-x1e80100.qnn) | <span class="nowrap">520 MB</span> |
 | Cohere nano    | X2 Elite | [cohere-transcribe-2.0-nano-slim.pkf](https://models.pktito.net/4109618f292d/cohere-transcribe-2.0-nano-slim.pkf), [cohere-transcribe-2.0-nano-sc8480xp.qnn](https://models.pktito.net/d0b3dd83d52b/cohere-transcribe-2.0-nano-sc8480xp.qnn) | <span class="nowrap">520 MB</span> |
 | Cohere 2B      | X Elite  | [cohere-transcribe-2.0-slim.pkf](https://models.pktito.net/f217a22fdd8b/cohere-transcribe-2.0-slim.pkf), [cohere-transcribe-2.0-x1e80100.qnn](https://models.pktito.net/3390ef611fbd/cohere-transcribe-2.0-x1e80100.qnn)                     | <span class="nowrap">2.3 GB</span> |
@@ -85,10 +85,10 @@ Piquito checks each download against these.
 
 ## Using a model file you already have
 
-| Where                                   | How                                                                                                                                          |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Where                                   | How                                                                                                                                           |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | <span class="nowrap">The app</span>     | **Open a model file…** in the model menu on the start screen, or on first launch under **All models**. Double-clicking a `.pkf` opens it too. |
-| <span class="nowrap">piquito-cli</span> | `-m` with the file's path: `piquito-cli -m cohere-transcribe-2.0-nano.pkf talk.mp4`. See [piquito-cli](/developers/cli).                       |
+| <span class="nowrap">piquito-cli</span> | `-m` with the file's path: `piquito-cli -m cohere-transcribe-2.0-nano.pkf talk.mp4`. See [piquito-cli](/developers/cli).                      |
 
 If Piquito can't load the file, the model in use stays as it was; [Troubleshooting](/docs/troubleshooting#model-files) explains the message.
 

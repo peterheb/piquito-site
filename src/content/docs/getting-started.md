@@ -26,7 +26,7 @@ Piquito offers four speech models:
 
 - **Cohere nano** (cohere-transcribe-2.0-nano), 502 MB: 14 languages, English, Chinese, Japanese, Korean and Arabic among them
 - **Cohere 2B** (cohere-transcribe-2.0), 2.2 GB: the same 14, more accurate and slower
-- **Parakeet Ultra** (parakeet-ultra), 648 MB: 25 European languages
+- **Parakeet Ultra** (parakeet-ultra), 648 MB: 24 European languages
 - **Parakeet v2** (parakeet-tdt-0.6b-v2), 624 MB: English
 
 On first launch, Piquito shows your languages, starting from your system's, and recommends the model for them. **Change** adds or removes languages, and **All models** lists the rest. If you've downloaded a model before, choose **All models**, then **Open a model file…**. Piquito uses its own `.pkf` file format for speech models; [Models](/docs/models) lists them. On a Mac with Apple silicon and macOS 15 or later, Piquito downloads the model's edition for the Neural Engine, which transcribes faster than the CPU and leaves it free.
