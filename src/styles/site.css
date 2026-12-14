@@ -130,7 +130,9 @@ h2.lead {
   align-items: center;
   gap: var(--space-3) var(--space-4);
 }
-/* Microsoft's own badge (get.microsoft.com), as its guidelines ask: unaltered */
+/* the stores' own badges, unaltered as their guidelines ask: Microsoft's
+   (get.microsoft.com), Apple's black one (Apple's marketing tools; black
+   where other stores' badges are beside it) and Google's (play.google.com) */
 .store-badge img {
   display: block;
 }
@@ -368,15 +370,29 @@ h2.lead {
   list-style: none;
   padding: 0;
   display: grid;
+  grid-template-columns: minmax(0, 10em) auto minmax(0, 1fr);
   gap: var(--space-2);
 }
+/* the buttons beside the platform's name, where they are looked for; the
+   rows share the columns (subgrid), so every row's needs start together */
 .get li {
   display: grid;
-  grid-template-columns: minmax(0, 10em) minmax(0, 1fr) auto;
-  gap: var(--space-4);
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  column-gap: var(--space-4);
   align-items: center;
   padding: var(--space-3) var(--space-4);
   background: var(--ground);
+}
+.get .os {
+  grid-column: 1;
+}
+.get .go {
+  grid-column: 2;
+}
+.get .needs {
+  grid-column: 3;
+  grid-row: 1;
 }
 .get .os {
   font: 500 18px/1.3 var(--font-sans);
@@ -390,7 +406,6 @@ h2.lead {
   display: flex;
   gap: var(--space-2);
   align-items: center;
-  justify-content: flex-end;
 }
 .get .pk-btn {
   height: 40px;
@@ -400,6 +415,15 @@ h2.lead {
 .get .store-badge img {
   height: 40px;
   width: auto;
+}
+/* Google's badge comes with its clear space drawn in: the badge itself is
+   168 of the image's 250 pixels high, 41 in from each edge, so the image is
+   drawn 59.5 high to make the badge 40, as tall as the others (Google asks
+   for its badge no smaller than the others beside it), and the clear space
+   is given back to the layout */
+.get .store-badge.play img {
+  height: 59.5px;
+  margin: -9.76px;
 }
 
 .faq {
@@ -421,13 +445,9 @@ h2.lead {
   gap: var(--space-5);
   align-items: center;
 }
-.crumbs {
-  font-size: 15px;
-  line-height: 1.4;
-  color: var(--ink-muted);
-}
-.crumbs a {
-  color: var(--ink-muted);
+/* the Guide's and Developers' pages: the title alone, in a slimmer band */
+.page-head.docs-head > .wrap {
+  padding-block: var(--space-5);
 }
 .page-head h1 {
   font: 700 clamp(36px, 4vw, 52px) / 1.05 var(--font-sans);
@@ -747,6 +767,31 @@ h2.lead {
   row-gap: 0;
   container-type: inline-size;
 }
+/* AliceBench's charts, one a model, and the menu over them that picks one */
+.ab-charts {
+  display: grid;
+  gap: var(--space-3);
+}
+.ab[hidden] {
+  display: none;
+}
+.ab-pick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 15px;
+  font-weight: 500;
+}
+.ab-pick select {
+  font: inherit;
+  font-weight: 400;
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-0);
+  background: var(--surface);
+  color: var(--ink);
+}
 .ab-legend {
   grid-column: 1 / -1;
   display: flex;
@@ -968,6 +1013,9 @@ h2.lead {
   .docs > .docs-nav {
     display: none;
   }
+  .page-head.docs-head > .wrap {
+    padding-block: var(--space-4);
+  }
   .docs-mobile {
     display: block;
     margin-top: var(--space-4);
@@ -1026,6 +1074,9 @@ h2.lead {
     grid-column: 1 / -1;
   }
   /* 2 between the lines' boxes: 8 between their words */
+  .get {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .get li {
     grid-template-columns: minmax(0, 1fr) auto;
     row-gap: 2px;

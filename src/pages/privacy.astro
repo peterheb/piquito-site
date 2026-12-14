@@ -11,10 +11,12 @@ const { lede, meta, html } = prepare(entry.rendered?.html ?? "");
   <Fragment set:html={html} />
   <script is:inline>
     // the address put together here rather than written in the page, out of
-    // the way of scrapers that read pages for mailto: links and a@b
+    // the way of scrapers that read pages for mailto: links and a@b: its
+    // parts are in ROT13, the page's own words spell it out with "dot"
     {
+      const rot13 = (t) => t.replace(/[a-z]/gi, (c) => String.fromCharCode((c <= "Z" ? 90 : 122) >= (c = c.charCodeAt(0) + 13) ? c : c - 26));
       const a = document.getElementById("ask-mail");
-      const to = a.dataset.user + "@" + a.dataset.domain;
+      const to = rot13(a.dataset.user) + "@" + rot13(a.dataset.domain);
       a.href = "mailto:" + to;
       a.textContent = to;
     }

@@ -6,6 +6,12 @@ order: 5
 
 AliceBench v1 gives a single number for how fast a machine transcribes with Piquito. It times LibriVox's public-domain recording of _Alice's Adventures in Wonderland_ (12 chapters, 2:58:51 total) and reports speed as times real time.
 
+<div data-alicebench></div>
+
+Measured with Piquito 1.0's first release candidate, December 2026: the whole book, the best of two or three runs, with the model's load not counted, which is how the script times it. NVIDIA GPUs run through CUDA; the iPhone and iPad figures come from the app. Every CPU gave the reference transcript, byte for byte, for each model.
+
+## Run it on your machine
+
 On macOS or Linux, from a clone of [the app's repository](https://github.com/peterheb/piquito):
 
 ```sh
@@ -26,14 +32,8 @@ The first run downloads the audio (200 MB of FLAC) and Cohere nano (`cohere-tran
 | `PIQUITO_CLI`      | Path to the `piquito-cli` binary to time. Default: `PATH` or the Mac app bundle.                                                        |
 | `ALICEBENCH_CPU=1` | On Apple silicon Macs, time the CPU instead of the Neural Engine.                                                                       |
 
-## Results
-
-<div data-alicebench></div>
-
-These numbers are from version 0.9.6 (November 2026) using Parakeet v2 (`parakeet-tdt-0.6b-v2`), the model AliceBench used before 1.0. CPU runs matched the reference transcripts exactly; NPU and iPhone figures come from the app. The current script times Cohere nano, so new runs aren't directly comparable to this table.
-
 ## Verifying the transcript
 
-Every correct build of Piquito produces the exact same CPU transcript for the same audio, byte for byte, on any machine. AliceBench checks every chapter against a reference: on a CPU, "All 12 transcripts identical to the reference" confirms the build is accurate and the timing is valid. Neural Engines and NPUs compute slightly differently, so the script reports word distance from the reference (with Parakeet v2, 16–19 words out of 27,137).
+Every correct build of Piquito produces the exact same CPU transcript for the same audio, byte for byte, on any machine. AliceBench checks every chapter against a reference: on a CPU, "All 12 transcripts identical to the reference" confirms the build is accurate and the timing is valid. GPUs, Neural Engines and NPUs compute slightly differently, so the script reports their distance from the reference: with nano, 7 to 20 words of 27,122.
 
 Because operating systems decode MP3 slightly differently, the benchmark uses 16 kHz mono FLAC converted from LibriVox's MP3s so every machine transcribes identical samples. On Linux, the script fetches WAV files so `piquito-cli` can run without `ffmpeg`.

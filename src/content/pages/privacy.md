@@ -3,7 +3,7 @@ title: Privacy
 description: Piquito transcribes on your own computer or phone.
 ---
 
-Piquito transcribes on your own computer or phone. Your recordings and transcripts never leave your device, and there are no accounts, ads, or tracking. This page explains the few times Piquito does touch the internet, and what happens when it does.
+Piquito transcribes on your own computer or phone. It never sends your recordings or transcripts anywhere, and there are no accounts, ads, or tracking. This page explains the few times Piquito does touch the internet, and what happens when it does.
 
 _Last updated December 14, 2026_
 
@@ -13,9 +13,13 @@ Piquito downloads speech models from `models.piquito.net`, served by bunny.net's
 
 We use these logs only to keep the service secure and count downloads. We don't use them to identify you, combine them with other data, or sell or share them. To skip the download altogether, use a model file you already have via **Open a model file…**.
 
+## App stores
+
+If you install Piquito from the App Store, the Mac App Store, Google Play, or the Microsoft Store, that store may share install counts, usage statistics, and crash reports with us, under its own policies and your settings. Piquito itself sends none.
+
 ## This website
 
-`piquito.net` sets no cookies and runs no analytics. Cloudflare serves the site and, like any web host, sees your IP address and browser details to deliver pages and block abuse. When an installer download starts, we increment a daily counter for that file and store nothing else.
+`piquito.net` sets no cookies. It counts visits with Cloudflare Web Analytics, which uses no cookies and doesn't track individual visitors. Cloudflare serves the site and, like any web host, sees your IP address and browser details to deliver pages and block abuse. When an installer download starts, we increment a daily counter for that file and store nothing else.
 
 ## External links
 
@@ -38,4 +42,4 @@ Nothing we keep identifies you, so we have no data to look up, correct, or delet
 
 ## Changes and questions
 
-If this policy changes, we'll update this page with a new date, and the app's copy will follow in its next release. Questions? Email <code><a id="ask-mail" data-user="privacy" data-domain="piquito.net">privacy at piquito.net</a></code> or open an issue on [GitHub](https://github.com/peterheb/piquito/issues).
+If this policy changes, we'll update this page with a new date, and the app's copy will follow in its next release. Questions? Email <code><a id="ask-mail" data-user="cevinpl" data-domain="cvdhvgb.arg">privacy at piquito dot net</a></code> or open an issue on [GitHub](https://github.com/peterheb/piquito/issues).

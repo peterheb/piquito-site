@@ -26,7 +26,7 @@ On a computer, drop audio or video files onto the window, or click **Choose file
 
 The transcript fills in as Piquito works. Drop several files and it transcribes them one after another. Finished transcripts stay on the start screen under **Recent**.
 
-To separate speakers, turn on **Speakers** (on a phone, **Tell speakers apart**) before you start. Transcribing takes a little longer with it on.
+To separate speakers, turn on **Speakers** before you start. Transcribing takes a little longer with it on.
 
 ## 5. Listen, search, and save
 

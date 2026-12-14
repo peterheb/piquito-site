@@ -8,7 +8,7 @@ With **Speakers** on, Piquito tells voices apart (speaker diarization) and start
 
 ## Turning it on
 
-Turn on **Speakers** on the start screen (on a phone, **Tell speakers apart**) before you transcribe. Transcribing takes longer with it on.
+Turn on **Speakers** on the start screen before you transcribe. Transcribing takes longer with it on.
 
 The speaker models are a separate ~109 MB download, which Piquito downloads alongside your first speech model. Speakers start as Speaker 1, Speaker 2, and so on, in the order they first speak.
 
@@ -36,7 +36,7 @@ Choose **Saved speakers…** in the Speakers menu to see everyone Piquito knows.
 - **Forget** a person (deletes their embeddings and clips, while keeping their name in existing transcripts),
 - turn off **Recognize speakers in new transcripts**.
 
-Saved voice clips never leave your device.
+Piquito never sends saved voice clips anywhere.
 
 ## Finding a speaker
 
@@ -45,6 +45,6 @@ The color-coded band under the player shows who speaks when. Click a speaker in 
 ## Good to know
 
 - The underlying speaker model Piquito uses separates up to eight speakers reliably. Beyond that, voices can get mixed up.
-- Piquito sometimes goes back to re-check earlier speakers. When a new voice speaks only briefly, it looks over the recording again so its eight speaker slots go to the main voices.
+- Piquito sometimes goes back to re-check earlier speakers. When a new voice speaks only briefly, it reviews part of the recording again so its eight speaker slots go to the main voices.
 - Overlapping speech and very short interjections are the hardest to get right.
 - Speakers with very little presence in a recording (short ads, quotes, or sound bites) are sometimes marked "Other" and not separated.

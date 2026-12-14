@@ -1,8 +1,11 @@
 ---
-// A page of the Guide or Developers: a head band with its section, its
-// title and its opening paragraph; then both sections' pages on the left,
-// the page's Markdown in the middle and its headings on the right. On a
-// phone the pages fold into a menu over the text and the headings go.
+// A page of the Guide or Developers: a slim head band with its title alone
+// (the header's nav already says the section, and on a phone a section
+// line and a lede pushed the page's text a screen down); then both
+// sections' pages on the left, the page's Markdown in the middle, its
+// opening paragraph at the size of the rest, and its headings on the
+// right. On a phone the pages fold into a menu over the text and the
+// headings go.
 // Previous and Next, in its own section, close the page.
 import Base from "./Base.astro";
 import { SECTIONS, type Section } from "../lib/site";
@@ -15,27 +18,24 @@ const i = pages.findIndex((p) => p.id === entry.id);
 const prev = pages[i - 1],
   next = pages[i + 1];
 const toc = headings.filter((h) => h.depth === 2);
-const { lede, html } = prepare(rendered);
+const { lede, html: rest } = prepare(rendered);
+const html = lede ? `<p>${lede}</p>${rest}` : rest;
 const title = entry.data.title;
 const lists = (Object.keys(nav) as Section[]).map((key) => ({ key, title: SECTIONS[key].title, pages: nav[key] }));
 ---
 <Base title={`${title} · Piquito ${s.title}`} description={entry.data.description} current={section}>
   <main>
-    <div class="page-head">
+    <div class="page-head docs-head">
       <div class="wrap stack">
-        <p class="crumbs"><a href={`/${section}`}>{s.title}</a> · {title}</p>
-        <div class="stack-16">
-          <h1>{title}</h1>
-          {lede && <p class="lede" set:html={lede} />}
-        </div>
+        <h1>{title}</h1>
       </div>
     </div>
     <div class="wrap">
       <details class="docs-mobile">
-        <summary><span>{s.title}: {title}</span><span aria-hidden="true">▾</span></summary>
+        <summary><span>All pages</span><span aria-hidden="true">▾</span></summary>
         <nav class="docs-nav" aria-label="Guide and Developers">
           {lists.map((l) => (
-            <div class="stack-8">
+            <div class="stack-16">
               <h2>{l.title}</h2>
               <ul>{l.pages.map((p) => <li><a href={`/${l.key}/${p.id}`} aria-current={l.key === section && p.id === entry.id ? "page" : undefined}>{p.data.title}</a></li>)}</ul>
             </div>
@@ -45,7 +45,7 @@ const lists = (Object.keys(nav) as Section[]).map((key) => ({ key, title: SECTIO
       <div class="docs">
         <nav class="docs-nav" aria-label="Guide and Developers">
           {lists.map((l) => (
-            <div class="stack-8">
+            <div class="stack-16">
               <h2>{l.title}</h2>
               <ul>{l.pages.map((p) => <li><a href={`/${l.key}/${p.id}`} aria-current={l.key === section && p.id === entry.id ? "page" : undefined}>{p.data.title}</a></li>)}</ul>
             </div>
@@ -60,7 +60,7 @@ const lists = (Object.keys(nav) as Section[]).map((key) => ({ key, title: SECTIO
         </article>
         {toc.length > 1 && (
           <nav class="docs-toc" aria-label="On this page">
-            <div class="stack-8">
+            <div class="stack-16">
               <h2>On this page</h2>
               <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
             </div>
