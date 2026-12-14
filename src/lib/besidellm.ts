@@ -4,7 +4,7 @@
 // summary.json). Drawn as two charts in the AliceBench chart's style, and as
 // a table in the page's Markdown.
 
-// GLM's generation speed without pktito, and how much it varied run to run
+// GLM's generation speed without pktito-server, and how much it varied run to run
 export const BASE = { one: 60.6, eight: 143.0 };
 export const SPREAD = { one: 2, eight: 3 };
 
@@ -21,9 +21,9 @@ export const LLM = [
   { name: "20 threads", about: "10 recordings at once, every core", one: -4.0, eight: -6.7 },
 ];
 
-// pktito's × real time with GLM loaded and idle, and generating for 1 chat
+// pktito-server's × real time with GLM loaded and idle, and generating for 1 chat
 // (for 8 at once within 2% of that)
-export const PKTITO = [
+export const SERVER = [
   { t: 4, idle: 91.8, busy: 67.1 },
   { t: 8, idle: 166.0, busy: 123.2 },
   { t: 12, idle: 203.5, busy: 136.5 },
@@ -43,7 +43,7 @@ const mark = (kind: "cpu" | "accel", left: string, tip: string) => `<i class="ab
 const row = (name: string, about: string, track: string, val: string) =>
   `<div class="ab-row"><div class="ab-name"><b>${name}</b><span>${about}</span></div><div class="ab-track" aria-hidden="true">${track}</div><div class="ab-val">${val}</div></div>`;
 
-/** GLM's speed change by what pktito is doing: -8% to +4%, run-to-run shaded. */
+/** GLM's speed change by what pktito-server is doing: -8% to +4%, run-to-run shaded. */
 export function llmChartHtml() {
   const lo = -8, hi = 4;
   const at = (v: number) => (((v - lo) / (hi - lo)) * 100).toFixed(2);
@@ -56,17 +56,17 @@ export function llmChartHtml() {
     const val = `<span class="ab-pair"><i class="ab-k ab-cpu"></i>${pct(r.one)}</span><span class="ab-pair"><i class="ab-k ab-accel"></i>${pct(r.eight)}</span>`;
     return row(r.name, r.about, grid + marks, val);
   });
-  const legend = `<div class="ab-legend" aria-hidden="true"><span><i class="ab-k ab-cpu"></i>LLM serving 1 chat</span><span><i class="ab-k ab-accel"></i>LLM serving 8 chats at once</span><span><i class="ab-k ab-band-k"></i>run to run, without pktito</span></div>`;
-  return `<figure class="ab ab-wide" aria-label="GLM-5.3-Flash's generation speed by what pktito-server is doing"><figcaption class="ab-title">The LLM's speed, against the same Spark without pktito</figcaption>${legend}${axis([-8, -4, 0, 4], at, tick)}${rows.join("")}</figure>`;
+  const legend = `<div class="ab-legend" aria-hidden="true"><span><i class="ab-k ab-cpu"></i>LLM serving 1 chat</span><span><i class="ab-k ab-accel"></i>LLM serving 8 chats at once</span><span><i class="ab-k ab-band-k"></i>run to run, without pktito-server</span></div>`;
+  return `<figure class="ab ab-wide" aria-label="GLM-5.3-Flash's generation speed by what pktito-server is doing"><figcaption class="ab-title">The LLM's speed, against the same Spark without pktito-server</figcaption>${legend}${axis([-8, -4, 0, 4], at, tick)}${rows.join("")}</figure>`;
 }
 
-/** pktito's speed by threads, beside GLM idle and generating: 0 to 250×. */
-export function pktitoChartHtml() {
+/** pktito-server's speed by threads, beside GLM idle and generating: 0 to 250×. */
+export function serverChartHtml() {
   const hi = 250;
   const at = (v: number) => ((v / hi) * 100).toFixed(2);
   const ticks = [0, 50, 100, 150, 200, 250];
   const grid = ticks.slice(1).map((t) => `<i class="ab-grid" style="left:${at(t)}%"></i>`).join("");
-  const rows = PKTITO.map((r) => {
+  const rows = SERVER.map((r) => {
     const a = at(r.busy), b = at(r.idle);
     const marks =
       `<i class="ab-seg" style="left:${a}%;width:${(+b - +a).toFixed(2)}%"></i>` +
@@ -75,7 +75,7 @@ export function pktitoChartHtml() {
     return row(`${r.t} threads`, `${r.idle.toFixed(0)}× beside an idle LLM`, grid + marks, `<b>${r.busy.toFixed(0)}×</b>`);
   });
   const legend = `<div class="ab-legend" aria-hidden="true"><span><i class="ab-k ab-cpu"></i>LLM idle</span><span><i class="ab-k ab-accel"></i>LLM generating</span><span>× real time</span></div>`;
-  return `<figure class="ab" aria-label="pktito-server's speed by threads, beside an idle and a generating LLM"><figcaption class="ab-title">pktito's speed beside the LLM</figcaption>${legend}${axis(ticks, at, String)}${rows.join("")}</figure>`;
+  return `<figure class="ab" aria-label="pktito-server's speed by threads, beside an idle and a generating LLM"><figcaption class="ab-title">pktito-server's speed beside the LLM</figcaption>${legend}${axis(ticks, at, String)}${rows.join("")}</figure>`;
 }
 
 /** The same as Markdown tables, for the page's .md and llms-full.txt. */
@@ -83,12 +83,12 @@ export function tablesMarkdown() {
   const a = ["| pktito-server | GLM serving 1 chat | GLM serving 8 chats at once |", "| --- | ---: | ---: |"];
   for (const r of LLM) a.push(`| ${r.name} (${r.about}) | ${pct(r.one)} | ${pct(r.eight)} |`);
   const b = ["| Threads | Beside an idle LLM | Beside a generating LLM |", "| ---: | ---: | ---: |"];
-  for (const r of PKTITO) b.push(`| ${r.t} | ${r.idle.toFixed(0)}× | ${r.busy.toFixed(0)}× |`);
+  for (const r of SERVER) b.push(`| ${r.t} | ${r.idle.toFixed(0)}× | ${r.busy.toFixed(0)}× |`);
   return a.join("\n") + "\n\n" + b.join("\n");
 }
 
 export const PLACEHOLDER = '<div data-besidellm></div>';
-export const chartsHtml = () => llmChartHtml() + pktitoChartHtml();
+export const chartsHtml = () => llmChartHtml() + serverChartHtml();
 
 /** A page's Markdown with the charts' place given the tables. */
 export const withTables = (body: string) => body.replace(PLACEHOLDER, tablesMarkdown());

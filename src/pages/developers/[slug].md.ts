@@ -1,4 +1,4 @@
-// pktito.net/developers/<page>.md: the page as its Markdown, for an agent that
+// piquito.net/developers/<page>.md: the page as its Markdown, for an agent that
 // would rather not read the HTML (llms.txt links these).
 import { getCollection } from "astro:content";
 import { withTable } from "../../lib/alicebench";

@@ -2,7 +2,8 @@
 // run (pktito-app's ALICEBENCH.md has every run, dated), drawn as the chart
 // on the developers' AliceBench page, as a table in that page's Markdown,
 // and as the bars on the home page. × real time is the book's 10,731.4 s
-// over the time taken. A machine's cpu is pktito-cli bench on its CPU; its
+// over the time taken. A machine's cpu is pktito-cli bench on its CPU (the
+// CLI's name before 1.0, when these were run, with Parakeet v2); its
 // accel, where it has one, is the encoder on its Neural Engine or NPU, as
 // the app runs it.
 
@@ -125,7 +126,7 @@ export function chartHtml() {
     const top = m.accel ?? m.cpu!;
     // a third line only where there's something to note: the accelerator,
     // with the CPU beside it, or an earlier release
-    const said = [m.accel?.kind, m.accel && m.cpu && `CPU ${fmt(m.cpu.x)}×`, m.version && `pktito ${m.version}`].filter(Boolean).join(" · ");
+    const said = [m.accel?.kind, m.accel && m.cpu && `CPU ${fmt(m.cpu.x)}×`, m.version && `Piquito ${m.version}`].filter(Boolean).join(" · ");
     return `<div class="ab-row"><div class="ab-name"><b>${esc(m.name)}</b><span>${esc(m.about)}</span>${said ? `<span>${said}</span>` : ""}</div><div class="ab-track" aria-hidden="true">${grid}${marks.join("")}</div><div class="ab-val"><b>${fmt(top.x)}×</b></div></div>`;
   });
   const axis = `<div class="ab-row ab-axis" aria-hidden="true"><span></span><div class="ab-scale">${ticks
@@ -139,7 +140,7 @@ export function chartHtml() {
 export function tableMarkdown() {
   const out = ["| Machine | × real time | Whole book | Backend | Threads |", "| --- | ---: | ---: | --- | ---: |"];
   for (const m of byBest()) {
-    const label = `${m.name} (${m.about})${m.version ? `, pktito ${m.version}` : ""}`;
+    const label = `${m.name} (${m.about})${m.version ? `, Piquito ${m.version}` : ""}`;
     const runs: Run[] = [m.accel, m.cpu].filter(Boolean) as Run[];
     runs.forEach((r, i) => out.push(`| ${i ? "" : label} | ${fmt(r.x)} | ${clock(r.x, r.seconds)} | ${r.path} | ${r.threads ?? ""} |`));
   }
