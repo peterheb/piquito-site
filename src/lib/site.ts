@@ -1,7 +1,15 @@
-// Addresses the pages share.
-export const GITHUB = "https://github.com/peterheb/pktito";
-export const LIBRARY = "https://github.com/peterheb/libpktito";
+// Addresses the pages share, and the two sections of Markdown pages: the
+// Guide (src/content/guide), for people using the app, and Developers
+// (src/content/developers), for scripts, agents and the library.
+export const GITHUB = "https://github.com/peterheb/piquito";
+export const LIBRARY = "https://github.com/peterheb/libpiquito";
+export const PLAY =
+  "https://play.google.com/store/apps/details?id=net.pktito.app";
+export const APPSTORE = "https://apps.apple.com/app/id6829990587";
+export const MSSTORE = "https://apps.microsoft.com/detail/9MW58B2T1ZVW";
+
 export const SECTIONS = {
-  docs: { title: "Docs", blurb: "Using Piquito: installing it, the files it reads and writes, its models, and what its messages mean." },
-  developers: { title: "Developers", blurb: "Building with Piquito: its command line in scripts and agents, libpktito, pktito-server, benchmarks, and building from source." },
+  guide: { title: "Guide" },
+  developers: { title: "Developers" },
 } as const;
+export type Section = keyof typeof SECTIONS;

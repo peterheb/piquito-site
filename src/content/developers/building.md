@@ -1,62 +1,61 @@
 ---
 title: Building from source
-description: Build the Piquito app and piquito-cli from source on macOS, Windows and Linux.
-order: 5
+description: The Piquito app and piquito-cli build from github.com/peterheb/piquito.
+order: 6
 ---
 
-The app's source is [github.com/peterheb/pktito](https://github.com/peterheb/pktito). It carries a copy of libpktito in `vendor/pktito`, so one clone builds everything.
+The Piquito app and `piquito-cli` build from [github.com/peterheb/piquito](https://github.com/peterheb/piquito). The repository includes a vendored copy of `libpiquito` in `vendor/piquito`, so one clone builds everything.
 
-## What you need
+```sh
+git clone https://github.com/peterheb/piquito && cd piquito
+cargo install tauri-cli --version "^2" --locked
+cargo tauri dev               # run it
+```
 
-- Rust, and the Tauri CLI:
+## Requirements
 
-  ```sh
-  cargo install tauri-cli --version "^2" --locked
-  ```
-
-- A C compiler:
-  - **macOS**: Xcode's command line tools.
-  - **Windows**: [llvm-mingw](https://github.com/mstorsjo/llvm-mingw)'s clang, with rustup's `stable-x86_64-pc-windows-gnullvm` toolchain.
-  - **Linux**: gcc or clang.
+| System  | Needs                                                                                                                                    |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| All     | Rust and the Tauri CLI (above)                                                                                                           |
+| macOS   | Xcode command line tools                                                                                                                 |
+| Windows | [llvm-mingw](https://github.com/mstorsjo/llvm-mingw)'s `clang` (`bin` on PATH) and rustup's `stable-x86_64-pc-windows-gnullvm` toolchain |
+| Linux   | `gcc` or `clang`                                                                                                                         |
 
 ## macOS
 
 ```sh
-cargo tauri dev             # run it
-cargo tauri build           # the disk image
+cargo tauri build             # builds the .dmg
 ```
 
-`piquito-cli` is built with the app and bundled beside it.
+`piquito-cli` is built and bundled inside the app automatically.
 
 ## Windows
 
-Windows builds on Windows, x64 and Arm64 both with llvm-mingw's clang: rustup's `stable-x86_64-pc-windows-gnullvm` toolchain, with the `x86_64-pc-windows-gnullvm` target for x64 and `aarch64-pc-windows-gnullvm` for Arm64, cross-compiled on x64 Windows, and llvm-mingw's `bin` folder on the PATH. Everything is linked statically, so each program needs only Windows' own DLLs and its architecture's `WebView2Loader.dll`.
-
-`scripts/build-windows.ps1` makes the setup programs from a fresh clone. tauri-bundler adds `WebView2Loader.dll` only for targets ending in `-gnu`, so the script copies it in first; without it, the installed app doesn't start.
+`scripts/build-windows.ps1` builds both x64 and Arm64 installers from a fresh clone. Arm64 is cross-compiled on x64 Windows using `aarch64-pc-windows-gnullvm` (x64 uses `x86_64-pc-windows-gnullvm`).
 
 ```powershell
 scripts\build-windows.ps1 -Arch x64
 scripts\build-windows.ps1 -Arch arm64
 ```
 
+Everything is linked statically, so the binary depends only on standard Windows DLLs and its architecture's `WebView2Loader.dll`. Because `tauri-bundler` only bundles that DLL for `-gnu` targets, the build script copies it in manually (without it, the installed app won't start).
+
 ## Linux
 
 ```sh
-cargo tauri build --bundles deb   # the .deb
+cargo tauri build --bundles deb   # builds the .deb
 ```
 
-The .deb depends on ffmpeg and recommends xdg-utils, for opening links and folders.
+The `.deb` package depends on `ffmpeg` and recommends `xdg-utils` (for opening links and folders).
 
-## Formatting
-
-`scripts/fmt.sh` runs prettier, cargo fmt, swift-format, ruff and ktfmt over the whole project, each at its defaults. Before a commit:
+## Before committing
 
 ```sh
 scripts/fmt.sh --check
 ```
 
-`scripts/fmt.sh` alone formats what `--check` finds due.
+This runs `prettier`, `cargo fmt`, `swift-format`, `ruff`, and `ktfmt` across the repo. Run `scripts/fmt.sh` without flags to format everything automatically.
 
-## libpktito
+## Updating libpiquito
 
-`scripts/vendor-pktito.sh` copies the library's sources into `vendor/pktito`, and `vendor/pktito/VENDORED` names the commit. To build the library on its own, see [libpktito](/developers/library).
+`scripts/vendor-piquito.sh` copies `libpiquito`'s sources into `vendor/piquito` and records the commit in `vendor/piquito/VENDORED`. To build the library standalone, see [libpiquito](/developers/library).

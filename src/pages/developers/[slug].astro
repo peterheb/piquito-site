@@ -1,25 +1,18 @@
 ---
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
 import Docs from "../../layouts/Docs.astro";
+import { pagesOf } from "../../lib/prose";
 import { PLACEHOLDER, chartHtml } from "../../lib/alicebench";
 import { PLACEHOLDER as BESIDE, chartsHtml } from "../../lib/besidellm";
 
 export async function getStaticPaths() {
-  const pages = (await getCollection("developers")).sort((a, b) => a.data.order - b.data.order);
-  return pages.map((entry) => ({ params: { slug: entry.id }, props: { entry, pages } }));
+  return (await pagesOf("developers")).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
-const { entry, pages } = Astro.props;
-const { Content, headings } = await render(entry);
+const { entry } = Astro.props;
+const { headings } = await render(entry);
 // a page with a chart's placeholder gets the chart in its place: AliceBench's
 // (benchmarks.md) from src/lib/alicebench.ts, the server's beside an LLM
 // (server.md) from src/lib/besidellm.ts
-const html = entry.rendered?.html ?? "";
-const chart = html.includes(PLACEHOLDER)
-  ? html.replace(PLACEHOLDER, chartHtml())
-  : html.includes(BESIDE)
-    ? html.replace(BESIDE, chartsHtml())
-    : null;
+const html = (entry.rendered?.html ?? "").replace(PLACEHOLDER, chartHtml).replace(BESIDE, chartsHtml);
 ---
-<Docs section="developers" pages={pages} id={entry.id} title={entry.data.title} description={entry.data.description} headings={headings}>
-  {chart ? <Fragment set:html={chart} /> : <Content />}
-</Docs>
+<Docs section="developers" entry={entry} headings={headings} html={html} />

@@ -1,42 +1,26 @@
 ---
-import Base from "../layouts/Base.astro";
-import Arrow from "../components/Arrow.astro";
-import { GITHUB, LIBRARY } from "../lib/site";
+import { getEntry } from "astro:content";
+import Page from "../layouts/Page.astro";
+import { prepare } from "../lib/prose";
+const entry = (await getEntry("pages", "about"))!;
+const { lede, html } = prepare(entry.rendered?.html ?? "");
 ---
-<Base title="About Piquito" description="What Piquito is, who makes it, and the licenses of its code, models and typefaces." current="about">
-  <main class="wrap">
-    <section class="page-head about-head">
-      <div>
-        <h1 class="display">About</h1>
-        <p class="measure">Piquito turns speech into text on your own computer or phone, with open speech models from Cohere and NVIDIA. It is an app for macOS, Windows, Linux, Android, iPhone and iPad, and a C library, libpktito, for anything with a C compiler. Both are open source under the MIT license.</p>
-        <p class="measure"><Arrow href={GITHUB}>The app on GitHub</Arrow> &nbsp; <Arrow href={LIBRARY}>The library</Arrow></p>
-      </div>
-      <div class="mascot-stage" id="mascot-stage" hidden>
-        <canvas id="mascot" tabindex="0" role="img" aria-label="Piquito's mascot, a budgie beside a speech bubble and a transcript. Drag it or use the arrow keys to turn it; click it or press Enter and it chirps."></canvas>
-      </div>
-    </section>
-    <section class="part">
-      <h2 class="lead">Credits and licenses</h2>
-      <dl class="kv">
-        <dt>Piquito</dt><dd>© 2026 Peter Hebert, MIT license</dd>
-        <dt>Cohere Transcribe 2</dt><dd>Cohere's <a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano">cohere-transcribe-2.0-nano</a> and <a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0">cohere-transcribe-2.0</a>, under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>, modified by Piquito (partly quantized to int8)</dd>
-        <dt>Parakeet</dt><dd>Moondream's <a href="https://huggingface.co/moondream/parakeet-ultra">parakeet-ultra</a>, post-trained from NVIDIA's parakeet-tdt-0.6b-v3, and NVIDIA's <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2">parakeet-tdt-0.6b-v2</a> and <a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3">-v3</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified by Piquito (partly quantized to int8)</dd>
-        <dt>The speaker models</dt><dd>NVIDIA's <a href="https://huggingface.co/nvidia/Nemotron-3-Diarization">Nemotron 3 Diarization</a>, under <a href="https://openmdw.ai/license/1-1/">OpenMDW 1.1</a>, and Palabra.ai's <a href="https://github.com/PalabraAI/redimnet2/releases/tag/v1.0.0">ReDimNet2 B4</a>, MIT, Copyright (c) 2026 Palabra.ai, Copyright (c) 2024 ID R&amp;D, Inc.; both modified by Piquito (partly quantized to int8)</dd>
-        <dt>Silero VAD</dt><dd>MIT, Copyright (c) 2020-present Silero Team</dd>
-        <dt>Typefaces</dt><dd>Archivo and Commit Mono, SIL Open Font License 1.1 (<a href="/fonts/Archivo-OFL.txt">Archivo</a>, <a href="/fonts/CommitMono-OFL.txt">Commit Mono</a>)</dd>
-        <dt>Icons</dt><dd>After Feather, MIT</dd>
-      </dl>
-      <p class="measure">Piquito is not affiliated with or endorsed by the models' makers.</p>
-    </section>
-  </main>
+<Page title={entry.data.title} description={entry.data.description} heading={entry.data.title} lede={lede} current="about">
+  <div class="mascot-stage" id="mascot-stage" slot="aside" hidden>
+    <canvas id="mascot" tabindex="0" role="img" aria-label="Piquito's mascot, a budgie beside a speech bubble and a transcript. Drag it or use the arrow keys to turn it; click it or press Enter and it chirps."></canvas>
+  </div>
+  <Fragment set:html={html} />
   <script is:inline src="/mascot/mascot-model.js"></script>
   <script is:inline src="/mascot/mascot.js"></script>
   <script is:inline>
     // the budgie, where WebGL 2 draws it, turned 25° toward the words beside
     // it, near enough to facing us; nothing where it can't
-    const stage = document.getElementById("mascot-stage");
-    stage.hidden = false;
-    const m = window.drawMascot && drawMascot(stage, document.getElementById("mascot"), { yaw: -25 });
-    if (m) m.show(); else stage.hidden = true;
+    {
+      const stage = document.getElementById("mascot-stage");
+      stage.hidden = false;
+      const m = window.drawMascot && drawMascot(stage, document.getElementById("mascot"), { yaw: -25 });
+      if (m) m.show();
+      else stage.hidden = true;
+    }
   </script>
-</Base>
+</Page>

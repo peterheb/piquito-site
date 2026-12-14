@@ -2,7 +2,6 @@
 // Every page: the head, the header and the footer around its main.
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import "../styles/base.css";
 import "../styles/site.css";
 const { title, description, current = "" } = Astro.props;
 ---
@@ -13,8 +12,7 @@ const { title, description, current = "" } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <!-- piquito.net's address for the page, which pktito.net, the old name
-         that serves the same files, points search engines to -->
+    <!-- the page's one address, for search engines -->
     {!Astro.url.pathname.startsWith("/404") && <link rel="canonical" href={new URL(Astro.url.pathname.replace(/(index)?\.html$/, ""), Astro.site)} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <!-- the first screen's three Archivo weights, fetched with the page
@@ -36,7 +34,7 @@ const { title, description, current = "" } = Astro.props;
       {
         const copy = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9"/><path d="M11 5V2H2v9h3"/></svg>';
         const done = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>';
-        for (const pre of document.querySelectorAll(".prose pre, .faq pre")) {
+        for (const pre of document.querySelectorAll(".prose pre")) {
           const box = document.createElement("div");
           box.className = "codebox";
           pre.replaceWith(box);
