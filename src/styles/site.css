@@ -802,6 +802,19 @@ h2.lead {
 .prose table.marks .no {
   color: var(--ink-muted);
 }
+/* ◐: a ring half filled, in the ink, the size of a lowercase letter */
+.half {
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  vertical-align: -0.02em;
+}
+.prose .key .half {
+  margin-right: 0.2em;
+}
 @media (max-width: 420px) {
   .prose table.marks :is(th, td) {
     padding-inline: 8px;

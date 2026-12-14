@@ -14,7 +14,9 @@ import shots from "./shots.json";
  *  light and dark pair in a frame, at the size shots.json records for it
  *  (half its pixels: the shots are taken at 2x). A table of ✓ and –
  *  cells (Choosing a model's languages) is a "marks" table: each mark says
- *  Yes or No to a screen reader, which reads "–" as punctuation. */
+ *  Yes or No to a screen reader, which reads "–" as punctuation, and a ◐
+ *  (transcribes it, with far more mistakes) says Many errors; the ◐ that
+ *  opens the key under the table is drawn the same. */
 export function prepare(html: string) {
   let lede = "",
     meta = "";
@@ -38,6 +40,10 @@ export function prepare(html: string) {
       /<p><img src="\/shots\/([a-z0-9-]+)-light\.webp" alt="([^"]*)"\s*\/?><\/p>/g,
       (_, name: string, alt: string) => shot(name, alt),
     )
+    .replace(
+      /<p>◐ /g,
+      `<p class="key"><span aria-hidden="true">${HALF}</span> `,
+    )
     .replace(/<table>([\s\S]*?)<\/table>/g, (table, inner: string) =>
       /<td[^>]*>✓<\/td>/.test(inner)
         ? `<table class="marks">${marks(inner)}</table>`
@@ -46,12 +52,16 @@ export function prepare(html: string) {
   return { lede, meta, html };
 }
 
+/** ◐, drawn (site.css, .half) rather than set, as fonts draw it unalike:
+ *  the model takes the language but makes far more mistakes there. */
+const HALF = '<i class="half"></i>';
 const mark = (cls: string, glyph: string, word: string) =>
   `<td$1 class="${cls}"><span aria-hidden="true">${glyph}</span><span class="vh">${word}</span></td>`;
 const marks = (rows: string) =>
   rows
     .replace(/<td([^>]*)>✓<\/td>/g, mark("yes", "✓", "Yes"))
-    .replace(/<td([^>]*)>–<\/td>/g, mark("no", "–", "No"));
+    .replace(/<td([^>]*)>–<\/td>/g, mark("no", "–", "No"))
+    .replace(/<td([^>]*)>◐<\/td>/g, mark("weak", HALF, "Many errors"));
 
 const shot = (name: string, alt: string) => {
   const size = (shots as Record<string, [number, number]>)[name];

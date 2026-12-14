@@ -79,7 +79,7 @@ You don't have to download models through Piquito. To use a `.pkf` file you alre
 | Finnish    |                 –                  |            ✓             |
 | French     |                 ✓                  |            ✓             |
 | German     |                 ✓                  |            ✓             |
-| Greek      |                 ✓                  |            –             |
+| Greek      |                 ✓                  |            ◐             |
 | Hungarian  |                 –                  |            ✓             |
 | Italian    |                 ✓                  |            ✓             |
 | Japanese   |                 ✓                  |            –             |
@@ -98,4 +98,4 @@ You don't have to download models through Piquito. To use a `.pkf` file you alre
 | Ukrainian  |                 –                  |            ✓             |
 | Vietnamese |                 ✓                  |            –             |
 
-Parakeet v2 transcribes English only. Parakeet v3 and Ultra also transcribe Greek, but they get about a third of its words wrong where Cohere's models get under one in ten, so Piquito offers only Cohere's models for Greek.
+◐ The model transcribes the language, but makes far more mistakes there than a model marked ✓, so Piquito doesn't offer it for that language. Parakeet v2 transcribes English only.
