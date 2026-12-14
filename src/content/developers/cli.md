@@ -151,7 +151,7 @@ Existing transcripts are never overwritten; a second `talk.txt` becomes `talk 2.
 
 Times are in seconds, to the millisecond. Without `--speakers`, `models.diarizer`, `speakers`, and `speaker` are omitted.
 
-- **`models`** names each model by its catalog name and the SHA-256 of its file; `asked` lists every option that shaped the transcript; `marks` lists the passages the app marks for a second look.
+- **`models`** names each model by its catalog name and its `id`, the SHA-256 of its weights; `asked` lists every option that shaped the transcript; `marks` lists the passages the app marks for a second look.
 - **`language`** is the language you asked for with the app's language menu, or else the one the transcript is guessed to be in (`null` if there are too few words to tell).
 - **`speakers`** are numbered from 1 in the order they first speak. Voices heard too briefly to separate are grouped into `{ "id": 0, "name": "Other", "other": true }`, which may include more than one person—count distinct speakers using entries without `other`.
 - **`captions`** are the cues written to `.srt` and `.vtt`.

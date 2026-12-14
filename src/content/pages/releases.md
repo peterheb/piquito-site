@@ -1,6 +1,6 @@
 ---
 title: Release notes
-description: pktito is now Piquito.
+description: What changed in each version of Piquito, which was called pktito before 1.0.
 ---
 
 ## 1.0

@@ -1,6 +1,6 @@
 ---
 title: Saving and sharing
-description: Press Ctrl+S to save as text and Ctrl+Shift+S for subtitles (⌘S and ⌘⇧S on a Mac).
+description: Save a transcript as text, Markdown, subtitles (SRT or WebVTT) or JSON, one file or many at once.
 order: 6
 ---
 
