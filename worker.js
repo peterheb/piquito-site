@@ -4,7 +4,7 @@
    from the R2 bucket bound as RELEASES:
 
      /download/macos, /download/windows, /download/windows-arm64,
-     /download/linux-deb, /download/linux-deb-arm64; pktito-cli alone,
+     /download/linux-deb, /download/linux-deb-arm64; piquito-cli alone,
      /download/cli-macos, /download/cli-windows, /download/cli-windows-arm64,
      /download/cli-linux, /download/cli-linux-arm64; and the release's
      checksums, /download/sha256sums
@@ -13,16 +13,31 @@
          the file, which never changes once posted: cached for a year
 
    The bucket holds latest.json at its top,
-     {"version": "0.1.0", "files": {"macos": "pktito_0.1.0_aarch64.dmg", ...}}
+     {"version": "1.0.0", "files": {"macos": "Piquito_1.0.0_aarch64.dmg", ...}}
    and each release's files under <version>/. A system it names no file
    for goes to /soon; anything else gets the 404 page.
 
    A download that starts adds one to its file's count for the day, in
    the D1 database bound as STATS (migrations/): a count and nothing
    else, no address and nothing that tells one visitor from another, as
-   the About page says. */
+   the Privacy page says.
+
+   The Guide was the Docs before 1.0, at /docs: 1.0's release candidates
+   link there, and pktito.net, the site's old name, sends 0.9's links
+   here. Each old page, and its .md, goes to its Guide page for good
+   (301), and anything else under /docs to the Guide. */
 
 const IMMUTABLE = "public, max-age=31536000, immutable";
+
+// the Docs' pages before 1.0, by their Guide pages' names
+const DOCS = {
+  "getting-started": "getting-started",
+  models: "choosing-a-model",
+  speakers: "speakers",
+  saving: "saving",
+  formats: "files",
+  troubleshooting: "troubleshooting",
+};
 
 export default {
   async fetch(request, env, ctx) {
@@ -41,6 +56,7 @@ export default {
     } catch {
       return env.ASSETS.fetch(request); // a malformed %-escape
     }
+    if (parts[0] === "docs") return docs(at, parts.slice(1));
     if (
       parts[0] === "download" &&
       (request.method === "GET" || request.method === "HEAD")
@@ -52,6 +68,18 @@ export default {
     return env.ASSETS.fetch(request);
   },
 };
+
+/* /docs/<page> and /docs/<page>.md to the same page of the Guide; /docs
+   itself, and an address under it the Docs never had, to the Guide. The
+   query string comes along. */
+function docs(at, rest) {
+  const [page = "", ...more] = rest;
+  const md = page.endsWith(".md");
+  const name = page.replace(/\.(md|html)$/, "");
+  const to = !more.length && Object.hasOwn(DOCS, name) ? DOCS[name] : null;
+  at.pathname = to ? `/guide/${to}${md ? ".md" : ""}` : "/guide";
+  return Response.redirect(at.toString(), 301);
+}
 
 /* A release's file for one system, by way of latest.json, so the site's
    links stay put from release to release. */
