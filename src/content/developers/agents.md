@@ -15,7 +15,7 @@ cli-windows-arm64, cli-linux (x86-64) or cli-linux-arm64, and
 check it against https://piquito.net/download/sha256sums; on
 Windows, save it as piquito-cli.exe, and on macOS or Linux,
 chmod +x it. Then run
-`piquito-cli download cohere-transcribe-2.0-nano` once (502 MB;
+`piquito-cli download cohere-transcribe-2.0-nano` once (479 MB;
 14 languages, English, Chinese, Japanese, Korean and Arabic among
 them; use parakeet-ultra for a European language it lacks) and
 transcribe with `piquito-cli -q --json FILE`, reading the JSON

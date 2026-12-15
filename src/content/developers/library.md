@@ -15,7 +15,7 @@ make                   # builds piquito-c with every backend for this CPU family
 
 Builds on Linux, macOS, Windows 10+, and Android. On Windows, run the same commands in an [MSYS2](https://www.msys2.org) UCRT64 shell (or CLANGARM64 on Windows on Arm). See the [README](https://github.com/peterheb/libpiquito) for required packages.
 
-Each model is a single `.pkf` file, memory-mapped rather than copied, so a device needs RAM for the file plus a little headroom. Cohere nano is 502 MB (see [Choosing a model](/guide/choosing-a-model)). Parakeet v2 and v3 can also be converted directly from NVIDIA's checkpoints using only Python and NumPy.
+Each model is a single `.pkf` file, memory-mapped rather than copied, so a device needs RAM for the file plus a little headroom. Cohere nano is 479 MB (see [Choosing a model](/guide/choosing-a-model)). Parakeet v2 and v3 can also be converted directly from NVIDIA's checkpoints using only Python and NumPy.
 
 ## The API
 

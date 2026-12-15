@@ -55,7 +55,7 @@ cd ../piquito-server && cargo build --release
 | `--ffmpeg PATH`      | Path to `ffmpeg` 6.0+ for formats other than WAV and AIFF.                                                                                            |
 | `--no-idle-release`  | Keep worker buffers allocated while idle (by default they are freed after 30 s).                                                                      |
 
-The model file is memory-mapped once and shared across all workers (502 MB for Cohere nano, 2.2 GB for Cohere 2B). Each worker adds its own working memory. Uploads and decoded samples use scratch space on disk: roughly `--max-requests` × (`--max-upload-mb` + 230 MB × `--max-hours`), or ~1.4 GB with the limits above.
+The model file is memory-mapped once and shared across all workers (479 MB for Cohere nano, 2.2 GB for Cohere 2B). Each worker adds its own working memory. Uploads and decoded samples use scratch space on disk: roughly `--max-requests` × (`--max-upload-mb` + 230 MB × `--max-hours`), or ~1.4 GB with the limits above.
 
 ## The API
 

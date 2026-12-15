@@ -12,7 +12,7 @@ Open speech models improve quickly. New ones are added when they're clearly more
 
 | Model                                                                        | Download | Languages                      |
 | ---------------------------------------------------------------------------- | -------- | ------------------------------ |
-| Cohere Transcribe 2 nano<br><small>Cohere, December 2026</small>             | ~500 MB  | 14                             |
+| Cohere Transcribe 2 nano<br><small>Cohere, December 2026</small>             | ~480 MB  | 14                             |
 | Cohere Transcribe 2 (2B)<br><small>Cohere, December 2026</small>             | ~2.2 GB  | Same 14; more accurate, slower |
 | Parakeet Ultra<br><small>Moondream, from NVIDIA's v3, September 2026</small> | ~650 MB  | 24 European                    |
 | Parakeet v2<br><small>NVIDIA, May 2025</small>                               | ~620 MB  | English                        |

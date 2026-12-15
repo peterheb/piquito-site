@@ -87,7 +87,7 @@ Existing transcripts are never overwritten; a second `talk.txt` becomes `talk 2.
   "models": {
     "recognizer": {
       "name": "cohere-transcribe-2.0-nano",
-      "id": "b565626ad5f760cefe2dc47e5679a7efaa8422504c7f32a65a663206c1519b0e",
+      "id": "3b579bc101d03c8e6a674bc18a17099e1e1c6f9163617eb626ec49a300e37b7a",
       "family": "cohere-asr"
     },
     "diarizer": {
