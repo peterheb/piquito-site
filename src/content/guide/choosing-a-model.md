@@ -8,16 +8,16 @@ Piquito runs open speech models from labs like Cohere and NVIDIA right on your d
 
 ## The models
 
-Open speech models improve quickly. We test new releases as they come out and add support whenever a model is a meaningful upgrade in accuracy, speed, or language coverage.
+Open speech models improve quickly. New ones are added when they're clearly more accurate or faster, or cover new languages.
 
-| Model                    | Download | Languages                      | Made by                 | Released |
-| ------------------------ | -------- | ------------------------------ | ----------------------- | -------- |
-| Cohere Transcribe 2 nano | ~500 MB  | 14                             | Cohere                  | Dec 2026 |
-| Cohere Transcribe 2 (2B) | ~2.2 GB  | Same 14; more accurate, slower | Cohere                  | Dec 2026 |
-| Parakeet Ultra           | ~650 MB  | 24 European                    | Moondream (from NVIDIA) | Sep 2026 |
-| Parakeet v2              | ~620 MB  | English                        | NVIDIA                  | May 2025 |
+| Model                                                                        | Download | Languages                      |
+| ---------------------------------------------------------------------------- | -------- | ------------------------------ |
+| Cohere Transcribe 2 nano<br><small>Cohere, December 2026</small>             | ~500 MB  | 14                             |
+| Cohere Transcribe 2 (2B)<br><small>Cohere, December 2026</small>             | ~2.2 GB  | Same 14; more accurate, slower |
+| Parakeet Ultra<br><small>Moondream, from NVIDIA's v3, September 2026</small> | ~650 MB  | 24 European                    |
+| Parakeet v2<br><small>NVIDIA, May 2025</small>                               | ~620 MB  | English                        |
 
-Download sizes vary slightly by device, because Piquito fetches the version built for your hardware. Models use Piquito's own `.pkf` format, with an extra file built for Apple's Neural Engine or a Snapdragon NPU where your device has one.
+Download sizes vary slightly by device, because Piquito fetches the version built for your hardware; a Mac's are a little smaller than the sizes above, for example. Models use Piquito's own `.pkf` format, with an extra file built for Apple's Neural Engine or a Snapdragon NPU where your device has one.
 
 ## What Piquito recommends
 
@@ -43,13 +43,13 @@ Each model shows up to five dots per language, comparing models **within that la
 
 ![Setup's All models list for English: Cohere nano with five dots and the Recommended tag, its details open; Cohere 2B with five dots; Parakeet Ultra with four; Parakeet v2 with three.](/shots/models-light.webp)
 
-| Dots  | Errors, compared with the most accurate model for that language |
-| ----- | --------------------------------------------------------------- |
-| ●●●●● | within 1 more word wrong in 100                                 |
-| ●●●●○ | within 2.5 more                                                 |
-| ●●●○○ | within 5 more                                                   |
-| ●●○○○ | within 10 more                                                  |
-| ●○○○○ | more than 10 more                                               |
+| Dots  | Words wrong per 100, compared with the most accurate model for that language |
+| ----- | ---------------------------------------------------------------------------- |
+| ●●●●● | up to 1 more                                                                 |
+| ●●●●○ | 1 to 2.5 more                                                                |
+| ●●●○○ | 2.5 to 5 more                                                                |
+| ●●○○○ | 5 to 10 more                                                                 |
+| ●○○○○ | over 10 more                                                                 |
 
 Dots don't compare languages against each other. Five dots in Greek means it's within a word in 100 of the best model Piquito offers for Greek—not that Greek will be as accurate as English.
 
@@ -69,37 +69,37 @@ You don't have to download models through Piquito. To use a `.pkf` file you alre
 
 Find your language to see which models transcribe it. Parakeet v2 isn't in the table because it transcribes English only.
 
-| Language   | Cohere Transcribe 2<br>nano and 2B | Parakeet<br>v3 and Ultra |
-| ---------- | :--------------------------------: | :----------------------: |
-| Arabic     |                 ✓                  |            –             |
-| Bulgarian  |                 –                  |            ✓             |
-| Chinese    |                 ✓                  |            –             |
-| Croatian   |                 –                  |            ✓             |
-| Czech      |                 –                  |            ✓             |
-| Danish     |                 –                  |            ✓             |
-| Dutch      |                 ✓                  |            ✓             |
-| English    |                 ✓                  |            ✓             |
-| Estonian   |                 –                  |            ✓             |
-| Finnish    |                 –                  |            ✓             |
-| French     |                 ✓                  |            ✓             |
-| German     |                 ✓                  |            ✓             |
-| Greek      |                 ✓                  |            ◐             |
-| Hungarian  |                 –                  |            ✓             |
-| Italian    |                 ✓                  |            ✓             |
-| Japanese   |                 ✓                  |            –             |
-| Korean     |                 ✓                  |            –             |
-| Latvian    |                 –                  |            ✓             |
-| Lithuanian |                 –                  |            ✓             |
-| Maltese    |                 –                  |            ✓             |
-| Polish     |                 ✓                  |            ✓             |
-| Portuguese |                 ✓                  |            ✓             |
-| Romanian   |                 –                  |            ✓             |
-| Russian    |                 –                  |            ✓             |
-| Slovak     |                 –                  |            ✓             |
-| Slovenian  |                 –                  |            ✓             |
-| Spanish    |                 ✓                  |            ✓             |
-| Swedish    |                 –                  |            ✓             |
-| Ukrainian  |                 –                  |            ✓             |
-| Vietnamese |                 ✓                  |            –             |
+| Language   | Cohere Transcribe 2<br>nano and 2B | Parakeet<br>Ultra |
+| ---------- | :--------------------------------: | :---------------: |
+| Arabic     |                 ✓                  |         –         |
+| Bulgarian  |                 –                  |         ✓         |
+| Chinese    |                 ✓                  |         –         |
+| Croatian   |                 –                  |         ✓         |
+| Czech      |                 –                  |         ✓         |
+| Danish     |                 –                  |         ✓         |
+| Dutch      |                 ✓                  |         ✓         |
+| English    |                 ✓                  |         ✓         |
+| Estonian   |                 –                  |         ✓         |
+| Finnish    |                 –                  |         ✓         |
+| French     |                 ✓                  |         ✓         |
+| German     |                 ✓                  |         ✓         |
+| Greek      |                 ✓                  |         ◐         |
+| Hungarian  |                 –                  |         ✓         |
+| Italian    |                 ✓                  |         ✓         |
+| Japanese   |                 ✓                  |         –         |
+| Korean     |                 ✓                  |         –         |
+| Latvian    |                 –                  |         ✓         |
+| Lithuanian |                 –                  |         ✓         |
+| Maltese    |                 –                  |         ✓         |
+| Polish     |                 ✓                  |         ✓         |
+| Portuguese |                 ✓                  |         ✓         |
+| Romanian   |                 –                  |         ✓         |
+| Russian    |                 –                  |         ✓         |
+| Slovak     |                 –                  |         ✓         |
+| Slovenian  |                 –                  |         ✓         |
+| Spanish    |                 ✓                  |         ✓         |
+| Swedish    |                 –                  |         ✓         |
+| Ukrainian  |                 –                  |         ✓         |
+| Vietnamese |                 ✓                  |         –         |
 
 ◐ The model transcribes the language, but makes far more mistakes there than a model marked ✓, so Piquito doesn't offer it for that language.

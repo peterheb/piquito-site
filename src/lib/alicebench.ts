@@ -128,7 +128,7 @@ export const MACHINES: Machine[] = [
   },
   {
     id: "rtx3060",
-    name: "Laptop",
+    name: "Windows laptop (2022)",
     about: "14 cores, Intel Core i7-12800H, RTX 3060 Laptop",
     accel: {
       kind: "GPU",
@@ -281,6 +281,16 @@ export function clock(x: number, seconds?: number) {
   return h ? `${h}:${two(m)}:${two(q)}` : `${m}:${two(q)}`;
 }
 
+/** The whole book's time in words for the chart: 6 s, 1 min 4 s, 2 h 32 min. */
+function spoken(x: number, seconds?: number) {
+  const s = Math.round(seconds ?? BOOK_SECONDS / x);
+  if (s < 60) return `${s} s`;
+  const m = Math.floor(s / 60);
+  if (s < 600) return s % 60 ? `${m} min ${s % 60} s` : `${m} min`;
+  if (s < 3600) return `${Math.round(s / 60)} min`;
+  return `${Math.floor(s / 3600)} h ${Math.round((s % 3600) / 60)} min`;
+}
+
 const fmt = (x: number) =>
   x >= 1000
     ? Math.round(x).toLocaleString("en-US")
@@ -339,7 +349,14 @@ function figure(model: ModelId, shown: boolean) {
     ]
       .filter(Boolean)
       .join(" · ");
-    return `<div class="ab-row"><div class="ab-name"><b>${esc(m.name)}</b><span>${esc(m.about)}</span>${said ? `<span>${said}</span>` : ""}</div><div class="ab-track" aria-hidden="true">${grid}${marks.join("")}</div><div class="ab-val"><b>${fmt(accel ?? cpu!)}×</b></div></div>`;
+    // the figure, and under it the whole book's time, which a reader who
+    // does not think in × real time can take in
+    const best = accel ?? cpu!;
+    const took = spoken(
+      best,
+      accel !== undefined ? m.accel!.seconds?.[model] : m.cpu!.seconds?.[model],
+    );
+    return `<div class="ab-row"><div class="ab-name"><b>${esc(m.name)}</b><span>${esc(m.about)}</span>${said ? `<span>${said}</span>` : ""}</div><div class="ab-track" aria-hidden="true">${grid}${marks.join("")}</div><div class="ab-val"><b>${fmt(best)}×</b><span>${took}</span></div></div>`;
   });
   const axis = `<div class="ab-row ab-axis" aria-hidden="true"><span></span><div class="ab-scale">${ticks
     .map(
@@ -347,7 +364,7 @@ function figure(model: ModelId, shown: boolean) {
         `<span class="${i === 0 ? "first" : ""}" style="left:${pos(t)}%">${t.toLocaleString("en-US")}</span>`,
     )
     .join("")}</div><span></span></div>`;
-  const legend = `<div class="ab-legend" aria-hidden="true"><span><i class="ab-k ab-cpu"></i>CPU</span><span><i class="ab-k ab-accel"></i>GPU, Neural Engine or NPU</span><span>× real time, log scale</span></div>`;
+  const legend = `<div class="ab-legend" aria-hidden="true"><span><i class="ab-k ab-cpu"></i>CPU</span><span><i class="ab-k ab-accel"></i>GPU, Neural Engine or NPU</span><span>× real time, log scale, with the time the whole book took under it</span></div>`;
   return `<figure class="ab" data-model="${model}"${shown ? "" : " hidden"} aria-label="AliceBench with ${esc(name)}, by machine, fastest first">${legend}${axis}${rows.join("")}</figure>`;
 }
 
@@ -374,7 +391,11 @@ export function tableMarkdown() {
       const label = `${m.name} (${m.about})`;
       const runs: [string, number | undefined, number | undefined][] = [
         [
-          m.accel ? `${m.accel.kind} (${m.accel.path})` : "",
+          !m.accel
+            ? ""
+            : m.accel.path === m.accel.kind
+              ? m.accel.kind
+              : `${m.accel.kind} (${m.accel.path})`,
           m.accel?.x[model.id],
           m.accel?.seconds?.[model.id],
         ],

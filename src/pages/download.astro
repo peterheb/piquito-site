@@ -10,7 +10,7 @@ import Flight from "../components/Flight.astro";
 import Get from "../components/Get.astro";
 import { prepare } from "../lib/prose";
 import { RELEASES } from "../lib/releases";
-import { GITHUB, LIBRARY } from "../lib/site";
+import { GITHUB, LIBRARY, SERVER } from "../lib/site";
 const entry = (await getEntry("pages", "download"))!;
 const { lede } = prepare(entry.rendered?.html ?? "");
 const latest = RELEASES[0];
@@ -19,11 +19,11 @@ const latest = RELEASES[0];
   <Flight slot="aside" variant="down" class="flight-head" />
   <Get mode="full" />
   <p>
-    Store versions update on their own. Direct downloads don't check for updates, because Piquito only goes online when you ask it to download a model (we're old-fashioned like that). The <a href="/releases">release notes</a> list each new version, and <a href="/download/sha256sums"><code>SHA256SUMS</code></a> has the checksums of this one's files.
+    Store versions update on their own. Direct downloads don’t check for updates, because Piquito only goes online when you ask it to download a model (we’re old-fashioned like that). The <a href="/releases">release notes</a> list each new version, and <a href="/download/sha256sums"><code>SHA256SUMS</code></a> has the checksums of this release’s files.
   </p>
   <h2>Command-line tool</h2>
-  <p>The direct downloads include <code>piquito-cli</code> for scripts and batch jobs. For a server or an agent's sandbox, it comes on its own as well. <a href="/developers/cli">How to use it →</a></p>
+  <p>The direct downloads and the Microsoft Store version include <code>piquito-cli</code> for scripts and batch jobs; the Mac App Store version doesn’t. For a server or an agent's sandbox, it comes on its own as well. <a href="/developers/cli">How to use it →</a></p>
   <Get mode="cli" />
   <h2>Source code</h2>
-  <p>Piquito is open source under the MIT license: <a href={GITHUB}>the app</a> and <a href={LIBRARY}>the speech engine, libpiquito</a>.</p>
+  <p>Piquito is open source under the MIT license: <a href={GITHUB}>the app</a>, <a href={LIBRARY}>the speech engine, libpiquito</a>, and <a href={SERVER}>piquito-server</a>.</p>
 </Page>

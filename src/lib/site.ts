@@ -3,6 +3,7 @@
 // (src/content/developers), for scripts, agents and the library.
 export const GITHUB = "https://github.com/peterheb/piquito";
 export const LIBRARY = "https://github.com/peterheb/libpiquito";
+export const SERVER = "https://github.com/peterheb/piquito-server";
 export const PLAY =
   "https://play.google.com/store/apps/details?id=net.pktito.app";
 export const APPSTORE = "https://apps.apple.com/app/id6829990587";

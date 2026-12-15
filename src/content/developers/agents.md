@@ -52,5 +52,5 @@ Start with `cohere-transcribe-2.0-nano`. It covers 14 languages: English, Spanis
 ## Machine-readable docs
 
 - [llms.txt](https://piquito.net/llms.txt): a summary with links to every page.
-- [llms-full.txt](https://piquito.net/llms-full.txt): the entire site in one file.
+- [llms-full.txt](https://piquito.net/llms-full.txt): every Guide and Developers page in one file.
 - Append `.md` to any Guide or Developers URL to fetch it as plain Markdown (e.g., [piquito.net/developers/cli.md](https://piquito.net/developers/cli.md)).

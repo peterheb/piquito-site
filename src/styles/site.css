@@ -182,6 +182,7 @@ h2.lead {
 .site-nav .pk-btn[aria-current="page"] {
   background-color: var(--sunk);
   color: var(--ink);
+  text-decoration: none;
 }
 /* on a phone the links fold into a menu; Download stays out */
 .nav-more {
@@ -211,7 +212,8 @@ h2.lead {
     0 0 0 1px var(--menu-edge);
 }
 .nav-menu a {
-  padding: 10px 12px;
+  padding: 12px;
+  line-height: 20px;
   border-radius: var(--radius-sm);
 }
 .nav-menu a:hover {
@@ -448,8 +450,13 @@ h2.lead {
 .hero .display {
   max-width: 9.5em;
 }
+/* the lead under the headline is the page-head lede's size and ink, so the
+   headline and the Download button carry the first screen */
 .hero .lead {
-  max-width: 21em;
+  max-width: 28em;
+  font: 400 20px/1.5 var(--font-sans);
+  letter-spacing: 0;
+  color: var(--ink-muted);
 }
 .hero .frame {
   justify-self: end;
@@ -807,7 +814,9 @@ h2.lead {
   place-items: center;
   padding: 0;
   border: 0;
-  background: none;
+  border-radius: var(--radius-sm);
+  background: var(--term);
+  box-shadow: -10px 0 10px var(--term);
   color: var(--term-dim);
   opacity: 0.55;
   cursor: pointer;
@@ -853,7 +862,10 @@ h2.lead {
 .prose tbody tr:nth-child(even) {
   background: var(--surface);
 }
-.prose td code {
+/* a name in a table's first column (a flag, a variable) stays whole, so
+   --model never breaks at its dashes; code elsewhere in a table, a path or
+   a URL, wraps like any code rather than stretch the table past the column */
+.prose td:first-child code {
   white-space: nowrap;
 }
 /* a table of marks (lib/prose.ts): a heading breaks only where it was
@@ -929,6 +941,10 @@ h2.lead {
   gap: var(--space-4);
   margin-top: calc(var(--space-6) - var(--space-4));
 }
+.pager > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
 .pager a {
   display: grid;
   gap: var(--space-2);
@@ -936,8 +952,6 @@ h2.lead {
   background: var(--surface);
   color: var(--ink);
   text-decoration: none;
-  flex: 1 1 0;
-  min-width: 0;
 }
 .pager a:hover {
   background-image: linear-gradient(var(--tint), var(--tint));
@@ -1281,6 +1295,9 @@ h2.lead {
     display: none;
   }
 }
+/* on a phone a row is its name, what it needs, its store badge, then the
+   direct downloads with their kind (.dmg, .exe) over them, so a kind never
+   reads as the badge's */
 @media (max-width: 640px) {
   .get {
     grid-template-columns: minmax(0, 1fr);
@@ -1288,11 +1305,30 @@ h2.lead {
   .get li {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2);
+    gap: 2px var(--space-2);
+    padding: var(--space-3);
   }
   .get .sys {
+    display: contents;
+  }
+  .get .os {
     flex-basis: 100%;
-    margin-block: -2.7px var(--space-1);
+    margin-top: -2.7px;
+  }
+  .get .needs {
+    flex-basis: 100%;
+    margin-bottom: var(--space-2);
+  }
+  .get .store {
+    order: 1;
+  }
+  .get .kind {
+    order: 2;
+    flex-basis: 100%;
+    margin-top: var(--space-2);
+  }
+  .get .direct {
+    order: 3;
   }
   .get .get-cols,
   .get .none {
@@ -1328,34 +1364,20 @@ h2.lead {
   .foot {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .foot > :first-child {
+  .foot > :first-child,
+  .foot > :last-child {
     grid-column: 1 / -1;
   }
-  /* 2 between the lines' boxes: 8 between their words */
-  .get {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .get li {
-    grid-template-columns: minmax(0, 1fr) auto;
-    row-gap: 2px;
-    padding: var(--space-3);
-  }
-  .get .os {
-    grid-column: 1;
-  }
-  .get .needs {
-    grid-column: 1;
-    grid-row: 2;
-  }
-  .get .go {
-    grid-column: 2;
-    grid-row: 1 / 3;
-  }
-  .get .go .alt {
-    display: none;
+  .foot > :last-child ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
   }
   .pager {
     flex-direction: column;
+  }
+  .pager > span:empty {
+    display: none;
   }
   .pager .next {
     text-align: left;

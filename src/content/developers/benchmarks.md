@@ -8,7 +8,7 @@ AliceBench v1 gives a single number for how fast a machine transcribes with Piqu
 
 <div data-alicebench></div>
 
-Measured with Piquito 1.0's first release candidate, December 2026: the whole book, the best of two or three runs, with the model's load not counted, which is how the script times it. NVIDIA GPUs run through CUDA; the iPhone and iPad figures come from the app. Every CPU gave the reference transcript, byte for byte, for each model.
+Measured with Piquito 1.0's first release candidate, December 2026: the whole book, the best of two or three runs, not counting the one-time model load, so the figures are the speed of transcription itself. NVIDIA GPUs run through CUDA; the iPhone and iPad figures come from the app. Every CPU gave the reference transcript, byte for byte, for each model.
 
 ## Run it on your machine
 
@@ -24,7 +24,7 @@ On Windows:
 powershell -ExecutionPolicy Bypass -File scripts\alicebench.ps1 [DIR]
 ```
 
-The first run downloads the audio (200 MB of FLAC) and Cohere nano (`cohere-transcribe-2.0-nano`). It then prints each chapter's speed and the overall total, saving full results to `DIR/result.json`.
+The script times Cohere nano (`cohere-transcribe-2.0-nano`), the model its reference transcripts are for. The first run downloads the audio (200 MB of FLAC) and the model. It then prints each chapter's speed and the overall total, saving full results to `DIR/result.json`.
 
 | Setting            | Effect                                                                                                                                  |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |

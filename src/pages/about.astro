@@ -7,7 +7,7 @@ const { lede, html } = prepare(entry.rendered?.html ?? "");
 ---
 <Page title={entry.data.title} description={entry.data.description} heading={entry.data.title} lede={lede} current="about">
   <div class="mascot-stage" id="mascot-stage" slot="aside" hidden>
-    <canvas id="mascot" tabindex="0" role="img" aria-label="Piquito's mascot, a budgie beside a speech bubble and a transcript. Drag it or use the arrow keys to turn it; click it or press Enter and it chirps."></canvas>
+    <canvas id="mascot" tabindex="0" role="img" aria-label="Piquito’s mascot, a budgie beside a speech bubble and a transcript. Drag it or use the arrow keys to turn it; click it or press Enter and it chirps."></canvas>
   </div>
   <Fragment set:html={html} />
   <script is:inline src="/mascot/mascot-model.js"></script>

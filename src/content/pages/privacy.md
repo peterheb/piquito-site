@@ -11,7 +11,7 @@ _Last updated December 14, 2026_
 
 Piquito downloads speech models from `models.piquito.net`, served by bunny.net's CDN. The server logs your IP address, timestamp, requested file, and a standard user-agent string. It receives no name, account, or device identifier.
 
-We use these logs only to keep the service secure and count downloads. We don't use them to identify you, combine them with other data, or sell or share them. To skip the download altogether, use a model file you already have via **Open a model file…**.
+We use these logs only to keep the service secure and count downloads. We don't use them to identify you, combine them with other data, or sell or share them. To skip the download altogether, choose **Open a model file…** and use one you already have.
 
 ## App stores
 
@@ -33,7 +33,7 @@ On phones and tablets, Piquito never asks for access to your storage or photo li
 
 Everything Piquito saves—your settings, models, recent transcripts, and short voice clips for named speakers—is stored locally on your device. Piquito never uploads or transmits this data. Depending on your settings, your operating system or backup service (such as iCloud, Google Backup, or Time Machine) may still include Piquito's data folder in your device backups.
 
-To recognize named speakers, Piquito saves a few short voice clips locally. You can disable this or forget any speaker under **Saved speakers**.
+You can turn off speaker recognition or forget any saved speaker under **Saved speakers**.
 
 - **Desktop:** Uninstalling Piquito leaves its data folder in place for you to delete if you wish. (The Microsoft Store version keeps its data inside the app and removes it on uninstall.)
 - **Mobile:** Uninstalling deletes everything Piquito stored.

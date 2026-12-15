@@ -1,9 +1,9 @@
 ---
 // Get Piquito: a row a system, its name and what it needs, then two columns
 // that line up down the list, the system's app store and a download from
-// this site. The home page's rows have one Download each, straight to the
-// Mac's one file and to the Download page's row where there are two to
-// choose from; the Download page's ("full") name each file, and its "cli"
+// this site. The home page's rows have one button each: "Download .dmg",
+// straight to the Mac's one file, and "See downloads", to the Download
+// page's row where there are two to choose from; the Download page's ("full") name each file, and its "cli"
 // rows are piquito-cli's own files, with no store to come from.
 import { PLATFORMS, type Platform } from "../lib/site";
 interface Props {
@@ -16,7 +16,11 @@ const direct = (p: Platform) => {
   if (cli) return p.cli ?? [];
   if (!p.files) return [];
   if (mode === "full") return p.files;
-  return [{ label: "Download", href: p.files.length === 1 ? p.files[0].href : `/download#${p.id}` }];
+  // one file is downloaded at once, and says so; two or more are a choice
+  // on the Download page, which the button says instead
+  return p.files.length === 1
+    ? [{ label: "Download .dmg", href: p.files[0].href }]
+    : [{ label: "See downloads", href: `/download#${p.id}` }];
 };
 const named = mode !== "home";
 ---
@@ -50,7 +54,7 @@ const named = mode !== "home";
         )}
         <span class={direct(p).length ? "direct" : "direct none"}>
           {direct(p).map((f) => (
-            <a class="pk-btn pk-btn-quiet" href={f.href} aria-label={`${cli ? "piquito-cli" : "Download"} for ${p.name}${named ? `, ${f.label}` : ""}`}>
+            <a class="pk-btn pk-btn-quiet" href={f.href} aria-label={named ? `${cli ? "piquito-cli" : "Download"} for ${p.name}, ${f.label}` : `${f.label} for ${p.name}`}>
               {named && (
                 <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">
                   <path d="M8 2.5v7.5M4.75 6.75 8 10l3.25-3.25M3 12.5h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />

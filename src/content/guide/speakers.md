@@ -46,7 +46,7 @@ The color-coded band under the player shows who speaks when. Click a speaker in 
 
 ## Good to know
 
-- The underlying speaker model Piquito uses separates up to eight speakers reliably. Beyond that, voices can get mixed up.
+- Piquito separates up to eight speakers reliably. Beyond that, voices can get mixed up.
 - Piquito sometimes goes back to re-check earlier speakers. When a new voice speaks only briefly, it reviews part of the recording again so its eight speaker slots go to the main voices.
 - Overlapping speech and very short interjections are the hardest to get right.
 - Speakers with very little presence in a recording (short ads, quotes, or sound bites) are sometimes marked "Other" and not separated.

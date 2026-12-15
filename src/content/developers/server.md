@@ -4,7 +4,7 @@ description: piquito-server serves OpenAI's POST /v1/audio/transcriptions endpoi
 order: 4
 ---
 
-`piquito-server` serves OpenAI's `POST /v1/audio/transcriptions` endpoint on your own machine, running Piquito's speech models on the CPU (or, with `--gpu`, a GPU). It uses only the cores you assign it, so it can run comfortably beside a local LLM. Source: [github.com/peterheb/piquito-server](https://github.com/peterheb/piquito-server).
+`piquito-server` serves OpenAI's `POST /v1/audio/transcriptions` endpoint on your own machine, running Piquito's speech models on the CPU (or, with `--gpu`, a GPU). It uses only the cores you assign it, so it can run comfortably beside a local LLM; the measurements below ran it beside GLM-5.3-Flash. Source: [github.com/peterheb/piquito-server](https://github.com/peterheb/piquito-server).
 
 ## Run it in Docker
 
@@ -17,7 +17,8 @@ docker run -d --name piquito-server --restart unless-stopped --init \
   --security-opt no-new-privileges --env-file piquito.env \
   -p 127.0.0.1:8000:8000 -v "$PWD/models:/models:ro" \
   -v piquito-scratch:/tmp \
-  ghcr.io/peterheb/piquito-server:1.0.0 -m /models/cohere-transcribe-2.0-nano.pkf -t 8 \
+  ghcr.io/peterheb/piquito-server:1.0.0 \
+  -m /models/cohere-transcribe-2.0-nano.pkf -t 8 \
   --max-requests 4 --max-hours 1 --max-upload-mb 128
 ```
 
@@ -65,7 +66,10 @@ from openai import OpenAI
 
 client = OpenAI(base_url="http://localhost:8000/v1", api_key="KEY")
 with open("talk.wav", "rb") as f:
-    print(client.audio.transcriptions.create(model="cohere-transcribe-2.0-nano", file=f).text)
+    result = client.audio.transcriptions.create(
+        model="cohere-transcribe-2.0-nano", file=f
+    )
+print(result.text)
 ```
 
 | Endpoint                                                 | What it returns                                                                                                                                                                                                                         |

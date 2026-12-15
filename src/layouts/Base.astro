@@ -14,6 +14,18 @@ const { title, description, current = "" } = Astro.props;
     <meta name="description" content={description} />
     <!-- the page's one address, for search engines -->
     {!Astro.url.pathname.startsWith("/404") && <link rel="canonical" href={new URL(Astro.url.pathname.replace(/(index)?\.html$/, ""), Astro.site)} />}
+    <!-- the card a chat app or a social site shows for a shared link: the
+         page's title and description over public/og.png -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Piquito" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(Astro.url.pathname.replace(/(index)?\.html$/, ""), Astro.site)} />
+    <meta property="og:image" content="https://piquito.net/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Piquito: speech to text on your own device. A transcript with each speaker's name, beside the budgie." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <!-- the first screen's three Archivo weights, fetched with the page
          rather than after tokens.css names them: without this the text

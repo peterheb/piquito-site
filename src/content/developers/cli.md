@@ -4,23 +4,23 @@ description: piquito-cli transcribes audio and video from the terminal, for scri
 order: 1
 ---
 
-`piquito-cli` transcribes audio and video from the terminal, for scripts and AI agents. It ships with the Piquito desktop app and writes the same output formats.
+`piquito-cli` transcribes audio and video from the terminal, for scripts and AI agents. It comes with the desktop app from this site and from the Microsoft Store, not with the Mac App Store version, and on its own for servers and agents. It writes the same output formats as the app.
 
 ```sh
 piquito-cli download cohere-transcribe-2.0-nano   # once
 piquito-cli talk.mp4                              # sentences to stdout
 piquito-cli --srt *.mp4                           # subtitles beside each file
 piquito-cli --speakers --srt meeting.m4a          # each line names its speaker
-piquito-cli -m parakeet-ultra --json -o out interview.m4a
+piquito-cli -m parakeet-ultra --json -o out/ interview.m4a
 ```
 
 ## Install
 
-| System  | Where it lives                                                                                                                                      |
-| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Windows | On your PATH. Open a new terminal after installing the app.                                                                                         |
-| Linux   | `/usr/bin/piquito-cli`, installed by the `.deb`.                                                                                                    |
-| macOS   | `/Applications/Piquito.app/Contents/MacOS/piquito-cli`. Choose **Install Command Line Tool…** in the Piquito menu to link it into `/usr/local/bin`. |
+| System  | Where it lives                                                                                                                                                                                     |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Windows | On your PATH. Open a new terminal after installing the app.                                                                                                                                        |
+| Linux   | `/usr/bin/piquito-cli`, installed by the `.deb`.                                                                                                                                                   |
+| macOS   | `/Applications/Piquito.app/Contents/MacOS/piquito-cli`. Choose **Install Command Line Tool…** in the Piquito menu to link it into `/usr/local/bin` (the Mac App Store version doesn't include it). |
 
 For a server or sandbox, download it standalone from [For AI agents](/developers/agents#install).
 
@@ -49,13 +49,14 @@ Every argument after `--` is treated as a file, even if it starts with `-`.
 
 `-m` and `download` take a model's full name, including the version, so scripts keep using the same model across releases. Run `piquito-cli models` to list all models, see what's downloaded, and check which one is active.
 
-| Name                         | In the app     |
-| ---------------------------- | -------------- |
-| `cohere-transcribe-2.0-nano` | Cohere nano    |
-| `cohere-transcribe-2.0`      | Cohere 2B      |
-| `parakeet-ultra`             | Parakeet Ultra |
-| `parakeet-tdt-0.6b-v2`       | Parakeet v2    |
-| `parakeet-tdt-0.6b-v3`       | Parakeet v3    |
+| Name                         | In the app                                |
+| ---------------------------- | ----------------------------------------- |
+| `cohere-transcribe-2.0-nano` | Cohere nano                               |
+| `cohere-transcribe-2.0`      | Cohere 2B                                 |
+| `parakeet-ultra`             | Parakeet Ultra                            |
+| `parakeet-tdt-0.6b-v2`       | Parakeet v2                               |
+| `parakeet-tdt-0.6b-v3`       | Parakeet v3, replaced by Ultra in the app |
+| `nemotron-3-diarization`     | The speaker model, for `--speakers`       |
 
 An unknown name exits with code 2 and suggests a match: `-m nano` prints `no model nano; did you mean cohere-transcribe-2.0-nano?`.
 

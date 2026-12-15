@@ -11,7 +11,7 @@ export const RELEASES: Release[] = [
     version: "0.9.9",
     date: "December 9, 2026",
     notes: [
-      "Speakers are recognized across recordings: name someone once and their name appears in the next transcript. Voices never leave your computer.",
+      "Speakers are recognized across recordings: name someone once and their name appears in the next transcript.",
       "Parakeet Ultra, a more accurate Multilingual model, in Manage models.",
       "Better speaker results when someone speaks only briefly; a voice too brief to tell apart is shown as Other.",
       "Linux and Windows: transcription runs on the GPU where it is faster.",
@@ -23,7 +23,7 @@ export const RELEASES: Release[] = [
     date: "November 22, 2026",
     notes: [
       "Speakers: the transcript shows who said what, for up to eight speakers.",
-      "Name a speaker, change a line's speaker, or find one speaker's lines.",
+      "Name a speaker, change a line’s speaker, or find one speaker’s lines.",
       "Find: Only matches shows just the lines that match.",
       "Save as JSON and pktito-cli -f json write one format, pktito/1, with speakers.",
       "A button takes you back to what is playing when you have scrolled away.",

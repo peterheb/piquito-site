@@ -1,14 +1,16 @@
 ---
 // The home page, in Peter's words for 1.0, on the 1.0 design: the hero,
 // then one band a point, ground and surface by turns. The pictures are the
-// desktop app's own interface (0.9.8's shots of LibriVox's The Importance
-// of Being Earnest, act 1, transcribed with speakers), light and dark,
-// 1200 px for a column of 600.
+// desktop app's own interface on LibriVox's The Importance of Being
+// Earnest, act 1, light and dark: the transcript with its speakers (0.9.8's
+// shot, cut above a line the frame would split), Transcribe again for one
+// passage and the Save as menu (the Guide's, rc.6).
 import Base from "../layouts/Base.astro";
 import Flight from "../components/Flight.astro";
 import Get from "../components/Get.astro";
 const who = "The transcript of The Importance of Being Earnest, act 1, each line with its speaker’s name and color, the recording playing at Lane’s line.";
-const follow = "Only Jack’s lines, 127 of them, with the rest of the transcript set aside.";
+const again = "Transcribe again for one passage, 6:53 to 7:03, with Cohere nano chosen and Cohere 2B offered; the current version is kept under Earlier versions.";
+const save = "The Save as menu: Text, Subtitles, Podcast and web subtitles, Markdown, and JSON with word timings, with Save next to the original checked.";
 ---
 
 <Base title="Piquito: speech to text on your own device" description="Turn meetings, interviews, lectures, and videos into accurate text on your computer or phone—with speaker labels, timestamps, and subtitles.">
@@ -16,15 +18,15 @@ const follow = "Only Jack’s lines, 127 of them, with the rest of the transcrip
     <section class="wrap hero">
       <div class="stack">
         <h1 class="display">Speech to text on your own device</h1>
-        <p class="lead">Turn meetings, interviews, lectures, and videos into accurate text on your computer or phone—with speaker labels, timestamps, and subtitles. Free, private, and ready in minutes.</p>
+        <p class="lead">Turn recordings of meetings, interviews, lectures, and videos into accurate text in 30 languages, on your computer or phone—with speaker labels, timestamps, and subtitles. Free, private, and ready in minutes.</p>
         <div class="actions">
           <a class="pk-btn pk-btn-primary" href="/download">Download Piquito</a>
           <a class="pk-link" href="/guide/getting-started">See how it works</a>
         </div>
       </div>
       <figure class="frame">
-        <img class="light" src="/story/who-light.webp" width="1200" height="1112" alt={who} />
-        <img class="dark" src="/story/who-dark.webp" width="1200" height="1112" alt={who} />
+        <img class="light" src="/story/who-light.webp" width="1200" height="1026" alt={who} />
+        <img class="dark" src="/story/who-dark.webp" width="1200" height="1026" alt={who} />
       </figure>
     </section>
 
@@ -55,7 +57,7 @@ const follow = "Only Jack’s lines, 127 of them, with the rest of the transcrip
       <div class="wrap sect has-flight">
         <div class="sect-head stack-16">
           <h2 class="lead" id="people">Made for regular people</h2>
-          <p class="intro">Running local speech recognition usually starts with homework: which model, which size, which quantization—and will it even run on this machine?</p>
+          <p class="intro">Running local speech recognition usually starts with homework: which model, which download, how much memory—and will it even run on this machine?</p>
         </div>
         <div class="stack-16 measure">
           <p>Tell Piquito which languages you speak, and it recommends the best starting model for your device. You can always try others on your own recordings later, and nothing downloads without your say-so.</p>
@@ -89,19 +91,23 @@ const follow = "Only Jack’s lines, 127 of them, with the rest of the transcrip
           </dl>
         </div>
         <figure class="frame">
-          <img class="light" src="/story/follow-light.webp" width="1200" height="1112" alt={follow} loading="lazy" />
-          <img class="dark" src="/story/follow-dark.webp" width="1200" height="1112" alt={follow} loading="lazy" />
+          <img class="light" src="/story/again-light.webp" width="1116" height="1160" alt={again} loading="lazy" />
+          <img class="dark" src="/story/again-dark.webp" width="1116" height="1160" alt={again} loading="lazy" />
         </figure>
       </div>
     </section>
 
     <section class="band" aria-labelledby="save">
-      <div class="wrap sect">
-        <div class="sect-head stack-16">
+      <div class="wrap split">
+        <div class="stack">
           <h2 class="lead" id="save">Save it where you work</h2>
-          <p class="intro">Copy plain text, save a document, or export timed subtitles (SRT or WebVTT) for video editors.</p>
+          <p>Copy the text, or save it as plain text, Markdown, timed subtitles (SRT or WebVTT) for video editors, or JSON with every word’s timing.</p>
+          <p>Need batch jobs or scripts? <a class="pk-link" href="/developers/cli">Use the command-line tool →</a></p>
         </div>
-        <p>Need batch jobs or scripts? <a class="pk-link" href="/developers/cli">Use the command-line tool →</a></p>
+        <figure class="frame">
+          <img class="light" src="/shots/save-light.webp" width="1040" height="880" alt={save} loading="lazy" />
+          <img class="dark" src="/shots/save-dark.webp" width="1040" height="880" alt={save} loading="lazy" />
+        </figure>
       </div>
     </section>
 
@@ -132,8 +138,8 @@ const follow = "Only Jack’s lines, 127 of them, with the rest of the transcrip
             <p>Thirty, including English, Spanish, French, German, Chinese, Japanese, Korean, and Arabic. <a href="/guide/choosing-a-model#languages">See the full list →</a></p>
           </div>
           <div class="stack-8">
-            <h3>Do I need an internet connection?</h3>
-            <p>Only to download the app and the models you choose. After that, Piquito works completely offline.</p>
+            <h3>Does it do live dictation?</h3>
+            <p>No. Piquito transcribes recordings: audio and video files such as MP3, M4A, WAV, MP4, and MOV, which you open in it or share to it from another app. <a href="/guide/files">Files Piquito opens →</a></p>
           </div>
         </div>
       </div>

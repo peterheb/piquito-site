@@ -14,7 +14,7 @@ Every speech model occasionally misses a stretch of audio, drops words, or gets 
 | **Few words for 0:42 of speech** | Half a minute or more with far fewer words than normal speech. |
 | **Repeated words for 0:20**      | The same phrase repeated for 16 words or more.                 |
 
-Piquito retries rough patches once on its own; a mark means it still wasn't satisfied.
+Piquito retries rough patches once on its own; a mark means the retry still missed speech or repeated itself.
 
 ![A mark between two lines of a transcript: No words for 0:09 of speech, with Try another model… beside it.](/shots/marker-light.webp)
 
