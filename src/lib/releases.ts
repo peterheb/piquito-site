@@ -8,6 +8,18 @@ export type Release = { version: string; date: string; notes: string[] };
 
 export const RELEASES: Release[] = [
   {
+    version: "1.0.0",
+    date: "December 15, 2026",
+    notes: [
+      "Cohere Transcribe 2 nano and 2B: 14 languages, including Chinese, Japanese, Korean and Arabic.",
+      "Choose your languages, and Piquito recommends a model for them and for your device.",
+      "Transcribe again: Piquito marks passages where speech may have been missed, and redoes one, or the whole recording, with another model, keeping the earlier version.",
+      "Windows and Linux: NVIDIA RTX 30 series and newer cards run on CUDA, which is faster than Vulkan.",
+      "Mac and Windows: the system’s media controls show the recording that’s playing, and can play and pause it.",
+      "Windows: recordings in deeply nested folders, or with names in another alphabet, now open.",
+    ],
+  },
+  {
     version: "0.9.9",
     date: "December 9, 2026",
     notes: [
