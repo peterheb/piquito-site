@@ -8,7 +8,7 @@ AliceBench v1 gives a single number for how fast a machine transcribes with Piqu
 
 <div data-alicebench></div>
 
-Measured with Piquito 1.0's first release candidate, December 2026: the whole book, the best of two or three runs, not counting the one-time model load, so the figures are the speed of transcription itself. NVIDIA GPUs run through CUDA; the iPhone and iPad figures come from the app. Every CPU gave the reference transcript, byte for byte, for each model.
+Measurements taken with Piquito 1.0.0 in December 2026, over the whole book, the best of two or three runs, without the one-time model load. NVIDIA GPUs run through CUDA, and the iPhone and iPad figures come from the app. Every CPU gave the same transcript, byte for byte, for each model.
 
 ## Run it on your machine
 
@@ -34,6 +34,6 @@ The script times Cohere nano (`cohere-transcribe-2.0-nano`), the model its refer
 
 ## Verifying the transcript
 
-Every correct build of Piquito produces the exact same CPU transcript for the same audio, byte for byte, on any machine. AliceBench checks every chapter against a reference: on a CPU, "All 12 transcripts identical to the reference" confirms the build is accurate and the timing is valid. GPUs, Neural Engines and NPUs compute slightly differently, so the script reports their distance from the reference: with nano, 7 to 20 words of 27,122.
+Every correct build of Piquito produces the exact same CPU transcript for the same audio, byte for byte, on any machine. AliceBench checks every chapter against a reference: on a CPU, "All 12 transcripts identical to the reference" confirms the build is accurate and the timing is valid. GPUs, Neural Engines and NPUs compute slightly differently, so the script reports their distance from the reference: with nano, 4 to 18 words of 27,122.
 
 Because operating systems decode MP3 slightly differently, the benchmark uses 16 kHz mono FLAC converted from LibriVox's MP3s so every machine transcribes identical samples. On Linux, the script fetches WAV files so `piquito-cli` can run without `ffmpeg`.

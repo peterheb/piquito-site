@@ -1,15 +1,19 @@
 // AliceBench v1 as the site shows it: each machine's figures for the three
-// models 1.0 recommends, drawn as a chart a model on the developers'
-// AliceBench page (a menu picks the model) and as a table a model in that
-// page's Markdown. × real time is the book's 10,731.4 s over the time taken.
+// models 1.0 recommends, drawn as a chart a model on the developers' AliceBench
+// page (a menu picks the model) and as a table a model in that page's Markdown.
+// × real time is the book's 10,731.4 s over the time taken.
 //
-// The figures are libpiquito's AGENT_NOTES.md, "How fast": 1.0.0-rc.1
-// (deaf857), 2026-12-12, the whole book through one piquito-c with the
-// model's load left out, best of three rounds (two on the slower machines,
-// the S24's first); NVIDIA GPUs through CUDA at e977e80, 2026-12-13; the
-// iPhone and iPad through the iOS app's bench. `piquito-cli bench`, which
-// the page's script runs, times the same way: the model loaded once, each
-// file's transcription timed, its reading left out.
+// The figures are Piquito 1.0.0's, 2026-12-15: the released piquito-cli 1.0.0's
+// `bench --json` through the page's script's steps (scripts/alicebench.sh and
+// .ps1 at v1.0.0) for each model and each path a machine has (--cpu, --gpu,
+// --npu), the model's own copy as the script downloads it, the model's load and
+// the reading of the files left out, the best of three rounds with the models
+// in turn (two on the Cortex-A76, Intel Core i7-1185G7 and Snapdragon X2
+// Elite). The Galaxy S25 through libpiquito 1.0.0's piquito-c over adb, the CLI
+// having no Android release, its first of two rounds; the iPhone and iPad
+// through the iOS app's bench (1.0.0's Debug build), the best of two; the
+// iPad has no 2B figure (its entry says why). Every CPU gave the same
+// transcript for each model.
 
 export const BOOK_SECONDS = 10731.4;
 
@@ -37,7 +41,7 @@ export type Machine = {
   accel?: Run & { kind: "GPU" | "Neural Engine" | "NPU" };
 };
 
-export const RELEASE = "1.0";
+export const RELEASE = "1.0.0";
 export const WHEN = "December 2026";
 
 export const MACHINES: Machine[] = [
@@ -48,12 +52,12 @@ export const MACHINES: Machine[] = [
     cpu: {
       path: "neon-sme",
       threads: 36,
-      x: { nano: 692, "2b": 197, ultra: 560 },
+      x: { nano: 703, "2b": 197, ultra: 579 },
     },
     accel: {
       kind: "Neural Engine",
       path: "Neural Engine",
-      x: { nano: 1182, "2b": 397, ultra: 865 },
+      x: { nano: 1255, "2b": 410, ultra: 918 },
     },
   },
   {
@@ -63,12 +67,12 @@ export const MACHINES: Machine[] = [
     cpu: {
       path: "avx512-vnni",
       threads: 16,
-      x: { nano: 411, "2b": 108, ultra: 360 },
+      x: { nano: 428, "2b": 111, ultra: 381 },
     },
     accel: {
       kind: "GPU",
       path: "CUDA, RTX 5090",
-      x: { nano: 1739, "2b": 925, ultra: 1937 },
+      x: { nano: 2096, "2b": 1060, ultra: 2820 },
     },
   },
   {
@@ -78,27 +82,12 @@ export const MACHINES: Machine[] = [
     cpu: {
       path: "neon-sve",
       threads: 20,
-      x: { nano: 282, "2b": 76.1, ultra: 219 },
+      x: { nano: 286, "2b": 75.4, ultra: 219 },
     },
     accel: {
       kind: "GPU",
       path: "CUDA, GB10",
-      x: { nano: 861, "2b": 379, ultra: 983 },
-    },
-  },
-  {
-    id: "n1x",
-    name: "Windows on Arm laptop",
-    about: "20 cores, NVIDIA N1X",
-    cpu: {
-      path: "neon-sve",
-      threads: 20,
-      x: { nano: 269, "2b": 72.8, ultra: 207 },
-    },
-    accel: {
-      kind: "GPU",
-      path: "CUDA, N1X",
-      x: { nano: 765, "2b": 378, ultra: 661 },
+      x: { nano: 915, "2b": 397, ultra: 1112 },
     },
   },
   {
@@ -108,22 +97,12 @@ export const MACHINES: Machine[] = [
     cpu: {
       path: "neon-sme",
       threads: 12,
-      x: { nano: 334, "2b": 88.4, ultra: 242 },
+      x: { nano: 346, "2b": 88.8, ultra: 246 },
     },
     accel: {
       kind: "Neural Engine",
       path: "Neural Engine",
-      x: { nano: 667, "2b": 193, ultra: 460 },
-    },
-  },
-  {
-    id: "a4000",
-    name: "Linux desktop",
-    about: "8 cores, AMD Ryzen 7 5700X, RTX A4000",
-    accel: {
-      kind: "GPU",
-      path: "CUDA, RTX A4000",
-      x: { nano: 540, "2b": 306, ultra: 618 },
+      x: { nano: 697, "2b": 199, ultra: 477 },
     },
   },
   {
@@ -133,7 +112,7 @@ export const MACHINES: Machine[] = [
     accel: {
       kind: "GPU",
       path: "CUDA, RTX 3060 Laptop",
-      x: { nano: 505, "2b": 173, ultra: 414 },
+      x: { nano: 544, "2b": 181, ultra: 544 },
     },
   },
   {
@@ -143,44 +122,36 @@ export const MACHINES: Machine[] = [
     cpu: {
       path: "avx512-vnni",
       threads: 16,
-      x: { nano: 380, "2b": 94.8, ultra: 280 },
+      x: { nano: 396, "2b": 97.5, ultra: 293 },
     },
   },
   {
     id: "omnibook",
-    name: "OmniBook 5 16 (2026)",
+    name: "Windows on Arm laptop",
     about: "12 cores, Snapdragon X2 Elite",
     cpu: {
       path: "neon-sve",
       threads: 12,
-      x: { nano: 140, "2b": 33.7, ultra: 92.4 },
+      x: { nano: 146, "2b": 34.5, ultra: 95.1 },
     },
     accel: {
       kind: "NPU",
       path: "NPU",
-      x: { nano: 362, "2b": 97.2, ultra: 315 },
+      x: { nano: 403, "2b": 98.9, ultra: 319 },
     },
   },
   {
     id: "ipad",
     name: "iPad Pro 11 (2021)",
     about: "8 cores, Apple M1",
+    // no 2B: on 2026-12-15 Core ML compiled its encoder for this iPad's CPU,
+    // not the Neural Engine, with 1.0.0's build and the 12-13 build that ran it
+    // at 21.2x alike, so the time it gave (7.8x) was Core ML's CPU, not 1.0.0's
     accel: {
       kind: "Neural Engine",
       path: "Neural Engine",
-      x: { nano: 303, "2b": 21.5, ultra: 325 },
+      x: { nano: 303, ultra: 324 },
     },
-  },
-  {
-    id: "xelite",
-    name: "Windows on Arm laptop",
-    about: "12 cores, Snapdragon X Elite",
-    cpu: {
-      path: "neon-i8mm",
-      threads: 12,
-      x: { nano: 172, "2b": 44.4, ultra: 118 },
-    },
-    accel: { kind: "NPU", path: "NPU", x: { nano: 280, ultra: 155 } },
   },
   {
     id: "iphone16e",
@@ -189,42 +160,22 @@ export const MACHINES: Machine[] = [
     accel: {
       kind: "Neural Engine",
       path: "Neural Engine",
-      x: { nano: 255, "2b": 50.0, ultra: 247 },
+      x: { nano: 228, "2b": 46.6, ultra: 228 },
     },
   },
   {
-    id: "ai365",
-    name: "Windows laptop (2024)",
-    about: "10 cores, AMD Ryzen AI 9 365",
-    cpu: {
-      path: "avx512-vnni",
-      threads: 10,
-      x: { nano: 183, "2b": 45.4, ultra: 126 },
-    },
-  },
-  {
-    id: "s24",
-    name: "Galaxy S24 Ultra",
-    about: "8 cores, Snapdragon 8 Gen 3",
+    id: "s25",
+    name: "Galaxy S25 Ultra",
+    about: "8 cores, Snapdragon 8 Elite",
     cpu: {
       path: "neon-i8mm",
       threads: 8,
-      x: { nano: 37.4, "2b": 7.9, ultra: 23.7 },
+      x: { nano: 56.3, "2b": 11.4, ultra: 35.5 },
     },
     accel: {
       kind: "NPU",
       path: "NPU",
-      x: { nano: 168, "2b": 54.4, ultra: 151 },
-    },
-  },
-  {
-    id: "12900hk",
-    name: "Linux laptop",
-    about: "14 cores, Intel Core i9-12900HK",
-    cpu: {
-      path: "avx2-vnni",
-      threads: 14,
-      x: { nano: 112, "2b": 25.7, ultra: 73.3 },
+      x: { nano: 273, "2b": 54.4, ultra: 203 },
     },
   },
   {
@@ -234,7 +185,7 @@ export const MACHINES: Machine[] = [
     cpu: {
       path: "avx512-vnni",
       threads: 4,
-      x: { nano: 81.4, "2b": 18.7, ultra: 50.9 },
+      x: { nano: 85.0, "2b": 18.5, ultra: 51.8 },
     },
   },
   {
@@ -244,19 +195,7 @@ export const MACHINES: Machine[] = [
     cpu: {
       path: "neon-dp-a76",
       threads: 4,
-      x: { nano: 22.4, "2b": 5.4, ultra: 15.7 },
-    },
-  },
-  {
-    id: "pi3",
-    name: "Raspberry Pi 3B+",
-    about: "4 cores, Cortex-A53, 1 GB",
-    // the 2B does not fit in its 1 GB
-    cpu: {
-      path: "neon",
-      threads: 4,
-      x: { nano: 1.9, ultra: 1.2 },
-      seconds: { nano: 5695, ultra: 9060 },
+      x: { nano: 21.7, "2b": 5.3, ultra: 15.8 },
     },
   },
 ];
@@ -304,7 +243,7 @@ const esc = (s: string) =>
   );
 
 // 1× to 3,000× across the track, on a log scale: the fastest figure is the
-// RTX 5090's 1,937× with Ultra
+// RTX 5090's 2,820× with Ultra
 const MAX = 3000;
 const pos = (x: number) => ((Math.log10(x) / Math.log10(MAX)) * 100).toFixed(2);
 
