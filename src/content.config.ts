@@ -1,5 +1,7 @@
-// The docs and the developers' pages: Markdown in src/content, each with a
-// title, a one-sentence description and its place in its section's list.
+// The site's Markdown, in src/content: the Guide's pages and the
+// Developers', each with a title, its first sentence as its description and
+// its place in its section's list; and the other pages whose words are
+// Markdown (Download, Release notes, About, Privacy).
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
@@ -10,6 +12,16 @@ const page = z.object({
 });
 
 export const collections = {
-  docs: defineCollection({ loader: glob({ pattern: "*.md", base: "src/content/docs" }), schema: page }),
-  developers: defineCollection({ loader: glob({ pattern: "*.md", base: "src/content/developers" }), schema: page }),
+  guide: defineCollection({
+    loader: glob({ pattern: "*.md", base: "src/content/guide" }),
+    schema: page,
+  }),
+  developers: defineCollection({
+    loader: glob({ pattern: "*.md", base: "src/content/developers" }),
+    schema: page,
+  }),
+  pages: defineCollection({
+    loader: glob({ pattern: "*.md", base: "src/content/pages" }),
+    schema: page.omit({ order: true }),
+  }),
 };

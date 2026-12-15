@@ -1,16 +1,168 @@
-/* The new site's own layouts, on base.css (the old site's grid, type,
-   header, footer and pages) and the design system (tokens.css, bundle.css):
-   the header's nav, the home page's sections, the docs' three columns and
-   their Markdown. Areas are told apart by tone, never by a rule. */
+/* piquito.net: one stylesheet on the design system's tokens (tokens.css)
+   and components (bundle.css: Button, Link, Wordmark), after the 1.0
+   proposal's site.css (PKT-64): the home page's bands, the head band and
+   three columns of a Guide or Developers page, and the Markdown in them.
 
-/* ------------------------------------------------------------- header -- */
+   Vertical rhythm (design/README.md, Layout): every text block in a stack is
+   trimmed to its em box (.stack > text), so a stack's gap is the band the
+   eye sees: 24 between parts, 16 from a part to its own note, 8 from a label
+   or a name to what it heads. Sections stand space-7 (88) apart, a
+   section's head space-5 (32) above its body. Areas are told apart by
+   tone, never by a rule; the one dark band, term, is the speed figures'. */
+
+/* ---------------------------------------------------------------- base -- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+body > main {
+  flex: 1 0 auto;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+table {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 500;
+  text-wrap: balance;
+}
+a {
+  color: var(--link);
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+b,
+strong {
+  font-weight: 500;
+}
+code {
+  overflow-wrap: anywhere;
+}
+.muted {
+  color: var(--ink-muted);
+}
+.measure {
+  max-width: var(--measure);
+}
+.wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-left: max(var(--margin-page), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--margin-page), env(safe-area-inset-right, 0px));
+}
+
+/* stacks: a grid whose gap is the band, its text trimmed to the em box */
+.stack,
+.stack-16,
+.stack-8 {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+}
+.stack {
+  gap: var(--space-4);
+}
+.stack-16 {
+  gap: var(--space-3);
+}
+.stack-8 {
+  gap: var(--space-2);
+}
+:is(.stack, .stack-16, .stack-8, .sect)
+  > :is(h1, h2, h3, h4, p, ul, ol, dl, .pk-link) {
+  margin-block: calc((1em - 1lh) / 2);
+}
+:is(.stack, .stack-16, .stack-8) > * {
+  min-width: 0;
+}
+/* a list of boxes, or of lines trimmed one by one, is no text of its own */
+:is(.stack, .sect) > :is(.get, .points) {
+  margin-block: 0;
+}
+
+/* the type scale (tokens.json, type) */
+.display {
+  font: 700 clamp(52px, 5.2vw, 80px) / 0.92 var(--font-sans);
+  letter-spacing: -0.02em;
+}
+.lead,
+h2.lead {
+  font: 500 26px/1.25 var(--font-sans);
+  letter-spacing: -0.01em;
+}
+
+/* --------------------------------------------------------- components -- */
+.pk-btn {
+  white-space: nowrap;
+}
+/* a link to keep reading, its words and its arrow, on one line */
+.pk-link {
+  white-space: nowrap;
+  justify-self: start;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+/* the stores' own badges, unaltered as their guidelines ask: Microsoft's
+   (get.microsoft.com), Apple's black one (Apple's marketing tools; black
+   where other stores' badges are beside it) and Google's (play.google.com) */
+.store-badge img {
+  display: block;
+}
+
+/* ------------------------------------------------------- header, footer -- */
 .site-head .wrap {
-  flex-wrap: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
 }
 .site-nav {
+  display: flex;
   align-items: center;
-  font-size: 15px;
   gap: 0 var(--space-4);
+  font-size: 15px;
+}
+.site-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  padding-block: 10px;
+}
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.site-nav a[aria-current="page"] {
+  text-decoration-thickness: 2px;
 }
 .site-nav .gh {
   display: inline-flex;
@@ -24,15 +176,13 @@
   height: 40px;
   padding: 0 18px;
   font-size: 15px;
-  text-decoration: none;
   color: var(--on-plume);
-}
-.site-nav .pk-btn:hover {
   text-decoration: none;
 }
 .site-nav .pk-btn[aria-current="page"] {
-  background-color: var(--surface);
+  background-color: var(--sunk);
   color: var(--ink);
+  text-decoration: none;
 }
 /* on a phone the links fold into a menu; Download stays out */
 .nav-more {
@@ -43,7 +193,6 @@
   list-style: none;
   cursor: pointer;
   padding: 10px 4px;
-  font-size: 15px;
 }
 .nav-more summary::-webkit-details-marker {
   display: none;
@@ -57,181 +206,773 @@
   min-width: 200px;
   padding: 6px;
   background: var(--ground);
+  border-radius: var(--radius-ui);
   box-shadow:
     var(--shadow-float),
-    0 0 0 1px var(--sunk);
+    0 0 0 1px var(--menu-edge);
 }
 .nav-menu a {
-  padding: 10px 12px;
+  padding: 12px;
+  line-height: 20px;
+  border-radius: var(--radius-sm);
+}
+.nav-menu a:hover {
+  text-decoration: none;
+  background-image: linear-gradient(var(--tint), var(--tint));
+}
+
+.site-foot {
+  background: var(--surface);
+}
+.foot {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) repeat(3, minmax(0, 2fr));
+  gap: var(--space-5);
+  padding-block: var(--space-6);
+}
+.foot h2 {
+  font: 500 13px/1.4 var(--font-sans);
+  color: var(--ink-muted);
+}
+.foot ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.foot ul a {
   color: var(--ink);
   text-decoration: none;
 }
-.nav-menu a:hover {
-  background-image: linear-gradient(var(--tint), var(--tint));
+.foot ul a:hover {
+  text-decoration: underline;
 }
-@media (max-width: 720px) {
-  .site-nav > .wide {
+.foot .legal {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  max-width: 34em;
+}
+
+/* -------------------------------------------------------------- bands -- */
+/* sections told apart by tone: ground, and a step off it */
+.band {
+  padding-block: var(--space-7);
+}
+.band-surface {
+  background: var(--surface);
+}
+.sect {
+  display: grid;
+  gap: var(--space-5);
+}
+.sect-head {
+  max-width: 46em;
+}
+.intro {
+  color: var(--ink-muted);
+}
+
+/* the budgie in flight (components/Flight.astro), in the theme's own inks:
+   its blue the plume's, its beak the beak's, its face lit by the ground it
+   flies over (--flight-ground, the surface in a head band) */
+.flight {
+  --flight-ground: var(--ground);
+  display: block;
+  overflow: visible;
+}
+.flight-trail {
+  stroke: var(--ink-muted);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 5 7;
+  opacity: 0.6;
+}
+.flight-bird :is(path, ellipse) {
+  stroke: var(--ink);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.flight-bird .fill {
+  fill: color-mix(in srgb, var(--plume) 38%, var(--flight-ground));
+}
+.flight-bird .wing {
+  fill: color-mix(in srgb, var(--plume) 12%, var(--flight-ground));
+}
+.flight-bird .fine {
+  stroke-width: 0.9;
+  opacity: 0.55;
+}
+.flight-bird .beak {
+  fill: var(--beak);
+  stroke-width: 1.1;
+}
+.flight-bird .feet {
+  stroke-width: 1.1;
+}
+.flight-bird .eye {
+  fill: var(--ink);
+}
+.flight-bird .glint {
+  fill: var(--flight-ground);
+}
+.flight-bird .cheek {
+  fill: var(--plume-press);
+  stroke: none;
+}
+/* the home page's: in the open column beside "Made for regular people",
+   whose words keep to 46em; where that column is narrower than about 300
+   px (under 1180 wide) the bird stays home */
+.sect.has-flight {
+  position: relative;
+}
+.flight-people {
+  position: absolute;
+  right: max(var(--margin-page), env(safe-area-inset-right, 0px));
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(
+    520px,
+    calc(100% - 46em - 2 * var(--margin-page) - var(--space-6))
+  );
+}
+/* the 404's, in the head band's aside */
+.page-head .flight {
+  --flight-ground: var(--surface);
+}
+.flight-away,
+.flight-head {
+  width: 100%;
+  max-width: 400px;
+  justify-self: end;
+}
+/* Privacy's and Download's: where the aside would go under the head's
+   words (under 900 wide), they stay home rather than push the page down */
+@media (max-width: 900px) {
+  .flight-head {
     display: none;
   }
-  .nav-more {
+}
+/* Privacy's birdhouse, drawn as the bird is, its wood a breath of the beak */
+.flight-house :is(path, circle) {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.flight-house .fill {
+  fill: color-mix(in srgb, var(--beak) 9%, var(--flight-ground));
+}
+/* the door dark in both themes: term is the dark field in each */
+.flight-house circle {
+  fill: var(--term);
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: var(--space-6);
+  align-items: center;
+}
+.split > .stack {
+  max-width: 36em;
+}
+.split.flip > :first-child {
+  order: 2;
+}
+
+/* the app's own interface, light or dark with the page; no OS chrome */
+.frame {
+  margin: 0;
+  min-width: 0;
+  justify-self: center;
+  width: min(100%, 600px);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--sunk);
+  box-shadow: 0 18px 48px rgba(16, 27, 51, 0.16);
+  background: var(--ground);
+}
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.frame .dark {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  .frame .light {
+    display: none;
+  }
+  .frame .dark {
+    display: block;
+  }
+}
+
+/* a Guide page's screenshot (lib/prose.ts): the window as the home page
+   frames it, quieter, at most its own size and the column's width */
+.prose .shot {
+  margin: var(--space-4) 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--sunk);
+  box-shadow: 0 8px 24px rgba(16, 27, 51, 0.1);
+  background: var(--ground);
+}
+.prose .shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.prose .shot .dark {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  .prose .shot .light {
+    display: none;
+  }
+  .prose .shot .dark {
     display: block;
   }
 }
 
 /* --------------------------------------------------------------- home -- */
-.hero2 {
+.hero {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--space-5);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: var(--space-6);
   align-items: center;
-  padding-block: var(--space-6);
+  padding-block: var(--space-6) var(--space-7);
 }
-.hero2-text {
-  display: grid;
-  gap: var(--space-4);
-  min-width: 0;
+.hero .display {
+  max-width: 9.5em;
 }
-.hero2-text .lead {
-  max-width: 18em;
-}
-.hero2-text .measure {
+/* the lead under the headline is the page-head lede's size and ink, so the
+   headline and the Download button carry the first screen */
+.hero .lead {
+  max-width: 28em;
+  font: 400 20px/1.5 var(--font-sans);
+  letter-spacing: 0;
   color: var(--ink-muted);
 }
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3) var(--space-4);
-}
-.platforms {
-  font-size: 15px;
-  color: var(--ink-muted);
-}
-/* the app as the system draws it; its bottom fades into the page */
-.shot {
-  margin: 0;
-  justify-self: center;
-  width: min(100%, 680px);
-  min-width: 0;
-}
-.shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 97%);
-  mask-image: linear-gradient(to bottom, #000 72%, transparent 97%);
-}
-.shot .dark {
-  display: none;
-}
-/* an image the script gave no picture: without JavaScript, the noscript's show */
-.shot > img:not([src]) {
-  display: none !important;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .shot .light {
-    display: none;
-  }
-  :root:not([data-theme="light"]) .shot .dark {
-    display: block;
-  }
-}
-:root[data-theme="dark"] .shot .light {
-  display: none;
-}
-:root[data-theme="dark"] .shot .dark {
-  display: block;
+.hero .frame {
+  justify-self: end;
 }
 
-/* sections told apart by tone: ground, a step off it, the strip's dark field */
-.sect {
-  padding-block: var(--space-7);
-  display: grid;
-  gap: var(--space-5);
-}
-.sect > h2 {
-  font: 500 26px/1.25 var(--font-sans);
-  letter-spacing: -0.01em;
-}
-.band-surface {
-  background: var(--surface);
-}
-.band-term {
-  background: var(--term);
-  color: var(--term-ink);
-  --ink-muted: var(--term-dim);
-  --link: var(--term-ink);
-  --focus: var(--plume);
-}
-.facts3 {
+/* a section's points: a heading each, three across */
+.why {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-5) var(--space-4);
+  gap: var(--space-5);
 }
-.facts3 > div {
+.why h3,
+.faq h3,
+.points dt {
+  font: 500 19px/1.35 var(--font-sans);
+}
+.why p,
+.faq p,
+.points dd {
+  color: var(--ink-muted);
+}
+/* the same, down a column beside a picture */
+.points {
+  display: grid;
+  gap: var(--space-4);
+}
+.points > div {
   display: grid;
   gap: var(--space-2);
-  align-content: start;
-  min-width: 0;
 }
-.facts3 h3,
-.faq h3 {
-  font: 500 18px/1.4 var(--font-sans);
+.points dt,
+.points dd {
+  margin-block: calc((1em - 1lh) / 2);
 }
-.facts3 p,
-.faq p,
-.faq li {
-  color: var(--ink-muted);
+.points dd {
+  margin-inline: 0;
 }
 
-.speed {
+/* Get Piquito (components/Get.astro): a row a system, its name and what it
+   needs, then its app store's badge and this site's download, each in a
+   column that lines up down the list (the rows share the list's columns
+   through subgrid), under a quiet heading; a system with neither leaves its
+   cell empty rather than closing up */
+.get {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: grid;
-  gap: var(--space-3);
-  max-width: 860px;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: var(--space-2);
+  max-width: 880px;
 }
-.speed-row {
+.get li {
   display: grid;
-  grid-template-columns: minmax(0, 15em) minmax(0, 1fr) 4em 7.5em;
-  gap: var(--space-3);
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  column-gap: var(--space-5);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  background: var(--ground);
+}
+.get .get-cols {
+  background: none;
+  padding-block: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+.get .sys {
+  display: grid;
+  gap: 2px;
+}
+.get .os {
+  font: 500 18px/1.3 var(--font-sans);
+}
+.get .needs {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+.get .kind {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+.get .store,
+.get .direct {
+  display: flex;
+  gap: var(--space-2);
   align-items: center;
 }
-.speed-head span {
-  font-size: 13px;
-  color: var(--ink-muted);
-  text-align: right;
+/* the badges' own height, and every button as tall as they are and as wide
+   as the others in its column */
+.get .pk-btn {
+  height: 40px;
+  min-width: 8em;
+  padding: 0 16px;
+  font-size: 15px;
+  justify-content: center;
 }
-.speed-name b {
+.get-full .pk-btn {
+  width: 158px;
+  gap: 8px;
+}
+.get .store-badge img {
+  height: 40px;
+  width: auto;
+}
+/* Google's badge comes with its clear space drawn in: the badge itself is
+   168 of the image's 250 pixels high, 41 in from each edge, so the image is
+   drawn 59.5 high to make the badge 40, as tall as the others (Google asks
+   for its badge no smaller than the others beside it), and the clear space
+   is given back to the layout */
+.get .store-badge.play img {
+  height: 59.5px;
+  margin: -9.76px;
+}
+/* piquito-cli's own files: no store column, the buttons where the app's
+   direct downloads are above them */
+.get-cli {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.prose .get {
+  padding-left: 0;
+}
+.prose .get li + li {
+  margin-top: 0;
+}
+/* Download's body is as wide as its rows, its words no wider than a page's */
+.prose.prose-wide {
+  max-width: 880px;
+}
+.prose-wide > :is(p, h2, h3) {
+  max-width: 44em;
+}
+/* on the Download page, on the ground rather than in a band */
+.get-full li {
+  background: var(--surface);
+}
+.get-full li.get-cols {
+  background: none;
+}
+
+.faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-6);
+}
+
+/* ------------------------------------------- the head band of a page -- */
+.page-head {
+  background: var(--surface);
+}
+.page-head > .wrap {
+  padding-block: var(--space-6);
+}
+.page-head.with-aside > .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: var(--space-5);
+  align-items: center;
+}
+/* the Guide's and Developers' pages: the title alone, in a slimmer band */
+.page-head.docs-head > .wrap {
+  padding-block: var(--space-5);
+}
+.page-head h1 {
+  font: 700 clamp(36px, 4vw, 52px) / 1.05 var(--font-sans);
+  letter-spacing: -0.02em;
+}
+.page-head .lede {
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  max-width: 36em;
+}
+.page-head .lede code {
+  font-size: 0.9em;
+}
+.page-head .meta {
+  font: 400 13px/1.4 var(--font-mono);
+  color: var(--ink-muted);
+}
+/* About's budgie, where WebGL 2 draws it */
+.mascot-stage {
+  aspect-ratio: 4 / 3;
+  max-width: 420px;
+  width: 100%;
+  justify-self: end;
+}
+.mascot-stage canvas {
   display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* --------------------------------- the Guide's and Developers' pages -- */
+/* three columns: both sections' pages, the page, its headings */
+.docs {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 200px;
+  gap: var(--space-6);
+  align-items: start;
+  padding-block: var(--space-6) var(--space-7);
+}
+.docs-nav,
+.docs-toc {
+  position: sticky;
+  top: var(--space-4);
+  font-size: 15px;
+  display: grid;
+  gap: var(--space-5);
+}
+.docs-nav h2,
+.docs-toc h2 {
+  font: 500 13px/1.4 var(--font-sans);
+  color: var(--ink-muted);
+}
+.docs-nav ul,
+.docs-toc ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.docs-nav a {
+  display: block;
+  padding: 7px 10px;
+  margin-left: -10px;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.docs-nav a:hover {
+  background-image: linear-gradient(var(--tint), var(--tint));
+}
+.docs-nav a[aria-current="page"] {
+  background-color: var(--surface);
   font-weight: 500;
 }
-.speed-name span {
+.docs-toc a {
+  display: block;
+  padding: 4px 0;
+  color: var(--ink-muted);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.docs-toc a:hover {
+  color: var(--ink);
+}
+.docs-mobile {
+  display: none;
+}
+/* a page outside the sections: its words in one column */
+.page-body {
+  padding-block: var(--space-6) var(--space-7);
+}
+
+/* ------------------------------------------------------------ Markdown -- */
+/* parts 24 apart, a heading 16 above its text, and a new heading 56 under
+   what comes before (a part's step, balanced by the heading's own size) */
+.prose {
+  max-width: 44em;
+  min-width: 0;
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+.prose > * {
+  min-width: 0;
+}
+.prose > :is(h2, h3, p, ul, ol, dl) {
+  margin-block: calc((1em - 1lh) / 2);
+}
+.prose h2 {
+  font: 500 26px/1.25 var(--font-sans);
+  letter-spacing: -0.01em;
+  margin-top: calc(var(--space-6) - var(--space-4) + (1em - 1lh) / 2);
+  scroll-margin-top: var(--space-4);
+}
+.prose > :first-child {
+  margin-top: calc((1em - 1lh) / 2);
+}
+.prose h2 + * {
+  margin-top: calc(var(--space-3) - var(--space-4) + (1em - 1lh) / 2);
+}
+.prose h2 + :is(div, figure, table, pre) {
+  margin-top: calc(var(--space-3) - var(--space-4));
+}
+.prose h2 .date {
+  font: 400 15px/1.3 var(--font-mono);
+  color: var(--ink-muted);
+  margin-left: var(--space-2);
+  letter-spacing: 0;
+}
+.prose h3 {
+  font: 500 19px/1.35 var(--font-sans);
+}
+.prose p,
+.prose li {
+  line-height: 1.6;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+  line-height: 1.6;
+}
+.prose li + li {
+  margin-top: var(--space-2);
+}
+.prose a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.prose a:hover {
+  text-decoration-thickness: 2px;
+}
+.prose :not(pre) > code {
+  font: 400 0.88em/1 var(--font-mono);
+  background: var(--sunk);
+  padding: 0.15em 0.35em;
+}
+.prose a > code {
+  color: var(--link);
+}
+.prose pre {
+  margin: 0;
+  padding: var(--space-3);
+  background: var(--term);
+  color: var(--term-ink);
+  font: 400 14px/1.6 var(--font-mono);
+  overflow-x: auto;
+}
+.prose pre code {
+  font: inherit;
+  background: none;
+  overflow-wrap: normal;
+}
+/* a code block's copy button: quiet until the block is pointed at */
+.codebox {
+  position: relative;
+  min-width: 0;
+}
+.codebox pre {
+  padding-right: 48px;
+}
+.copy {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--term);
+  box-shadow: -10px 0 10px var(--term);
+  color: var(--term-dim);
+  opacity: 0.55;
+  cursor: pointer;
+}
+.codebox:hover .copy,
+.copy:focus-visible {
+  opacity: 1;
+}
+.copy:hover {
+  color: var(--term-ink);
+}
+.copy svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+/* tables in tone, not rules: the header a step off, rows striped; a wide
+   one scrolls inside itself, not the page */
+.prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.prose th,
+.prose td {
+  text-align: left;
+  vertical-align: top;
+  padding: 9px 12px;
+}
+.prose th[align="center"],
+.prose td[align="center"] {
+  text-align: center;
+}
+.prose thead th {
+  background: var(--sunk);
+  font-weight: 500;
   font-size: 14px;
+}
+.prose tbody tr:nth-child(even) {
+  background: var(--surface);
+}
+/* a name in a table's first column (a flag, a variable) stays whole, so
+   --model never breaks at its dashes; code elsewhere in a table, a path or
+   a URL, wraps like any code rather than stretch the table past the column */
+.prose td:first-child code {
+  white-space: nowrap;
+}
+/* a table of marks (lib/prose.ts): a heading breaks only where it was
+   written to, a ✓ is bold ink and a – the muted ink, so the eye finds a
+   row's yes at a glance */
+.prose table.marks th {
+  white-space: nowrap;
+}
+.prose table.marks .yes {
+  font-weight: 700;
+}
+.prose table.marks .no {
   color: var(--ink-muted);
 }
-.speed-bar {
-  height: 28px;
-  background: var(--term-line);
-  position: relative;
+/* ◐: a ring half filled, in the ink, the size of a lowercase letter */
+.half {
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  vertical-align: -0.02em;
 }
-.speed-bar i {
+.prose .key .half {
+  margin-right: 0.2em;
+}
+@media (max-width: 420px) {
+  .prose table.marks :is(th, td) {
+    padding-inline: 8px;
+  }
+}
+/* words for a screen reader alone */
+.vh {
   position: absolute;
-  inset: 0 auto 0 0;
-  background: var(--plume);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-.speed-x,
-.speed-time {
-  font: 400 15px/1.3 var(--font-mono);
-  font-variant-numeric: tabular-nums;
+/* a table whose last row is unstriped ends at its words, as text does, so
+   the band under it is the same 24 as under a striped last row */
+.prose tbody tr:last-child:nth-child(odd) > * {
+  padding-bottom: 0;
+}
+.prose table:has(tbody tr:last-child:nth-child(odd)) {
+  margin-bottom: calc((1em - 1lh) / 2);
+}
+.prose td small {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+/* a measurement's conditions under its chart: specs, not prose */
+.specs {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+.specs ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.specs li + li {
+  margin-top: 2px;
+}
+.specs code {
+  font-size: 12px;
+}
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: calc(var(--space-6) - var(--space-4));
+}
+.pager > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.pager a {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+.pager a:hover {
+  background-image: linear-gradient(var(--tint), var(--tint));
+}
+.pager a > * {
+  margin-block: calc((1em - 1lh) / 2);
+}
+.pager small {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.pager .next {
   text-align: right;
-}
-.speed-x {
-  font-weight: 700;
 }
 
 /* -------------------------------------------- the AliceBench chart -- */
-/* src/lib/alicebench.ts draws it: a row a machine on the term field, a dot
-   for its CPU and a square for its Neural Engine or NPU, 1x to 1,000x on a
-   log scale, every figure also written out beside its row */
+/* src/lib/alicebench.ts draws it, on the term field, the one dark band:
+   a row a machine, a dot for its CPU and a square for its Neural Engine or
+   NPU, 1x to 1,000x on a log scale, every figure also written out */
 .ab {
   margin-inline: 0;
   background: var(--term);
@@ -246,12 +987,38 @@
   row-gap: 0;
   container-type: inline-size;
 }
+/* AliceBench's charts, one a model, and the menu over them that picks one */
+.ab-charts {
+  display: grid;
+  gap: var(--space-3);
+}
+.ab[hidden] {
+  display: none;
+}
+.ab-pick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 15px;
+  font-weight: 500;
+}
+.ab-pick select {
+  font: inherit;
+  font-weight: 400;
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-0);
+  background: var(--surface);
+  color: var(--ink);
+}
 .ab-legend {
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-4);
   font-size: 13px;
+  line-height: 1.4;
   color: var(--term-dim);
   margin-bottom: var(--space-3);
 }
@@ -362,11 +1129,6 @@
   margin: -5.5px 0 0 -5.5px;
   box-shadow: 0 0 0 2px var(--term);
 }
-@media (max-width: 640px) {
-  .ab {
-    padding: var(--space-3);
-  }
-}
 /* where the names would leave the track under ~180px (the longest about
    line is ~215px), each name goes above its track, by the chart's own
    width, since the page's sidebars narrow it at any window size */
@@ -390,7 +1152,6 @@
     height: 32px;
   }
 }
-
 /* the server page's charts beside an LLM (src/lib/besidellm.ts), in the
    same frame: a linear track, run-to-run variation shaded, and two figures
    in the value column where both marks need one */
@@ -436,240 +1197,11 @@
   }
 }
 
-/* a measurement's conditions under its chart: specs, not prose */
-.specs {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--ink-muted);
-  margin-top: var(--space-3);
-}
-.specs ul {
-  margin: 0;
-  padding-left: 1.2em;
-}
-.specs li + li {
-  margin-top: 2px;
-}
-.specs code {
-  font-size: 12px;
-}
-
-/* Microsoft's own badge (get.microsoft.com), as its guidelines ask: unaltered */
-.store-badge {
-  display: inline-block;
-  align-self: flex-start;
-  margin-top: var(--space-2);
-}
-.store-badge img {
-  display: block;
-}
-
-/* the download page's release line and notes */
-.release {
-  font: 400 15px/1.4 var(--font-mono);
-  color: var(--ink-muted);
-  margin: var(--space-3) 0 0;
-}
-.notes {
-  display: grid;
-  gap: var(--space-5);
-}
-.notes h2 {
-  margin: 0;
-}
-.note h3 {
-  font: 500 20px/1.3 var(--font-sans);
-  margin: 0 0 var(--space-2);
-}
-.note h3 span {
-  font: 400 15px/1.3 var(--font-mono);
-  color: var(--ink-muted);
-  margin-left: var(--space-2);
-}
-.note ul {
-  margin: 0;
-  padding-left: 1.1em;
-  display: grid;
-  gap: var(--space-2);
-  color: var(--ink-muted);
-}
-
-.faq {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-5) var(--space-6);
-}
-.faq > div {
-  display: grid;
-  /* a column that can shrink: a code block's long lines scroll in it */
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-2);
-  align-content: start;
-  min-width: 0;
-}
-.faq ul {
-  margin: 0;
-  padding-left: 1.2em;
-  display: grid;
-  gap: var(--space-1);
-}
-.faq li b {
-  color: var(--ink);
-  font-weight: 500;
-}
-/* in prose, the space above comes from .prose > * + * */
-.faq pre {
-  margin: 0;
-}
-.prose pre {
-  margin-bottom: 0;
-}
-.faq pre,
-.prose pre {
-  padding: var(--space-3);
-  background: var(--term);
-  color: var(--term-ink);
-  font: 400 14px/1.6 var(--font-mono);
-  overflow-x: auto;
-}
-/* a code block's copy button: quiet until the block is pointed at */
-.codebox {
-  position: relative;
-}
-.codebox pre {
-  padding-right: 48px;
-}
-.copy {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--term-dim);
-  opacity: 0.55;
-  cursor: pointer;
-}
-.codebox:hover .copy,
-.copy:focus-visible {
-  opacity: 1;
-}
-.copy:hover {
-  color: var(--term-ink);
-}
-.copy svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-}
-
-/* a name that breaks badly, as "x86-64" at its hyphen; and a link to keep
-   reading, a few words and its arrow, on one line: the arrow, an
-   inline-block, wrapped onto a line of its own (the download page,
-   2026-10-25) */
-.nowrap,
-a.pk-link {
-  white-space: nowrap;
-}
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-@media (max-width: 900px) {
-  .hero2,
-  .faq {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 640px) {
-  .facts3 {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .speed-row {
-    grid-template-columns: minmax(0, 1fr) 3.5em 6.5em;
-  }
-  .speed-name {
-    grid-column: 1 / -1;
-  }
-  .speed-head > :first-child,
-  .speed-head > :nth-child(2) {
+/* ---------------------------------------------------------- narrower -- */
+@media (max-width: 1180px) {
+  .flight-people {
     display: none;
   }
-  .sect {
-    padding-block: var(--space-6);
-  }
-}
-
-/* ---------------------------------------------------------- the docs -- */
-/* three columns: the section's pages, the page, its headings */
-.docs {
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr) 200px;
-  gap: var(--space-6);
-  align-items: start;
-  padding-block: var(--space-5) var(--space-7);
-}
-.docs-nav,
-.docs-toc {
-  position: sticky;
-  top: var(--space-4);
-  max-height: calc(100vh - 2 * var(--space-4));
-  overflow-y: auto;
-  font-size: 15px;
-}
-.docs-nav h2,
-.docs-toc h2 {
-  margin: 0 0 var(--space-2);
-  font: 500 13px/1.4 var(--font-sans);
-  color: var(--ink-muted);
-}
-.docs-nav ul,
-.docs-toc ul {
-  list-style: none;
-  margin: 0 0 var(--space-5);
-  padding: 0;
-  display: grid;
-  gap: 2px;
-}
-.docs-nav a {
-  display: block;
-  padding: 7px 10px;
-  margin-left: -10px;
-  color: var(--ink);
-  text-decoration: none;
-  border-radius: var(--radius-0);
-}
-.docs-nav a:hover {
-  background-image: linear-gradient(var(--tint), var(--tint));
-}
-.docs-nav a[aria-current="page"] {
-  background-color: var(--surface);
-  font-weight: 500;
-}
-.docs-toc a {
-  display: block;
-  padding: 4px 0;
-  color: var(--ink-muted);
-  text-decoration: none;
-}
-.docs-toc a:hover {
-  color: var(--ink);
-}
-.docs-mobile {
-  display: none;
-}
-@media (max-width: 1180px) {
   .docs {
     grid-template-columns: 220px minmax(0, 1fr);
   }
@@ -677,398 +1209,189 @@ a.pk-link {
     display: none;
   }
 }
+@media (max-width: 900px) {
+  .hero,
+  .split,
+  .faq,
+  .foot,
+  .page-head.with-aside > .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .split.flip > :first-child {
+    order: 0;
+  }
+  .hero .frame,
+  .mascot-stage {
+    justify-self: center;
+  }
+  .why {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 800px) {
   .docs {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
+    padding-top: var(--space-4);
   }
-  .docs-nav {
+  .docs > .docs-nav {
     display: none;
+  }
+  .page-head.docs-head > .wrap {
+    padding-block: var(--space-4);
   }
   .docs-mobile {
     display: block;
+    margin-top: var(--space-4);
     background: var(--surface);
   }
   .docs-mobile summary {
-    cursor: pointer;
     padding: 12px 16px;
+    font-size: 16px;
     font-weight: 500;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
   }
-  .docs-mobile .docs-nav {
-    display: block;
-    position: static;
-    max-height: none;
-    padding: 0 16px 8px 26px;
-  }
-}
-
-/* ------------------------------------------------------------ Markdown -- */
-.prose {
-  max-width: 44em;
-  min-width: 0;
-}
-.prose > * + * {
-  margin-top: var(--space-3);
-}
-.prose h1 {
-  font: 700 clamp(36px, 4vw, 52px) / 1.05 var(--font-sans);
-  letter-spacing: -0.02em;
-  margin: 0;
-}
-.prose .lede {
-  font-size: 20px;
-  line-height: 1.5;
-  color: var(--ink-muted);
-}
-.prose h2 {
-  font: 500 26px/1.25 var(--font-sans);
-  letter-spacing: -0.01em;
-  margin-top: var(--space-5);
-  scroll-margin-top: var(--space-4);
-}
-.prose h3 {
-  font: 500 19px/1.35 var(--font-sans);
-  margin-top: var(--space-4);
-  scroll-margin-top: var(--space-4);
-}
-.prose p,
-.prose li {
-  line-height: 1.6;
-}
-.prose ul,
-.prose ol {
-  padding-left: 1.3em;
-}
-.prose li + li {
-  margin-top: var(--space-1);
-}
-.prose a {
-  color: var(--link);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-.prose a:hover {
-  text-decoration-thickness: 2px;
-}
-.prose :not(pre) > code {
-  font: 400 0.88em/1 var(--font-mono);
-  background: var(--sunk);
-  padding: 0.15em 0.35em;
-  overflow-wrap: anywhere;
-}
-.prose pre code {
-  font: inherit;
-  background: none;
-}
-/* tables in tone, not rules: the header a step off, rows striped */
-.prose .table {
-  overflow-x: auto;
-}
-/* a wide table scrolls inside itself, not the page */
-.prose table {
-  display: block;
-  overflow-x: auto;
-  border-collapse: collapse;
-  font-size: 15px;
-}
-.prose th,
-.prose td {
-  text-align: left;
-  vertical-align: top;
-  padding: 9px 12px;
-}
-.prose th {
-  background: var(--sunk);
-  font-weight: 500;
-}
-.prose tbody tr:nth-child(even) {
-  background: var(--surface);
-}
-.prose td code {
-  white-space: nowrap;
-}
-/* a long code value (a SHA-256, a path) breaks where it must rather than
-   scroll its table */
-.prose td code.wrap {
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-.prose blockquote {
-  margin-left: 0;
-  padding: var(--space-3) var(--space-4);
-  background: var(--surface);
-}
-.prose blockquote > :first-child {
-  margin-top: 0;
-}
-.prose hr {
-  display: none;
-}
-.pager {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-top: var(--space-7);
-}
-.pager a {
-  display: grid;
-  gap: 2px;
-  padding: var(--space-3) var(--space-4);
-  background: var(--surface);
-  color: var(--ink);
-  text-decoration: none;
-  min-width: 0;
-  flex: 1 1 0;
-}
-.pager a:hover {
-  background-image: linear-gradient(var(--tint), var(--tint));
-}
-.pager small {
-  color: var(--ink-muted);
-  font-size: 13px;
-}
-.pager .next {
-  text-align: right;
-}
-
-/* landing pages of Docs and Developers: their pages as tiles */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: var(--space-4);
-}
-.card {
-  display: grid;
-  gap: var(--space-2);
-  align-content: start;
-  padding: var(--space-4);
-  background: var(--surface);
-  color: var(--ink);
-  text-decoration: none;
-}
-.card:hover {
-  background-image: linear-gradient(var(--tint), var(--tint));
-}
-.card b {
-  font: 500 18px/1.35 var(--font-sans);
-}
-.card span {
-  color: var(--ink-muted);
-  font-size: 15px;
-}
-
-/* About's budgie, where WebGL 2 draws it */
-.mascot-stage {
-  aspect-ratio: 4 / 3;
-  max-width: 520px;
-  width: 100%;
-}
-.mascot-stage canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.about-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
-  gap: var(--space-5);
-  align-items: center;
-}
-@media (max-width: 900px) {
-  .about-head {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-.about-head > div {
-  display: grid;
-  gap: var(--space-4);
-}
-/* a table cell's second line: a machine's cores and CPU under its name */
-.prose td small {
-  font-size: 13px;
-  color: var(--ink-muted);
-}
-
-/* ------------------------------------------------------- home: the story -- */
-/* the app's own interface, light or dark with the page; no OS chrome, so
-   one picture serves every system */
-.frame {
-  margin: 0;
-  min-width: 0;
-  justify-self: center;
-  width: min(100%, 600px);
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid var(--sunk);
-  box-shadow: 0 18px 48px rgba(16, 27, 51, 0.16);
-}
-.frame img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.frame .dark {
-  display: none;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .frame .light {
+  .docs-mobile summary::-webkit-details-marker {
     display: none;
   }
-  :root:not([data-theme="light"]) .frame .dark {
+  .docs-mobile .docs-nav {
+    position: static;
+    padding: var(--space-2) 16px var(--space-3) 26px;
+  }
+  .docs-mobile .docs-nav a[aria-current="page"] {
+    background-color: var(--ground);
+  }
+}
+/* a row's name over its badge and buttons; the name's half-leading
+   ((1.3 - 1) x 18 / 2 = 2.7 px) taken off above it, so the row's space
+   above its words is the 16 below its buttons */
+@media (max-width: 860px) {
+  .get-full {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .get-full li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .get-full .sys {
+    flex-basis: 100%;
+    margin-block: -2.7px var(--space-1);
+  }
+  /* the badge on a line of its own, the files sharing the next */
+  .get-full .store,
+  .get-full .direct {
+    flex-basis: 100%;
+  }
+  .get-full .pk-btn {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+  .get-full .get-cols,
+  .get-full .none {
+    display: none;
+  }
+}
+/* on a phone a row is its name, what it needs, its store badge, then the
+   direct downloads with their kind (.dmg, .exe) over them, so a kind never
+   reads as the badge's */
+@media (max-width: 640px) {
+  .get {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .get li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px var(--space-2);
+    padding: var(--space-3);
+  }
+  .get .sys {
+    display: contents;
+  }
+  .get .os {
+    flex-basis: 100%;
+    margin-top: -2.7px;
+  }
+  .get .needs {
+    flex-basis: 100%;
+    margin-bottom: var(--space-2);
+  }
+  .get .store {
+    order: 1;
+  }
+  .get .kind {
+    order: 2;
+    flex-basis: 100%;
+    margin-top: var(--space-2);
+  }
+  .get .direct {
+    order: 3;
+  }
+  .get .get-cols,
+  .get .none {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .site-nav > .wide {
+    display: none;
+  }
+  .nav-more {
     display: block;
   }
 }
-:root[data-theme="dark"] .frame .light {
-  display: none;
-}
-:root[data-theme="dark"] .frame .dark {
-  display: block;
-}
-/* each step its own band, ground and surface by turns */
-.story > div {
-  padding-block: var(--space-7);
-}
-/* one pair of columns for every step, the picture's a fixed 560 px: a
-   picture on the right and the text under it on the right start at the
-   same x, as the left side's do */
-.step {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
-  gap: var(--space-5);
-  align-items: center;
-}
-.step .frame {
-  width: min(100%, 560px);
-  justify-self: end;
-}
-.step.flip .step-text {
-  order: 2;
-}
-.step.flip .frame {
-  justify-self: start;
-}
-.step-text {
-  display: grid;
-  gap: var(--space-3);
-  min-width: 0;
-  max-width: 26em;
-}
-.step-n {
-  font: 400 14px/1 var(--font-mono);
-  color: var(--beak);
-  letter-spacing: 0.04em;
-}
-.step-text h2 {
-  font: 500 30px/1.2 var(--font-sans);
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-.step-text p {
-  color: var(--ink-muted);
-}
-.phones {
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: center;
-}
-.phones-text {
-  display: grid;
-  gap: var(--space-4);
-  min-width: 0;
-}
-.phones-text h2 {
-  font: 500 30px/1.2 var(--font-sans);
-}
-.phones-text p {
-  color: var(--ink-muted);
-}
-.phones-shots {
-  display: flex;
-  justify-content: center;
-  gap: var(--space-4);
-  min-width: 0;
-}
-.phones-shots img {
-  width: min(30%, 200px);
-  height: auto;
-  border-radius: 22px;
-  border: 1px solid var(--term-line);
-}
-/* Get pktito: each system, what it needs, and where it comes from */
-.get {
-  padding-block: var(--space-6);
-  display: grid;
-  gap: var(--space-4);
-}
-.get > h2 {
-  font: 500 26px/1.25 var(--font-sans);
-}
-.get-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-4);
-}
-.get-list > li {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: var(--space-2);
-  justify-items: start;
-  min-width: 0;
-  padding: var(--space-4);
-  border: 1px solid var(--term-line);
-  border-radius: 12px;
-}
-.get-os {
-  font: 500 18px/1.3 var(--font-sans);
-}
-.get-note {
-  font-size: 15px;
-  color: var(--ink-muted);
-}
-.get-soon {
-  font: 400 14px/44px var(--font-mono);
-  color: var(--ink-muted);
-}
-.get .store-badge img {
-  display: block;
-}
-@media (max-width: 1080px) {
-  .get-list {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
-  }
-}
-/* a phone: each system one row, its way to get it at the end */
 @media (max-width: 640px) {
-  .get-list {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-3);
+  body {
+    font-size: 17px;
   }
-  .get-list > li {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: auto auto;
-    align-items: center;
-    column-gap: var(--space-3);
-    row-gap: 2px;
-    padding: var(--space-3) var(--space-4);
+  .display {
+    font-size: 10vw;
   }
-  .get-list > li > :last-child {
-    grid-column: 2;
-    grid-row: 1 / 3;
+  .lead,
+  h2.lead {
+    font-size: 22px;
+  }
+  .band {
+    padding-block: var(--space-6);
+  }
+  .hero {
+    padding-block: var(--space-4) var(--space-6);
+    gap: var(--space-5);
+  }
+  .foot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .foot > :first-child,
+  .foot > :last-child {
+    grid-column: 1 / -1;
+  }
+  .foot > :last-child ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+  }
+  .pager {
+    flex-direction: column;
+  }
+  .pager > span:empty {
+    display: none;
+  }
+  .pager .next {
+    text-align: left;
+  }
+  .page-head .lede {
+    font-size: 18px;
+  }
+  .ab {
+    padding: var(--space-3);
   }
 }
-@media (max-width: 820px) {
-  .step,
-  .phones {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .step.flip .step-text {
-    order: 0;
-  }
-  .step .frame,
-  .step.flip .frame {
-    justify-self: center;
+@media (prefers-reduced-motion: reduce) {
+  .pk-btn,
+  .pk-link .pk-arrow {
+    transition: none;
   }
 }

@@ -2,16 +2,28 @@
 // day it was posted, and what changed for someone using it. The first is the
 // release /download/<key> serves, so it must be the version latest.json names
 // (the R2 bucket pktito-releases); a release adds its entry here when it is
-// posted. pktito-app's history has every change.
+// posted. The app repository's history has every change.
 
 export type Release = { version: string; date: string; notes: string[] };
 
 export const RELEASES: Release[] = [
   {
+    version: "1.0.0",
+    date: "December 15, 2026",
+    notes: [
+      "Cohere Transcribe 2 nano and 2B: 14 languages, including Chinese, Japanese, Korean and Arabic.",
+      "Choose your languages, and Piquito recommends a model for them and for your device.",
+      "Transcribe again: Piquito marks passages where speech may have been missed, and redoes one, or the whole recording, with another model, keeping the earlier version.",
+      "Windows and Linux: NVIDIA RTX 30 series and newer cards run on CUDA, which is faster than Vulkan.",
+      "Mac and Windows: the system’s media controls show the recording that’s playing, and can play and pause it.",
+      "Windows: recordings in deeply nested folders, or with names in another alphabet, now open.",
+    ],
+  },
+  {
     version: "0.9.9",
     date: "December 9, 2026",
     notes: [
-      "Speakers are recognized across recordings: name someone once and their name appears in the next transcript. Voices never leave your computer.",
+      "Speakers are recognized across recordings: name someone once and their name appears in the next transcript.",
       "Parakeet Ultra, a more accurate Multilingual model, in Manage models.",
       "Better speaker results when someone speaks only briefly; a voice too brief to tell apart is shown as Other.",
       "Linux and Windows: transcription runs on the GPU where it is faster.",
@@ -23,7 +35,7 @@ export const RELEASES: Release[] = [
     date: "November 22, 2026",
     notes: [
       "Speakers: the transcript shows who said what, for up to eight speakers.",
-      "Name a speaker, change a line's speaker, or find one speaker's lines.",
+      "Name a speaker, change a line’s speaker, or find one speaker’s lines.",
       "Find: Only matches shows just the lines that match.",
       "Save as JSON and pktito-cli -f json write one format, pktito/1, with speakers.",
       "A button takes you back to what is playing when you have scrolled away.",

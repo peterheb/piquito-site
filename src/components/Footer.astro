@@ -1,8 +1,34 @@
 ---
+// The site's footer: the wordmark and the license line (About's words),
+// then the Guide's pages, the Developers' and the rest of the site.
+import { GITHUB } from "../lib/site";
+import { pagesOf } from "../lib/prose";
+const columns = [
+  ["Guide", (await pagesOf("guide")).map((p) => [`/guide/${p.id}`, p.data.title])],
+  ["Developers", (await pagesOf("developers")).map((p) => [`/developers/${p.id}`, p.data.title])],
+  [
+    "Piquito",
+    [
+      ["/download", "Download"],
+      ["/releases", "Release notes"],
+      ["/about", "About"],
+      ["/privacy", "Privacy"],
+      [GITHUB, "GitHub"],
+    ],
+  ],
+] as const;
 ---
 <footer class="site-foot">
-  <div class="wrap">
-    <a class="pk-wordmark" href="/" aria-label="pktito, home">pktito</a>
-    <p class="legal">© 2026 Peter Hebert. MIT licensed. The speech models are NVIDIA's Parakeet-TDT, under CC BY 4.0; pktito is not affiliated with NVIDIA. <a href="/privacy">Privacy</a></p>
+  <div class="wrap foot">
+    <div class="stack-16">
+      <a class="pk-wordmark" href="/" aria-label="Piquito, home">Piquito</a>
+      <p class="legal">© 2026 Peter Hebert, MIT license. Piquito isn’t affiliated with or endorsed by the models’ makers.</p>
+    </div>
+    {columns.map(([head, links]) => (
+      <div class="stack-16">
+        <h2>{head}</h2>
+        <ul>{links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+      </div>
+    ))}
   </div>
 </footer>

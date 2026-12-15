@@ -1,149 +1,146 @@
 ---
+// The home page, in Peter's words for 1.0, on the 1.0 design: the hero,
+// then one band a point, ground and surface by turns. The pictures are the
+// desktop app's own interface on LibriVox's The Importance of Being
+// Earnest, act 1, light and dark: the transcript with its speakers (0.9.8's
+// shot, cut above a line the frame would split), Transcribe again for one
+// passage and the Save as menu (the Guide's, rc.6).
 import Base from "../layouts/Base.astro";
-import Arrow from "../components/Arrow.astro";
-import { GITHUB } from "../lib/site";
-// The journey the store listings tell, one step a row, each the desktop
-// app's own interface (pktito-share earnest/story: shoot-mac.js, the UI
-// harness on 0.9.8's ui/, Earnest act 1 as transcribed with speakers),
-// light and dark, 1200 px for a 560 px column; the two screens with little
-// on them (setup, start) in windows their height (h), not mostly empty.
-const PLAY = "https://play.google.com/store/apps/details?id=net.pktito.app";
-const APPSTORE = "https://apps.apple.com/us/app/pktito-speech-to-text/id6829990587";
-const steps = [
-  { shot: "setup", h: 761, head: "Private and local", text: "Download a speech model once, about 600 MB. After that pktito works with no connection, and your recordings never leave your computer.", alt: "Choosing a speech model: English or multilingual, with the speaker model after it." },
-  { shot: "start", h: 644, head: "Open a recording or a video", text: "Drop a file on the window or choose one: MP3, M4A, WAV, FLAC, MP4, MOV and most other audio and video. Recent transcripts stay a click away.", alt: "The start screen: a place to drop audio or video, and three recent recordings." },
-  { shot: "live", head: "Watch the transcript arrive", text: "Lines appear as pktito works, far faster than you could listen: a 45-minute recording took 15 seconds on a Mac mini with M4 Pro, speakers included.", alt: "A recording 42% transcribed at 177 times real time, its lines filling in." },
-  { shot: "rename", head: "Name each speaker", text: "pktito tells up to eight voices apart. Name each one once and every line uses the name. A line that went to the wrong person is a click to fix.", alt: "Renaming Jack, over the transcript of The Importance of Being Earnest." },
-  { shot: "find", head: "Search every word", text: "Find a word anywhere in hours of audio, and click a line to hear it from that moment.", alt: "Bunbury found 22 times, each match marked in the transcript and on the waveform." },
-  { shot: "follow", head: "Search by speaker", text: "Pick a name to see just what they said, and step through their turns one by one.", alt: "Only Jack's lines, 127 of them, with the rest of the transcript set aside." },
-];
-const who = { alt: "The transcript of The Importance of Being Earnest, act 1, each line with its speaker's name and colour, the recording playing at Lane's line." };
+import Flight from "../components/Flight.astro";
+import Get from "../components/Get.astro";
+const who = "The transcript of The Importance of Being Earnest, act 1, each line with its speaker’s name and color, the recording playing at Lane’s line.";
+const again = "Transcribe again for one passage, 6:53 to 7:03, with Cohere nano chosen and Cohere 2B offered; the current version is kept under Earlier versions.";
+const save = "The Save as menu: Text, Subtitles, Podcast and web subtitles, Markdown, and JSON with word timings, with Save next to the original checked.";
 ---
 
-<Base title="pktito: who said what, in any recording" description="pktito transcribes audio and video on your computer or phone, with each speaker named, for macOS, Windows, Linux, Android, iPhone and iPad. Free and open source.">
+<Base title="Piquito: speech to text on your own device" description="Turn meetings, interviews, lectures, and videos into accurate text on your computer or phone—with speaker labels, timestamps, and subtitles.">
   <main>
-    <section class="hero2 wrap">
-      <div class="hero2-text">
-        <h1 class="display">Who said what, in any recording.</h1>
-        <p class="lead">Speech to text for podcasts, interviews, lectures and videos, on your own computer or phone.</p>
-        <p class="measure">Free and open source. Nothing leaves your device.</p>
+    <section class="wrap hero">
+      <div class="stack">
+        <h1 class="display">Speech to text on your own device</h1>
+        <p class="lead">Turn recordings of meetings, interviews, lectures, and videos into accurate text in 30 languages, on your computer or phone—with speaker labels, timestamps, and subtitles. Free, private, and ready in minutes.</p>
         <div class="actions">
-          <a class="pk-btn pk-btn-primary" href="/download">Download</a>
-          <Arrow href={GITHUB}>Source on GitHub</Arrow>
+          <a class="pk-btn pk-btn-primary" href="/download">Download Piquito</a>
+          <a class="pk-link" href="/guide/getting-started">See how it works</a>
         </div>
-        <p class="platforms">For macOS, Windows, Linux, Android, iPhone and iPad.</p>
       </div>
       <figure class="frame">
-        <img class="light" src="/story/who-light.webp" width="1200" height="1112" alt={who.alt} />
-        <img class="dark" src="/story/who-dark.webp" width="1200" height="1112" alt={who.alt} />
+        <img class="light" src="/story/who-light.webp" width="1200" height="1026" alt={who} />
+        <img class="dark" src="/story/who-dark.webp" width="1200" height="1026" alt={who} />
       </figure>
     </section>
 
-    <div class="band-term">
-      <section class="wrap get" aria-labelledby="get">
-        <h2 id="get">Get pktito</h2>
-        <ul class="get-list">
-          <li><span class="get-os">Mac</span><span class="get-note">macOS 12 or later, Apple silicon</span><a class="pk-btn pk-btn-primary" href="/download/macos">Download</a></li>
-          <li><span class="get-os">Windows</span><span class="get-note">Windows 10 and 11, x64 or Arm</span><a class="store-badge" href="https://apps.microsoft.com/detail/9MW58B2T1ZVW"><img src="/ms-store-badge.svg" alt="Download from the Microsoft Store" width="161" height="44" /></a></li>
-          <li><span class="get-os">Linux</span><span class="get-note">A .deb for x86-64 and Arm64</span><a class="pk-btn pk-btn-quiet" href="/download">Download</a></li>
-          <li><span class="get-os">Android</span><span class="get-note">Android 10 or later</span><a class="pk-btn pk-btn-quiet" href={PLAY}>Google Play</a></li>
-          <li><span class="get-os">iPhone and iPad</span><span class="get-note">iOS and iPadOS 18 or later</span><a class="pk-btn pk-btn-quiet" href={APPSTORE}>App Store</a></li>
-        </ul>
-      </section>
-    </div>
-
-    <section class="story" aria-label="How it works">
-      {steps.map((s, i) => (
-        <div class={i % 2 ? "band-surface" : ""}>
-          <div class={`wrap step${i % 2 ? " flip" : ""}`}>
-            <div class="step-text">
-              <span class="step-n">{String(i + 1).padStart(2, "0")}</span>
-              <h2>{s.head}</h2>
-              <p>{s.text}</p>
+    <section class="band band-surface" aria-labelledby="why">
+      <div class="wrap sect">
+        <h2 class="lead" id="why">Why transcribe on your own device?</h2>
+        <div class="why">
+          <div class="stack-8">
+            <h3>Your recordings stay yours.</h3>
+            <p>Everything runs on your own hardware. Piquito never uploads your audio, there’s no account to create, and after the first download it works completely offline.</p>
+          </div>
+          <div class="stack-8">
+            <h3>No subscriptions, no minute limits.</h3>
+            <p>Transcribe a two-hour interview or a hundred podcast episodes. You already own the computer; you shouldn’t have to rent it back by the minute.</p>
+          </div>
+          <div class="stack-16">
+            <div class="stack-8">
+              <h3>Fast enough to stay out of your way.</h3>
+              <p>A recent laptop transcribes an hour of speech in about a minute, and a recent phone in a minute or two.</p>
             </div>
-            <figure class="frame">
-              <img class="light" src={`/story/${s.shot}-light.webp`} width="1200" height={s.h || 1112} alt={s.alt} loading="lazy" />
-              <img class="dark" src={`/story/${s.shot}-dark.webp`} width="1200" height={s.h || 1112} alt={s.alt} loading="lazy" />
-            </figure>
+            <a class="pk-link" href="/developers/benchmarks">See speed benchmarks →</a>
           </div>
         </div>
-      ))}
+      </div>
     </section>
 
-    <div class="band-term">
-      <section class="sect wrap phones" aria-labelledby="phones">
-        <div class="phones-text">
-          <h2 id="phones">On your phone too</h2>
-          <p>The same app on Android, iPhone and iPad. Transcription runs on the phone itself, on its NPU or Neural Engine where it has one.</p>
-          <div class="actions"><a class="pk-btn pk-btn-primary" href={APPSTORE}>Get it on the App Store</a><a class="pk-btn pk-btn-primary" href={PLAY}>Get it on Google Play</a></div>
+    <section class="band" aria-labelledby="people">
+      <div class="wrap sect has-flight">
+        <div class="sect-head stack-16">
+          <h2 class="lead" id="people">Made for regular people</h2>
+          <p class="intro">Running local speech recognition usually starts with homework: which model, which download, how much memory—and will it even run on this machine?</p>
         </div>
-        <div class="phones-shots">
-          <img src="/story/phone-live.webp" width="560" height="1218" alt="A transcript arriving on an iPhone." loading="lazy" />
-          <img src="/story/phone-who.webp" width="560" height="1218" alt="A transcript with each speaker named, playing on an iPhone." loading="lazy" />
-          <img src="/story/phone-follow.webp" width="560" height="1218" alt="Only Jack's lines, on an iPhone." loading="lazy" />
+        <div class="stack-16 measure">
+          <p>Tell Piquito which languages you speak, and it recommends the best starting model for your device. You can always try others on your own recordings later, and nothing downloads without your say-so.</p>
+          <a class="pk-link" href="/guide/choosing-a-model">How Piquito picks a model →</a>
         </div>
-      </section>
-    </div>
+        <Flight variant="loop" class="flight-people" />
+      </div>
+    </section>
 
-    <div class="band-surface">
-      <section class="sect wrap" aria-label="What it does">
-        <div class="facts3">
-          <div>
-            <h3>Speakers in every format</h3>
-            <p>Each line names its speaker. Copy or save with the names, or turn speakers off when one voice is all there is and transcription runs faster.</p>
-          </div>
-          <div>
-            <h3>Your files, as they are</h3>
-            <p>pktito opens common formats like MP3, MP4, WAV and FLAC, and works with ffmpeg for the rest. English, or 25 European languages.</p>
-          </div>
-          <div>
-            <h3>Save it your way</h3>
-            <p>Plain text, Markdown and JSON, with times and speakers. Subtitles as SRT or WebVTT.</p>
-          </div>
+    <section class="band band-surface" aria-labelledby="work">
+      <div class="wrap split flip">
+        <div class="stack">
+          <h2 class="lead" id="work">Transcripts you can actually work with</h2>
+          <dl class="points">
+            <div>
+              <dt>Know who said what.</dt>
+              <dd>Piquito separates speakers and starts a new paragraph whenever the speaker changes.</dd>
+            </div>
+            <div>
+              <dt>Names that stick.</dt>
+              <dd>Name a speaker once, and Piquito recognizes their voice in future recordings.</dd>
+            </div>
+            <div>
+              <dt>Click to verify.</dt>
+              <dd>Every line is synced to the audio. Search for a word or a speaker and jump straight to that moment.</dd>
+            </div>
+            <div>
+              <dt>Fix the hard parts.</dt>
+              <dd>Piquito flags passages where speech may have been missed. Re-transcribe just that spot with another model while keeping the earlier version.</dd>
+            </div>
+          </dl>
         </div>
-      </section>
-    </div>
+        <figure class="frame">
+          <img class="light" src="/story/again-light.webp" width="1116" height="1160" alt={again} loading="lazy" />
+          <img class="dark" src="/story/again-dark.webp" width="1116" height="1160" alt={again} loading="lazy" />
+        </figure>
+      </div>
+    </section>
 
-    <section class="sect wrap" aria-labelledby="faq">
-      <h2 id="faq">Questions</h2>
-      <div class="faq">
-        <div>
-          <h3>What does it run on?</h3>
-          <ul>
-            <li><b>macOS</b> 12 or later, on Apple silicon</li>
-            <li><b>Windows</b> 10 and 11, on x64 or Arm</li>
-            <li><b>Linux</b> with glibc 2.34 or later (Ubuntu 22.04, Debian 12, Raspberry Pi OS 12), on x86-64 or Arm64</li>
-            <li><b>Android</b> 10 or later, from <a href={PLAY}>Google Play</a></li>
-            <li><b>iPhone and iPad</b> with iOS or iPadOS 18 or later, from the <a href={APPSTORE}>App Store</a></li>
-          </ul>
-          <p>The speech model, about 600 MB, is downloaded on first launch.</p>
+    <section class="band" aria-labelledby="save">
+      <div class="wrap split">
+        <div class="stack">
+          <h2 class="lead" id="save">Save it where you work</h2>
+          <p>Copy the text, or save it as plain text, Markdown, timed subtitles (SRT or WebVTT) for video editors, or JSON with every word’s timing.</p>
+          <p>Need batch jobs or scripts? <a class="pk-link" href="/developers/cli">Use the command-line tool →</a></p>
         </div>
-        <div>
-          <h3>Do I need a GPU?</h3>
-          <p>No. pktito runs on the CPU, and on selected NPUs where your computer has one: Apple's Neural Engine on a Mac, two to five times as fast as its CPU, and Qualcomm's NPU in Snapdragon X Elite and X2 Elite PCs, which leaves the CPU free. Even a Raspberry Pi 5 transcribes 14 times faster than real time.</p>
+        <figure class="frame">
+          <img class="light" src="/shots/save-light.webp" width="1040" height="880" alt={save} loading="lazy" />
+          <img class="dark" src="/shots/save-dark.webp" width="1040" height="880" alt={save} loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="band band-surface" id="get" aria-labelledby="get-h">
+      <div class="wrap sect">
+        <div class="sect-head stack-16">
+          <h2 class="lead" id="get-h">Get Piquito</h2>
+          <p class="intro">Free for Mac, Windows, Linux, iPhone, iPad, and Android.</p>
         </div>
-        <div>
-          <h3>How fast is it?</h3>
-          <p>Faster than you can listen. A recent laptop transcribes an hour of speech in about a minute, and a Raspberry Pi 5 in about four. Telling the speakers apart takes longer. <a href="/developers/benchmarks">The benchmark</a> has the figures for each machine.</p>
-        </div>
-        <div>
-          <h3>Is it really free?</h3>
-          <p>Yes. pktito is open source under the MIT license, with no account, trial or ads, and free for commercial use. NVIDIA publishes its speech models under CC BY 4.0, which allows commercial use too.</p>
-        </div>
-        <div>
-          <h3>Does it need the internet?</h3>
-          <p>Only to download the AI speech model, once. Transcription runs fully offline.</p>
-        </div>
-        <div>
-          <h3>Is there a command line?</h3>
-          <p><code>pktito-cli</code> comes with the app and can be used in batch jobs or by agents. Its lightweight dependencies are ideal for sandboxes and constrained environments.</p>
-          <pre>pktito-cli interview.mp4 --srt
-pktito-cli --json -o transcripts *.m4a
-pktito-cli bench talks/</pre>
-        </div>
-        <div>
-          <h3>Can I build it into my own software?</h3>
-          <p>The engine is an MIT-licensed C11 library that needs only the C library, libm and threads. It runs on anything with a C compiler. <Arrow href="/developers/library">libpktito</Arrow></p>
+        <Get />
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="faq">
+      <div class="wrap sect">
+        <h2 class="lead" id="faq">Common questions</h2>
+        <div class="faq">
+          <div class="stack-8">
+            <h3>Is it really free?</h3>
+            <p>Yes. There are no usage fees, watermarks, or accounts. Cohere, NVIDIA and Moondream publish the speech models under open licenses, and Piquito is the free, open-source app that runs them.</p>
+          </div>
+          <div class="stack-8">
+            <h3>Will it run on my computer?</h3>
+            <p>Piquito runs on any Apple silicon Mac, any Windows 10 or 11 PC, most Linux machines, and phones from the last several years. It only recommends a larger model if your device can run it fast.</p>
+          </div>
+          <div class="stack-8">
+            <h3>Which languages does it understand?</h3>
+            <p>Thirty, including English, Spanish, French, German, Chinese, Japanese, Korean, and Arabic. <a href="/guide/choosing-a-model#languages">See the full list →</a></p>
+          </div>
+          <div class="stack-8">
+            <h3>Does it do live dictation?</h3>
+            <p>No. Piquito transcribes recordings: audio and video files such as MP3, M4A, WAV, MP4, and MOV, which you open in it or share to it from another app. <a href="/guide/files">Files Piquito opens →</a></p>
+          </div>
         </div>
       </div>
     </section>

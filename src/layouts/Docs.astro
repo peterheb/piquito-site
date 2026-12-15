@@ -1,43 +1,72 @@
 ---
-// A page of Docs or Developers: the section's pages on the left, the page's
-// Markdown in the middle, its headings on the right; on a phone the pages
-// fold into a list above it. Previous and next at its end.
+// A page of the Guide or Developers: a slim head band with its title alone
+// (the header's nav already says the section, and on a phone a section
+// line and a lede pushed the page's text a screen down); then both
+// sections' pages on the left, the page's Markdown in the middle, its
+// opening paragraph at the size of the rest, and its headings on the
+// right. On a phone the pages fold into a menu over the text and the
+// headings go.
+// Previous and Next, in its own section, close the page.
 import Base from "./Base.astro";
-import { SECTIONS } from "../lib/site";
-const { section, pages, id, title, description, headings = [] } = Astro.props;
-const s = SECTIONS[section];
-const i = pages.findIndex((p) => p.id === id);
-const prev = pages[i - 1], next = pages[i + 1];
+import { SECTIONS, type Section } from "../lib/site";
+import { pagesOf, prepare } from "../lib/prose";
+const { section, entry, headings = [], html: rendered } = Astro.props;
+const s = SECTIONS[section as Section];
+const nav = { guide: await pagesOf("guide"), developers: await pagesOf("developers") };
+const pages = nav[section as Section];
+const i = pages.findIndex((p) => p.id === entry.id);
+const prev = pages[i - 1],
+  next = pages[i + 1];
 const toc = headings.filter((h) => h.depth === 2);
+const { lede, html: rest } = prepare(rendered);
+const html = lede ? `<p>${lede}</p>${rest}` : rest;
+const title = entry.data.title;
+const lists = (Object.keys(nav) as Section[]).map((key) => ({ key, title: SECTIONS[key].title, pages: nav[key] }));
 ---
-<Base title={`${title} · pktito ${s.title}`} description={description} current={section}>
-  <div class="wrap">
-    <details class="docs-mobile">
-      <summary>{s.title}: {title}</summary>
-      <nav class="docs-nav" aria-label={s.title}>
-        <ul>{pages.map((p) => <li><a href={`/${section}/${p.id}`} aria-current={p.id === id ? "page" : undefined}>{p.data.title}</a></li>)}</ul>
-      </nav>
-    </details>
-    <div class="docs">
-      <nav class="docs-nav" aria-label={s.title}>
-        <h2>{s.title}</h2>
-        <ul>{pages.map((p) => <li><a href={`/${section}/${p.id}`} aria-current={p.id === id ? "page" : undefined} title={p.data.description}>{p.data.title}</a></li>)}</ul>
-      </nav>
-      <main class="prose">
+<Base title={`${title} · Piquito ${s.title}`} description={entry.data.description} current={section}>
+  <main>
+    <div class="page-head docs-head">
+      <div class="wrap stack">
         <h1>{title}</h1>
-        <p class="lede">{description}</p>
-        <slot />
-        <nav class="pager" aria-label="More in this section">
-          {prev ? <a href={`/${section}/${prev.id}`}><small>Previous</small>{prev.data.title}</a> : <span />}
-          {next ? <a class="next" href={`/${section}/${next.id}`}><small>Next</small>{next.data.title}</a> : <span />}
-        </nav>
-      </main>
-      {toc.length > 1 && (
-        <nav class="docs-toc" aria-label="On this page">
-          <h2>On this page</h2>
-          <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
-        </nav>
-      )}
+      </div>
     </div>
-  </div>
+    <div class="wrap">
+      <details class="docs-mobile">
+        <summary><span>All pages</span><span aria-hidden="true">▾</span></summary>
+        <nav class="docs-nav" aria-label="Guide and Developers">
+          {lists.map((l) => (
+            <div class="stack-16">
+              <h2>{l.title}</h2>
+              <ul>{l.pages.map((p) => <li><a href={`/${l.key}/${p.id}`} aria-current={l.key === section && p.id === entry.id ? "page" : undefined}>{p.data.title}</a></li>)}</ul>
+            </div>
+          ))}
+        </nav>
+      </details>
+      <div class="docs">
+        <nav class="docs-nav" aria-label="Guide and Developers">
+          {lists.map((l) => (
+            <div class="stack-16">
+              <h2>{l.title}</h2>
+              <ul>{l.pages.map((p) => <li><a href={`/${l.key}/${p.id}`} aria-current={l.key === section && p.id === entry.id ? "page" : undefined}>{p.data.title}</a></li>)}</ul>
+            </div>
+          ))}
+        </nav>
+        <article class="prose">
+          <Fragment set:html={html} />
+          <nav class="pager" aria-label={`More in ${s.title}`}>
+            {prev ? <a href={`/${section}/${prev.id}`}><small>Previous</small><span>{prev.data.title}</span></a> : <span />}
+            {next ? <a class="next" href={`/${section}/${next.id}`}><small>Next</small><span>{next.data.title}</span></a> : <span />}
+          </nav>
+        </article>
+        {toc.length > 1 && (
+          <nav class="docs-toc" aria-label="On this page">
+            <div class="stack-16">
+              <h2>On this page</h2>
+              <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+            </div>
+          </nav>
+        )}
+      </div>
+    </div>
+  </main>
 </Base>

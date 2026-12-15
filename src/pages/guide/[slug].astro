@@ -1,0 +1,12 @@
+---
+import { render } from "astro:content";
+import Docs from "../../layouts/Docs.astro";
+import { pagesOf } from "../../lib/prose";
+
+export async function getStaticPaths() {
+  return (await pagesOf("guide")).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { headings } = await render(entry);
+---
+<Docs section="guide" entry={entry} headings={headings} html={entry.rendered?.html ?? ""} />

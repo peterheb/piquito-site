@@ -1,0 +1,20 @@
+---
+// The release notes: every release from src/lib/releases.ts, the newest
+// first; src/content/pages/releases.md gives the page its title and
+// description
+import { getEntry } from "astro:content";
+import Page from "../layouts/Page.astro";
+import { prepare } from "../lib/prose";
+import { RELEASES } from "../lib/releases";
+const entry = (await getEntry("pages", "releases"))!;
+const { html } = prepare(entry.rendered?.html ?? "");
+---
+<Page title={`${entry.data.title} · Piquito`} description={entry.data.description} heading={entry.data.title}>
+  <Fragment set:html={html} />
+  {RELEASES.map((r) => (
+    <>
+      <h2 id={r.version}>{r.version} <span class="date">{r.date}</span></h2>
+      <ul>{r.notes.map((n) => <li>{n}</li>)}</ul>
+    </>
+  ))}
+</Page>

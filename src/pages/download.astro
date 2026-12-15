@@ -1,51 +1,29 @@
 ---
-import Base from "../layouts/Base.astro";
-import Arrow from "../components/Arrow.astro";
-import { RELEASES, CURRENT } from "../lib/releases";
 // /download/<key> is the Worker's: a redirect to the file latest.json names
-// for that key (worker.js), so these links stay put from release to release
+// for that key (worker.js), so these links stay put from release to release.
+// The rows are components/Get.astro's, from lib/site.ts's PLATFORMS, as the
+// home page's are; the version is the newest in lib/releases.ts, the one
+// /download/<key> serves.
+import { getEntry } from "astro:content";
+import Page from "../layouts/Page.astro";
+import Flight from "../components/Flight.astro";
+import Get from "../components/Get.astro";
+import { prepare } from "../lib/prose";
+import { RELEASES } from "../lib/releases";
+import { GITHUB, LIBRARY, SERVER } from "../lib/site";
+const entry = (await getEntry("pages", "download"))!;
+const { lede } = prepare(entry.rendered?.html ?? "");
+const latest = RELEASES[0];
 ---
-<Base title="Download pktito" description="pktito for macOS, Windows and Linux: transcribe audio and video on your computer." current="download">
-  <main class="wrap">
-    <section class="page-head">
-      <h1 class="display">Download</h1>
-      <p class="release">pktito {CURRENT.version}, released {CURRENT.date}. <a href="#release-notes">What's new</a></p>
-      <p class="measure">On first launch pktito downloads one speech model: 624 MB for English, or 648 MB for 25 European languages.</p>
-    </section>
-    <section class="part">
-      <div class="tiles">
-        <div class="tile">
-          <h2 class="lead">macOS</h2>
-          <p>macOS 12 or later, on Apple silicon.</p>
-          <div class="buttons"><a class="pk-btn pk-btn-ink" href="/download/macos">Download for macOS</a></div>
-        </div>
-        <div class="tile">
-          <h2 class="lead">Windows</h2>
-          <p>Windows 10 or 11. The Store's copy updates automatically.</p>
-          <a class="store-badge" href="https://apps.microsoft.com/detail/9MW58B2T1ZVW"><img src="/ms-store-badge.svg" alt="Download from the Microsoft Store" width="161" height="44" /></a>
-          <div class="buttons"><a class="pk-btn pk-btn-ink" href="/download/windows">x64</a><a class="pk-btn pk-btn-quiet" href="/download/windows-arm64">Arm64</a></div>
-        </div>
-        <div class="tile">
-          <h2 class="lead">Linux</h2>
-          <p>A .deb for Ubuntu 22.04, Debian 12, Raspberry Pi OS 12 and later. ffmpeg is installed with it.</p>
-          <div class="buttons"><a class="pk-btn pk-btn-ink" href="/download/linux-deb">x86-64</a><a class="pk-btn pk-btn-quiet" href="/download/linux-deb-arm64">Arm64</a></div>
-        </div>
-      </div>
-    </section>
-    <section class="part">
-      <p class="measure">On a phone or tablet: <a href="https://play.google.com/store/apps/details?id=net.pktito.app">pktito on Google Play</a>, for Android 10 and later, and <a href="https://apps.apple.com/us/app/pktito-speech-to-text/id6829990587">on the App Store</a>, for iPhone and iPad with iOS or iPadOS 18 and later.</p>
-      <p class="measure"><code>pktito-cli</code> alone, for servers, sandboxes and scripts: <a class="nowrap" href="/download/cli-macos">macOS</a>, <a class="nowrap" href="/download/cli-windows">Windows x64</a>, <a class="nowrap" href="/download/cli-windows-arm64">Windows Arm64</a>, <a class="nowrap" href="/download/cli-linux">Linux x86-64</a>, <a class="nowrap" href="/download/cli-linux-arm64">Linux Arm64</a>. <Arrow href="/developers/agents">For AI agents</Arrow></p>
-      <p class="measure">The files pktito reads, and the models it uses, are in the docs. <Arrow href="/docs/getting-started">Getting started</Arrow></p>
-    </section>
-    <section class="part notes" aria-labelledby="release-notes">
-      <h2 id="release-notes" class="lead">Release notes</h2>
-      {RELEASES.map((r) => (
-        <div class="note">
-          <h3>{r.version} <span>{r.date}</span></h3>
-          <ul class="measure">{r.notes.map((n) => <li>{n}</li>)}</ul>
-        </div>
-      ))}
-      <p class="measure">Every change, release by release, is in the app's history. <Arrow href="https://github.com/peterheb/pktito/commits/main">On GitHub</Arrow></p>
-    </section>
-  </main>
-</Base>
+<Page title={entry.data.title} description={entry.data.description} heading={entry.data.title} lede={lede} meta={`Version ${latest.version}, ${latest.date}`} current="download" wide>
+  <Flight slot="aside" variant="down" class="flight-head" />
+  <Get mode="full" />
+  <p>
+    Store versions update on their own. Direct downloads don’t check for updates, because Piquito only goes online when you ask it to download a model (we’re old-fashioned like that). The <a href="/releases">release notes</a> list each new version, and <a href="/download/sha256sums"><code>SHA256SUMS</code></a> has the checksums of this release’s files.
+  </p>
+  <h2>Command-line tool</h2>
+  <p>The direct downloads and the Microsoft Store version include <code>piquito-cli</code> for scripts and batch jobs; the Mac App Store version doesn’t. For a server or an agent's sandbox, it comes on its own as well. <a href="/developers/cli">How to use it →</a></p>
+  <Get mode="cli" />
+  <h2>Source code</h2>
+  <p>Piquito is open source under the MIT license: <a href={GITHUB}>the app</a>, <a href={LIBRARY}>the speech engine, libpiquito</a>, and <a href={SERVER}>piquito-server</a>.</p>
+</Page>

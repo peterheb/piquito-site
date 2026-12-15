@@ -1,0 +1,31 @@
+---
+// Download, Release notes, About, Privacy, and the 404 and Coming soon
+// pages: the Guide's head band, with the page's title, its opening
+// paragraph and a dated line where it has one, then its words in one
+// column. A picture beside the head (About's budgie) is slot "aside"; a
+// "wide" page (Download) is as wide as its rows, its words no wider.
+import Base from "./Base.astro";
+const { title, description, heading, lede = "", meta = "", current = "", wide = false } = Astro.props;
+const aside = Astro.slots.has("aside");
+---
+<Base title={title} description={description} current={current}>
+  <main>
+    <div class={`page-head${aside ? " with-aside" : ""}`}>
+      <div class="wrap">
+        <div class="stack">
+          <div class="stack-16">
+            <h1>{heading}</h1>
+            {lede && <p class="lede" set:html={lede} />}
+          </div>
+          {meta && <p class="meta">{meta}</p>}
+        </div>
+        <slot name="aside" />
+      </div>
+    </div>
+    {Astro.slots.has("default") && (
+      <div class="wrap">
+        <article class={`prose page-body${wide ? " prose-wide" : ""}`}><slot /></article>
+      </div>
+    )}
+  </main>
+</Base>

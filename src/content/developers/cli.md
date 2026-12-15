@@ -1,238 +1,207 @@
 ---
-title: pktito-cli
-description: Reference for pktito-cli, the app's transcription from a terminal, with its options, JSON output and exit codes.
+title: piquito-cli
+description: piquito-cli transcribes audio and video from the terminal, for scripts and AI agents.
 order: 1
 ---
 
-`pktito-cli` is the app's transcription from a terminal: the same files in, the same model, and the same files out.
-
-## Getting it on the PATH
-
-The CLI is installed with the desktop application as `pktito-cli`:
-
-- **Windows**: the installer adds it to the PATH; open a new terminal after installing.
-- **Linux**: the .deb installs it in `/usr/bin`.
-- **macOS**: choose **Install Command Line Tool…** from the pktito menu, which links it into `/usr/local/bin`. Until then it is at `/Applications/pktito.app/Contents/MacOS/pktito-cli`.
-
-For headless servers or sandboxes, `pktito-cli` can be downloaded separately for macOS, Windows and Linux: see [For AI agents](/developers/agents#install).
-
-## Usage
+`piquito-cli` transcribes audio and video from the terminal, for scripts and AI agents. It comes with the desktop app from this site and from the Microsoft Store, not with the Mac App Store version, and on its own for servers and agents. It writes the same output formats as the app.
 
 ```sh
-pktito-cli download parakeet-tdt-0.6b-v3
-pktito-cli talk.mp4      # outputs sentences to terminal
-pktito-cli --srt *.mp4   # subtitles beside each file
-pktito-cli -m multilingual --json -o out interview.m4a
-pktito-cli --speakers --srt meeting.m4a  # each line names its speaker
-pktito-cli models        # which are here, which is in use
+piquito-cli download cohere-transcribe-2.0-nano   # once
+piquito-cli talk.mp4                              # sentences to stdout
+piquito-cli --srt *.mp4                           # subtitles beside each file
+piquito-cli --speakers --srt meeting.m4a          # each line names its speaker
+piquito-cli -m parakeet-ultra --json -o out/ interview.m4a
 ```
+
+## Install
+
+| System  | Where it lives                                                                                                                                                                                     |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Windows | On your PATH. Open a new terminal after installing the app.                                                                                                                                        |
+| Linux   | `/usr/bin/piquito-cli`, installed by the `.deb`.                                                                                                                                                   |
+| macOS   | `/Applications/Piquito.app/Contents/MacOS/piquito-cli`. Choose **Install Command Line Tool…** in the Piquito menu to link it into `/usr/local/bin` (the Mac App Store version doesn't include it). |
+
+For a server or sandbox, download it standalone from [For AI agents](/developers/agents#install).
 
 ## Options
 
-| Option                                      | Effect                                                                                                                                           |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `-m`, `--model MODEL`                       | A model's name (`parakeet-tdt-0.6b-v2`), its label (`english`, `multilingual`), the last part of its name (`v2`, `v3`), or the path to a `.pkf`. |
-| `--txt`, `--md`, `--srt`, `--vtt`, `--json` | The transcript's format; `txt` without one.                                                                                                      |
-| `--times`                                   | Include timestamps when outputting `txt` and `md`.                                                                                               |
-| `--speakers`                                | Who said what: each turn named, Speaker 1 and on. It needs the speaker model (`download nemotron-3-diarization`).                                |
-| `--diarizer FILE`                           | The speaker model's `.pkf` for `--speakers`, in place of the downloaded one.                                                                     |
-| `-o`, `--output PATH`                       | For one file, the file to write. For several, or a PATH that is a folder or ends in `/`, the folder to write into.                               |
-| `-t`, `--threads N`                         | Threads to use. The default is usually optimal, but on some machines, specifically setting the thread count improves performance.                |
-| `--cpu`, `--gpu`, `--npu`                   | Where the model runs, and nowhere else: see [Where it runs](#where-it-runs). Without one, pktito-cli chooses as the app does.                    |
-| `-q`, `--quiet`                             | Do not output progress updates.                                                                                                                  |
-| `-h`, `--help`                              | Display the usage text.                                                                                                                          |
-| `--version`                                 | `pktito-cli` and its version.                                                                                                                    |
+| Option                                      | Effect                                                                                                                |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `-m`, `--model MODEL`                       | A model's full name, or the path to a `.pkf` file. Default: the app's active model.                                   |
+| `--txt`, `--md`, `--srt`, `--vtt`, `--json` | Output format. Default: `txt`.                                                                                        |
+| `--times`                                   | Include each sentence's start time in `txt` and `md`.                                                                 |
+| `--speakers`                                | Label each speaker's turns (`Speaker 1`, etc.). Requires `download nemotron-3-diarization`.                           |
+| `--diarizer FILE`                           | Use a specific speaker model `.pkf` instead of the downloaded one. Enables `--speakers`.                              |
+| `-o`, `--output PATH`                       | For one file, the output file path. For multiple files, or a path that is a folder or ends in `/`, the output folder. |
+| `-t`, `--threads N`                         | Thread count. Default: one per core.                                                                                  |
+| `--cpu`                                     | Run on the CPU. Produces byte-identical transcripts across every machine.                                             |
+| `--gpu`                                     | Run on a GPU (Linux or Windows): CUDA on NVIDIA RTX 30 series or newer, Vulkan on any other.                          |
+| `--npu`                                     | Run on a Mac's Neural Engine, or a Snapdragon PC's NPU on Windows on Arm.                                             |
+| `-q`, `--quiet`                             | Suppress progress output.                                                                                             |
+| `-h`, `--help`, `--version`                 | Show usage or version.                                                                                                |
 
-Past `--`, every argument is a file, even one that starts with `-`.
+Every argument after `--` is treated as a file, even if it starts with `-`.
 
-## Where it runs
+`--cpu`, `--gpu`, and `--npu` require that specific device—if it isn't available, `piquito-cli` explains why and exits with code 1. Without a flag, it picks the fastest available device, just like the app. GPU transcripts can differ from CPU transcripts by a handful of words in a long recording.
 
-Without `--cpu`, `--gpu` or `--npu`, pktito-cli picks the fastest place it has, as the app does: a Mac's Neural Engine or a Snapdragon PC's NPU where that model's edition is downloaded, else a GPU that was measured faster than the CPU for that model, else the CPU.
+## Models
 
-- **`--cpu`**: the CPU. Its transcript is the same, byte for byte, on every computer.
-- **`--gpu`**: a GPU, through Vulkan, on Linux and Windows. It runs even on a GPU that measured slower. If the GPU fails partway, the CPU finishes the file, pktito-cli says so, and it ends 1.
-- **`--npu`**: a Mac's Neural Engine, or a Snapdragon PC's NPU on Windows on Arm.
+`-m` and `download` take a model's full name, including the version, so scripts keep using the same model across releases. Run `piquito-cli models` to list all models, see what's downloaded, and check which one is active.
 
-Each means that device or nothing: where it isn't there, pktito-cli says why and ends 1 rather than run somewhere else.
+| Name                         | In the app                                |
+| ---------------------------- | ----------------------------------------- |
+| `cohere-transcribe-2.0-nano` | Cohere nano                               |
+| `cohere-transcribe-2.0`      | Cohere 2B                                 |
+| `parakeet-ultra`             | Parakeet Ultra                            |
+| `parakeet-tdt-0.6b-v2`       | Parakeet v2                               |
+| `parakeet-tdt-0.6b-v3`       | Parakeet v3, replaced by Ultra in the app |
+| `nemotron-3-diarization`     | The speaker model, for `--speakers`       |
 
-On Linux and Windows the GPU is used by default where it measures faster for the model; the GPU's results are measured against the CPU's and differ by a handful of words in a long recording. `PKTITO_GPU=0` keeps every run off the GPU, for a computer whose Vulkan driver fails.
+An unknown name exits with code 2 and suggests a match: `-m nano` prints `no model nano; did you mean cohere-transcribe-2.0-nano?`.
 
-## Where transcripts go
+`download` saves into the app's models folder, and the app starts using the model if it doesn't have one yet. Because the app may update or remove its models, use `--to DIR` to keep an independent copy. On an Apple silicon Mac with macOS 15 or later, `download` fetches the Neural Engine edition, and `download --cpu` fetches the CPU file (see [Choosing a model](/guide/choosing-a-model)).
 
-- **One file, no `-o`**: the transcript goes to standard output.
-- **Several files, no `-o`**: each transcript is written beside its file, as `talk.txt` for `talk.mp4`.
-- **With `-o`**: to that file, or into that folder.
-
-Transcripts are never overwritten; a second `talk.txt` becomes `talk 2.txt`.
-
-`pktito-cli` uses the standard streams like this:
-
-- **stdin**: not used (`pktito-cli` only reads files)
-- **stdout**: single-file output
-- **stderr**: status messages
-
-## models
-
-```sh
-pktito-cli models
-```
-
-Lists each model, its size, and whether it is downloaded or in use.
-
-## download
-
-```sh
-pktito-cli download parakeet-tdt-0.6b-v2
-```
-
-Downloads a model for the app and `pktito-cli` both, taking the same names as `-m`. `--to DIR` downloads it into DIR instead, apart from the app's models, which the app may replace or delete. `pktito-cli download nemotron-3-diarization` downloads the speaker model that `--speakers` needs. Supports standard proxy servers (`HTTPS_PROXY`, `ALL_PROXY`, including SOCKS).
-
-On a Mac with Apple silicon it downloads the model's edition for the Neural Engine, two to five times as fast as the CPU; `download --cpu` gets the model file for the CPU instead. [Models](/docs/models#on-a-mac-the-neural-engine-edition) has both.
-
-The models folder is `models` in the app's data folder:
-
-| System  | Folder                                         |
+| System  | Models folder                                  |
 | ------- | ---------------------------------------------- |
-| macOS   | `~/Library/Application Support/net.pktito.app` |
-| Windows | `%APPDATA%\net.pktito.app`                     |
-| Linux   | `~/.local/share/net.pktito.app`                |
+| macOS   | `~/Library/Application Support/Piquito/models` |
+| Windows | `%APPDATA%\Piquito\models`                     |
+| Linux   | `~/.local/share/piquito/models`                |
 
-## JSON output
+## Output
 
-`--json` writes one object, `pktito/1`, the format pktito-c's `--json` and the apps' JSON write too. From a minute of two people talking, with `--speakers`, shortened:
+- **One file, no `-o`**: writes the transcript to stdout.
+- **Multiple files, no `-o`**: writes each transcript beside its source file (`talk.txt` for `talk.mp4`).
+- **With `-o`**: writes to that file or into that folder.
+
+Existing transcripts are never overwritten; a second `talk.txt` becomes `talk 2.txt`. Progress and errors go to stderr.
+
+## JSON
+
+`--json` writes one `piquito/1` object—the same JSON the apps save. Here is a shortened example from a minute of two people talking, with `--speakers`:
 
 ```json
 {
-  "format": "pktito/1",
-  "file": "conversation.wav",
+  "format": "piquito/1",
+  "engine": { "version": "1.0.0" },
+  "models": {
+    "recognizer": {
+      "name": "cohere-transcribe-2.0-nano",
+      "id": "3b579bc101d03c8e6a674bc18a17099e1e1c6f9163617eb626ec49a300e37b7a",
+      "family": "cohere-asr"
+    },
+    "diarizer": {
+      "name": "Nemotron-3-Diarization",
+      "id": "7c8bfa4864041b5bc689e23fd8278c3982d206ad3ab98c16c52d7e8654deec5e",
+      "family": "sortformer"
+    }
+  },
+  "file": "conv2.wav",
   "duration": 60,
-  "model": "parakeet-tdt-0.6b-v2",
+  "asked": {
+    "language": null,
+    "style": null,
+    "context": null,
+    "max_chunk": 30,
+    "retry": true,
+    "context_cut": false,
+    "fast": false
+  },
   "language": "en",
-  "diarizer": "Nemotron-3-Diarization",
+  "times": { "step": 0.01, "from": "recognizer" },
   "speakers": [
     { "id": 1, "name": "Speaker 1" },
     { "id": 2, "name": "Speaker 2" }
   ],
   "segments": [
     {
-      "start": 21.793,
-      "end": 24.513,
+      "start": 21.733,
+      "end": 22.793,
       "speaker": 1,
-      "text": "Stuff it into you, his belly counselled him.",
+      "text": "Stuff it into you.",
       "words": [
-        { "word": "Stuff", "start": 21.793, "end": 22.193 },
-        { "word": "it", "start": 22.193, "end": 22.353 }
+        { "word": "Stuff", "start": 21.733, "end": 22.173 },
+        { "word": "it", "start": 22.173, "end": 22.273 }
       ]
     }
   ],
   "captions": [
     {
-      "start": 21.793,
-      "end": 25.013,
+      "start": 21.733,
+      "end": 24.693,
       "speaker": 1,
-      "lines": ["Speaker 1: Stuff it into you,", "his belly counselled him."]
+      "lines": ["Speaker 1: Stuff it into you.", "His belly counseled him."]
     }
   ],
+  "marks": [],
   "chunks": [
-    { "start": 0.273, "end": 24.832, "gap": 0, "first_word": 0, "words": 54 }
+    {
+      "start": 0.273,
+      "end": 24.832,
+      "gap": 0,
+      "first_word": 0,
+      "words": 52,
+      "tokens": [
+        { "id": 1247, "piece": "▁He", "start": 0.523, "end": 0.663 },
+        { "id": 5400, "piece": "▁hop", "start": 0.663, "end": 0.833 }
+      ]
+    }
   ]
 }
 ```
 
-| Field                           | Meaning                                                                                                                                            |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `format`                        | `pktito/1`: this format, version 1.                                                                                                                |
-| `file`                          | The transcribed file's name, without its folder.                                                                                                   |
-| `duration`                      | The recording's length, in seconds.                                                                                                                |
-| `model`                         | The name of the model that made the transcript.                                                                                                    |
-| `language`                      | The language of the words: `en` for the English model, the multilingual model's best guess otherwise, `null` when there are too few words to tell. |
-| `diarizer`, `speakers`          | With `--speakers`: the model that told the voices apart, and each speaker as `id` and `name`, numbered from 1 in the order they first speak.       |
-| `segments`                      | The sentences, in order. With speakers, each is one speaker's.                                                                                     |
-| `segments[].start`, `.end`      | When the sentence starts and ends, in seconds.                                                                                                     |
-| `segments[].speaker`            | With speakers, whose sentence it is: an `id` in `speakers`.                                                                                        |
-| `segments[].text`               | The sentence, punctuated and cased.                                                                                                                |
-| `segments[].words`              | Its words, each with `word` (the word with its punctuation), `start` and `end` in seconds.                                                         |
-| `captions`                      | The subtitle track's cues, the ones `srt` and `vtt` write.                                                                                         |
-| `captions[].start`, `.end`      | When the cue is shown and hidden, in seconds.                                                                                                      |
-| `captions[].speaker`            | With speakers, whose cue it is.                                                                                                                    |
-| `captions[].lines`              | The cue's text, as its one or two lines.                                                                                                           |
-| `chunks`                        | The stretches the recording was transcribed in, at most 30 seconds each, cut at pauses. Only `pktito-cli` writes them; they show where a cut fell. |
-| `chunks[].start`, `.end`        | The stretch whose words are its own, in seconds.                                                                                                   |
-| `chunks[].gap`                  | The silence left out before the next stretch, in seconds; `null` for the last.                                                                     |
-| `chunks[].first_word`, `.words` | Its words: the first, counted from 0 across all the segments' words, and how many. A sentence that runs across a cut has words in two.             |
-| `chunks[].retried`              | How many of its stretches were heard again where the model wrote no words; left out when none were.                                                |
+Times are in seconds, to the millisecond. Without `--speakers`, `models.diarizer`, `speakers`, and `speaker` are omitted.
 
-Times are in seconds, to the millisecond. Without `--speakers` there is no `diarizer`, `speakers` or `speaker`.
-
-A voice heard too briefly to tell apart is **Other**: its sentences have `"speaker": 0`, and `speakers` ends with `{ "id": 0, "name": "Other", "other": true }`. It may be more than one person, so count people as the entries without `other`.
+- **`models`** names each model by its catalog name and its `id`, the SHA-256 of its weights; `asked` lists every option that shaped the transcript; `marks` lists the passages the app marks for a second look.
+- **`language`** is the language you asked for with the app's language menu, or else the one the transcript is guessed to be in (`null` if there are too few words to tell).
+- **`speakers`** are numbered from 1 in the order they first speak. Voices heard too briefly to separate are grouped into `{ "id": 0, "name": "Other", "other": true }`, which may include more than one person—count distinct speakers using entries without `other`.
+- **`captions`** are the cues written to `.srt` and `.vtt`.
+- **`chunks`** show where the recording was split at pauses into stretches of up to ~30 seconds. `first_word` indexes from 0 across all segments' words. The apps' JSON omits `chunks`.
 
 ## bench
 
 ```sh
-pktito-cli bench recordings/
+piquito-cli bench recordings/          # a file, or a folder of them
+piquito-cli bench -t 8 recordings/     # with a fixed thread count
 ```
 
-Times the transcription of each file, or of a folder's audio and video, and gives the total as times real time. Decoding the file isn't counted. It takes `-m`, `-t`, `-q`, `--cpu`, `--gpu`, `--npu` and `--json`. Its first lines name the backend the CPU picked, the compiler that built the engine, and on a Mac whether the Neural Engine ran it.
+Measures transcription speed as times real time, excluding audio decoding. Accepts `-m`, `-t`, `-q`, `--cpu`, `--gpu`, and `--npu`. Pass `--ref DIR` to compare each transcript against `DIR/NAME.txt` by word error rate and character edits. `--json` outputs machine-readable results with each transcript's SHA-256.
 
-`--ref DIR` compares each file's transcript with `DIR/NAME.txt`, NAME being the file's name without its extension: identical, or by its word error rate and its character edits.
-
-`--json` outputs the benchmark results as JSON on standard output, with each transcript's SHA-256, to redirect to a `.json` file. [AliceBench](/developers/benchmarks) is built on it.
-
-### Finding the fastest thread count
-
-By default pktito uses a thread for each core. On a chip with two kinds of core, such as Intel's performance and efficiency cores or an Arm chip's big and little ones, it also times the fast cores alone against all of them early in the first long recording, and keeps whichever was quicker. That choice is a quick guess. Hyperthreading, other work on the machine, or a close race can make it pick the slower one.
-
-If you will transcribe a lot on one machine, look up your CPU's architecture and try benchmarking with the thread count fixed at a few key values: the number of full cores (vs. threads), the number of fast cores (vs. efficiency cores), or the count of all cores (fast and slow).
-
-```sh
-pktito-cli bench recordings/         # the default
-pktito-cli bench -t 8 recordings/    # e.g. the fast cores
-pktito-cli bench -t 12 recordings/   # e.g. all cores
-```
+On chips with performance and efficiency cores, Piquito measures whether using only the fast cores is quicker. When the system is busy, that measurement can occasionally miss. If one machine will do heavy transcription, benchmark `-t` at both the fast-core count and total core count.
 
 ## Exit codes
 
-| Code | When                                                                                                                |
-| ---- | ------------------------------------------------------------------------------------------------------------------- |
-| 0    | Success; with no arguments, the usage.                                                                              |
-| 1    | A run failed: a file, a model or a device that isn't there, or a GPU that failed partway. Standard error says what. |
-| 2    | The command line can't be acted on, such as an option pktito-cli doesn't have.                                      |
+| Code | Meaning                                                                                       |
+| ---- | --------------------------------------------------------------------------------------------- |
+| 0    | Success, or no arguments (prints usage).                                                      |
+| 1    | A run failed: missing file, model, or device, or a mid-run GPU failure. Details go to stderr. |
+| 2    | Invalid command line, such as an unknown option or model name.                                |
 
-With several files, one failure doesn't stop the rest.
-
-While it transcribes or times files, pktito-cli keeps the computer from going to sleep on its own, and lets it sleep again when it's done. On Linux that's systemd's sleep lock, which a terminal on the desktop gets and a login over ssh doesn't.
+When processing multiple files, one failure doesn't stop the rest.
 
 ## In scripts
 
 ```sh
-# every recording in a folder, as subtitles beside each
-pktito-cli -q --srt recordings/*.mp4
-
-# into another folder, as JSON
-pktito-cli -q --json -o transcripts/ recordings/*.m4a
-
-# one file to a variable, stopping on failure
-text=$(pktito-cli -q interview.wav) || exit 1
+piquito-cli -q --json -o transcripts/ recordings/*.m4a
+text=$(piquito-cli -q interview.wav) || exit 1
 ```
 
-In PowerShell:
-
 ```powershell
-pktito-cli -q --srt (Get-ChildItem recordings\*.mp4).FullName
+piquito-cli -q --srt (Get-ChildItem recordings\*.mp4).FullName
 if ($LASTEXITCODE) { Write-Error "some files failed" }
 ```
 
+`piquito-cli` keeps the computer awake while working. On Linux this uses systemd's sleep lock, which works in desktop terminals but not over SSH.
+
 ## Environment variables
 
-A command-line option takes precedence over its variable (`-t` over `PKTITO_THREADS`).
+Command-line options override environment variables.
 
-| Variable                                             | Effect                                                                                                                                                                                                                                          |
-| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `PKTITO_THREADS`                                     | Threads to use, as `-t`. The app reads it too.                                                                                                                                                                                                  |
-| `PKTITO_DECODER`                                     | `ffmpeg` reads every file through ffmpeg; `os` uses the system's media support alone, never pktito's WAV and AIFF reader or ffmpeg. The app reads it too.                                                                                       |
-| `HTTPS_PROXY`, `HTTP_PROXY`, `ALL_PROXY`, `NO_PROXY` | The proxy for `download`, read as curl reads them, in either case. `ALL_PROXY` can be SOCKS.                                                                                                                                                    |
-| `PKTITO_MODEL_BASE`                                  | Where `download` gets models, in place of `https://models.pktito.net`: a mirror with the same layout.                                                                                                                                           |
-| `PKTITO_GPU`                                         | `0` keeps every model off the GPU, for a computer whose Vulkan driver fails; `--gpu` then stops and names it. It takes `0` and nothing else.                                                                                                    |
-| `PKTITO_KERNELS`                                     | Forces a compute backend (`ref`, `neon`, `neon-dp`, `neon-dp-a76`, `neon-i8mm`, `neon-sve`, `neon-sme`, `avx2`, `avx2-vnni`, `avx512-vnni`, `amx-int8`), for comparing them; the CPU picks one otherwise, and one the CPU can't run is refused. |
-| `PKTITO_GPU_CHECK`                                   | `1` runs the CPU's encoder beside the GPU's and says how far apart they are, on standard error.                                                                                                                                                 |
-| `PKTITO_GPU_PROFILE`                                 | `1` writes each encode's time on the GPU to standard error.                                                                                                                                                                                     |
+| Variable                                             | Effect                                                                                                         |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `PIQUITO_THREADS`                                    | Thread count, same as `-t`. Also read by the app.                                                              |
+| `PIQUITO_GPU`                                        | Set to `0` to keep models off the GPU (useful if a GPU driver misbehaves).                                     |
+| `PIQUITO_DECODER`                                    | `ffmpeg` decodes every file through `ffmpeg`; `os` uses only system media support. Also read by the app.       |
+| `HTTPS_PROXY`, `HTTP_PROXY`, `ALL_PROXY`, `NO_PROXY` | Proxy settings for `download`, matching `curl`. `ALL_PROXY` supports SOCKS.                                    |
+| `PIQUITO_MODEL_BASE`                                 | Custom mirror for `download`, matching the layout of `https://models.piquito.net`.                             |
+| `PIQUITO_KERNELS`                                    | Force a specific CPU backend for comparison. See [libpiquito](/developers/library#backends) for backend names. |

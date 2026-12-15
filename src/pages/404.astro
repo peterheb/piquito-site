@@ -1,12 +1,7 @@
 ---
-import Base from "../layouts/Base.astro";
-import Arrow from "../components/Arrow.astro";
+import Page from "../layouts/Page.astro";
+import Flight from "../components/Flight.astro";
 ---
-<Base title="Not found · pktito" description="Nothing lives at this address on pktito.net.">
-  <main class="wrap">
-    <section class="page-head">
-      <h1 class="display">Not found.</h1>
-      <p class="measure">Nothing lives at this address. <Arrow href="/">pktito.net</Arrow></p>
-    </section>
-  </main>
-</Base>
+<Page title="Not found · Piquito" description="Nothing lives at this address on piquito.net." heading="Not found." lede={`Nothing lives at this address. <a class="pk-link" href="/">piquito.net <span class="pk-arrow" aria-hidden="true">&rarr;</span></a>`}>
+  <Flight slot="aside" variant="away" class="flight-away" />
+</Page>
