@@ -61,3 +61,10 @@ npx wrangler@4 d1 execute pktito-stats --remote --command \
 ## Models and screenshots
 
 models.piquito.net and the screenshots are the app's: its README ("The model") says how the models are hosted and uploaded, and its `design/README.md` ("Imagery") how the screenshots are taken.
+
+## Contributing
+
+Much of Piquito's code is written with AI coding tools, but the product is
+designed and curated by people. We welcome careful contributions in the
+spirit of the product: please read the
+[contributor guidelines](CONTRIBUTING.md) first.
