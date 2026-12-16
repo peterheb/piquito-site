@@ -7,18 +7,18 @@ const { lede, html } = prepare(entry.rendered?.html ?? "");
 ---
 <Page title={entry.data.title} description={entry.data.description} heading={entry.data.title} lede={lede} current="about">
   <div class="mascot-stage" id="mascot-stage" slot="aside" hidden>
-    <canvas id="mascot" tabindex="0" role="img" aria-label="Piquito’s mascot, a budgie beside a speech bubble and a transcript. Drag it or use the arrow keys to turn it; click it or press Enter and it chirps."></canvas>
+    <canvas id="mascot" tabindex="0" role="img" aria-label="Piquito’s mascot, a budgie at its birdhouse in a garden. Click it or press Enter and it chirps. The arrow keys send it to another perch, and the birdhouse, the tree, the daisy and the sky each answer a click."></canvas>
   </div>
   <Fragment set:html={html} />
-  <script is:inline src="/mascot/mascot-model.js"></script>
   <script is:inline src="/mascot/mascot.js"></script>
   <script is:inline>
-    // the budgie, where WebGL 2 draws it, turned 25° toward the words beside
-    // it, near enough to facing us; nothing where it can't
+    // the app's About scene (its ui/mascot.js, the same file): the budgie's
+    // garden, in light or dark as the page is; nothing where a canvas can't
+    // draw
     {
       const stage = document.getElementById("mascot-stage");
       stage.hidden = false;
-      const m = window.drawMascot && drawMascot(stage, document.getElementById("mascot"), { yaw: -25 });
+      const m = window.drawMascot && drawMascot(stage, document.getElementById("mascot"));
       if (m) m.show();
       else stage.hidden = true;
     }
