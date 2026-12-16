@@ -640,24 +640,51 @@ h2.lead {
   font: 400 13px/1.4 var(--font-mono);
   color: var(--ink-muted);
 }
-/* About's budgie, where WebGL 2 draws it */
+/* About's garden (public/mascot/mascot.js, the app's About scene). The
+   canvas is the whole head band, and the stage, sitting on the band's
+   foot, only frames the birdhouse, the tree and the daisy in it: the
+   meadow, its hill and its grass run on to the band's edges, its wash is
+   the band's foot, and the sky and the bird keep to the stage. Taps only,
+   so a finger can still scroll the page from it. */
+.page-head:has(.mascot-stage) {
+  position: relative;
+}
+.page-head:has(.mascot-stage) > .wrap {
+  padding-bottom: 0;
+}
+.page-head:has(.mascot-stage) .stack {
+  position: relative;
+  z-index: 1;
+}
 .mascot-stage {
   aspect-ratio: 4 / 3;
   max-width: 420px;
   width: 100%;
   justify-self: end;
+  align-self: end;
 }
 .mascot-stage canvas {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   cursor: pointer;
-  touch-action: none;
+  touch-action: manipulation;
   outline: none;
 }
 .mascot-stage canvas:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: -6px;
+}
+/* Beside the garden, the meadow runs on under the words, and their padding
+   keeps them 53 px above its ground (mascot.js puts the ground 0.15 of the
+   stage's height, 47 px, above the stage's foot), 41 px above the top of
+   the meadow's swells under them. */
+@media (min-width: 901px) {
+  .page-head:has(.mascot-stage) .stack {
+    padding-bottom: 100px;
+  }
 }
 
 /* --------------------------------- the Guide's and Developers' pages -- */
