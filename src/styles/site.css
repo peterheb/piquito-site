@@ -651,6 +651,13 @@ h2.lead {
   display: block;
   width: 100%;
   height: 100%;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+.mascot-stage canvas:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -6px;
 }
 
 /* --------------------------------- the Guide's and Developers' pages -- */
