@@ -12,8 +12,8 @@
 // Elite). The Galaxy S25 through libpiquito 1.0.0's piquito-c over adb, the CLI
 // having no Android release, its first of two rounds; the iPhone and iPad
 // through the iOS app's bench (1.0.0's Debug build), the best of two; the
-// iPad has no 2B figure (its entry says why). Every CPU gave the same
-// transcript for each model.
+// iPad's 2B on 2026-12-15, after a restart (its entry says why). Every CPU
+// gave the same transcript for each model.
 
 export const BOOK_SECONDS = 10731.4;
 
@@ -144,13 +144,15 @@ export const MACHINES: Machine[] = [
     id: "ipad",
     name: "iPad Pro 11 (2021)",
     about: "8 cores, Apple M1",
-    // no 2B: on 2026-12-15 Core ML compiled its encoder for this iPad's CPU,
-    // not the Neural Engine, with 1.0.0's build and the 12-13 build that ran it
-    // at 21.2x alike, so the time it gave (7.8x) was Core ML's CPU, not 1.0.0's
+    // the 2B after the iPad restarted: before, Core ML had placed its encoder
+    // on the CPU (7.8x, with 1.0.0's build and the 12-13 build that had run it
+    // at 21.2x alike); after, the whole book ran on the Neural Engine twice,
+    // 22.7x and 21.5x (1.0.0, build 8)
     accel: {
       kind: "Neural Engine",
       path: "Neural Engine",
-      x: { nano: 303, ultra: 324 },
+      x: { nano: 303, "2b": 22.7, ultra: 324 },
+      seconds: { "2b": 472.2 },
     },
   },
   {
