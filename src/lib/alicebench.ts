@@ -3,7 +3,7 @@
 // page (a menu picks the model) and as a table a model in that page's Markdown.
 // × real time is the book's 10,731.4 s over the time taken.
 //
-// The figures are Piquito 1.0.0's, 2026-12-15: the released piquito-cli 1.0.0's
+// Most figures are Piquito 1.0.0's, 2026-12-15: the released piquito-cli 1.0.0's
 // `bench --json` through the page's script's steps (scripts/alicebench.sh and
 // .ps1 at v1.0.0) for each model and each path a machine has (--cpu, --gpu,
 // --npu), the model's own copy as the script downloads it, the model's load and
@@ -14,6 +14,12 @@
 // through the iOS app's bench (1.0.0's Debug build), the best of two; the
 // iPad's 2B on 2026-12-15, after a restart (its entry says why). Every CPU
 // gave the same transcript for each model.
+//
+// The GPUs' figures are Piquito 1.0.1's, 2026-12-17, by the same steps: the best
+// of three rounds, of two on the RTX 3060 Laptop. 1.0.1 was the first to pick
+// the Radeon 8060S and the Iris Xe over the CPU by itself. The CPUs beside them
+// keep 1.0.0's figures: one round of nano on each with 1.0.1 gave the same
+// transcripts, 3 to 5% slower.
 
 export const BOOK_SECONDS = 10731.4;
 
@@ -40,9 +46,6 @@ export type Machine = {
   cpu?: Run;
   accel?: Run & { kind: "GPU" | "Neural Engine" | "NPU" };
 };
-
-export const RELEASE = "1.0.0";
-export const WHEN = "December 2026";
 
 export const MACHINES: Machine[] = [
   {
@@ -72,7 +75,7 @@ export const MACHINES: Machine[] = [
     accel: {
       kind: "GPU",
       path: "CUDA, RTX 5090",
-      x: { nano: 2096, "2b": 1060, ultra: 2820 },
+      x: { nano: 2113, "2b": 1068, ultra: 2857 },
     },
   },
   {
@@ -87,7 +90,7 @@ export const MACHINES: Machine[] = [
     accel: {
       kind: "GPU",
       path: "CUDA, GB10",
-      x: { nano: 915, "2b": 397, ultra: 1112 },
+      x: { nano: 1007, "2b": 424, ultra: 1122 },
     },
   },
   {
@@ -112,7 +115,7 @@ export const MACHINES: Machine[] = [
     accel: {
       kind: "GPU",
       path: "CUDA, RTX 3060 Laptop",
-      x: { nano: 544, "2b": 181, ultra: 544 },
+      x: { nano: 545, "2b": 180, ultra: 559 },
     },
   },
   {
@@ -123,6 +126,11 @@ export const MACHINES: Machine[] = [
       path: "avx512-vnni",
       threads: 16,
       x: { nano: 396, "2b": 97.5, ultra: 293 },
+    },
+    accel: {
+      kind: "GPU",
+      path: "Vulkan, Radeon 8060S",
+      x: { nano: 752, "2b": 240, ultra: 677 },
     },
   },
   {
@@ -189,6 +197,11 @@ export const MACHINES: Machine[] = [
       threads: 4,
       x: { nano: 85.0, "2b": 18.5, ultra: 51.8 },
     },
+    accel: {
+      kind: "GPU",
+      path: "Vulkan, Iris Xe",
+      x: { nano: 161, "2b": 44.1, ultra: 91.8 },
+    },
   },
   {
     id: "pi5",
@@ -245,7 +258,7 @@ const esc = (s: string) =>
   );
 
 // 1× to 3,000× across the track, on a log scale: the fastest figure is the
-// RTX 5090's 2,820× with Ultra
+// RTX 5090's 2,857× with Ultra
 const MAX = 3000;
 const pos = (x: number) => ((Math.log10(x) / Math.log10(MAX)) * 100).toFixed(2);
 
