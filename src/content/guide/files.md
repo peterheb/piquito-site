@@ -10,11 +10,13 @@ Piquito reads WAV and AIFF natively. For everything else, it uses the media supp
 
 ## When a file won't open
 
-Install `ffmpeg`. Piquito detects it automatically and uses it for any format your system can't natively read.
+Install `ffmpeg`, a free converter. Piquito finds it automatically and uses it for any format your system can't read.
 
 - **Mac:** `brew install ffmpeg` (using [Homebrew](https://brew.sh))
 - **Windows:** `winget install Gyan.FFmpeg` in a terminal
 - **Linux:** already installed with Piquito
+
+On a Mac, this works in the version from piquito.net. The version from the Mac App Store can't use `ffmpeg` because, for security, Apple doesn't let store apps run other programs you've installed. There, convert the file to MP3 or MP4, then open that copy.
 
 Windows N editions need the **Media Feature Pack** (Settings → Optional features), or `ffmpeg`, for anything other than WAV and AIFF.
 
