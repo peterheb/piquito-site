@@ -12,8 +12,9 @@
 // Elite). The Galaxy S25 through libpiquito 1.0.0's piquito-c over adb, the CLI
 // having no Android release, its first of two rounds; the iPhone and iPad
 // through the iOS app's bench (1.0.0's Debug build), the best of two; the
-// iPad's 2B on 2026-12-15, after a restart (its entry says why). Every CPU
-// gave the same transcript for each model.
+// iPad's 2B on 2026-12-15, after a restart (its entry says why). The Core
+// i7-12800H's are 1.0.0's too, 2026-12-17. Every CPU gave the same transcript
+// for each model.
 //
 // The GPUs' figures are Piquito 1.0.1's, 2026-12-17, by the same steps: the best
 // of three rounds, of two on the RTX 3060 Laptop. 1.0.1 was the first to pick
@@ -112,6 +113,11 @@ export const MACHINES: Machine[] = [
     id: "rtx3060",
     name: "Windows laptop (2022)",
     about: "14 cores, Intel Core i7-12800H, RTX 3060 Laptop",
+    cpu: {
+      path: "avx2-vnni",
+      threads: 14,
+      x: { nano: 95.0, "2b": 21.9, ultra: 62.8 },
+    },
     accel: {
       kind: "GPU",
       path: "CUDA, RTX 3060 Laptop",
