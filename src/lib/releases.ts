@@ -8,6 +8,16 @@ export type Release = { version: string; date: string; notes: string[] };
 
 export const RELEASES: Release[] = [
   {
+    version: "1.0.1",
+    date: "December 16, 2026",
+    notes: [
+      "Adds Verbatim and Clean modes for Cohere models. Clean removes filler words and repetitions.",
+      "Faster on recent AMD Ryzen and Intel Iris Xe and Arc graphics, up to about 2× depending on the hardware.",
+      "Cohere Transcribe 2 (2B) now runs on the NPU of Snapdragon 8 Gen 2 phones and tablets.",
+      "Minor UI improvements and bug fixes.",
+    ],
+  },
+  {
     version: "1.0.0",
     date: "December 15, 2026",
     notes: [

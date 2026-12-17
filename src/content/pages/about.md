@@ -5,7 +5,7 @@ description: Piquito turns speech into text on your own computer or phone.
 
 Piquito turns speech into text on your own computer or phone. It includes apps for Mac, Windows, Linux, iPhone, iPad, and Android, powered by `libpiquito`—a C library that runs the same models on anything with a C compiler, down to a Raspberry Pi.
 
-Built by Peter Hebert and open source under the MIT license: [the app](https://github.com/peterheb/piquito), [the library](https://github.com/peterheb/libpiquito) and [the server](https://github.com/peterheb/piquito-server) are all on GitHub. Questions and bug reports are welcome [as GitHub issues](https://github.com/peterheb/piquito/issues).
+Piquito is open source under the MIT license: [the app](https://github.com/peterheb/piquito), [the library](https://github.com/peterheb/libpiquito) and [the server](https://github.com/peterheb/piquito-server) are all on GitHub. Questions and bug reports are welcome [as GitHub issues](https://github.com/peterheb/piquito/issues).
 
 ## Why it exists
 
