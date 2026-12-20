@@ -1,7 +1,7 @@
 ---
 // The site's footer: the wordmark and the license line (About's words),
 // then the Guide's pages, the Developers' and the rest of the site.
-import { GITHUB } from "../lib/site";
+import { DISCORD, GITHUB } from "../lib/site";
 import { pagesOf } from "../lib/prose";
 const columns = [
   ["Guide", (await pagesOf("guide")).map((p) => [`/guide/${p.id}`, p.data.title])],
@@ -14,6 +14,7 @@ const columns = [
       ["/about", "About"],
       ["/privacy", "Privacy"],
       [GITHUB, "GitHub"],
+      [DISCORD, "Discord"],
     ],
   ],
 ] as const;
