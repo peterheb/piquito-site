@@ -4,6 +4,7 @@
 export const GITHUB = "https://github.com/peterheb/piquito";
 export const LIBRARY = "https://github.com/peterheb/libpiquito";
 export const SERVER = "https://github.com/peterheb/piquito-server";
+export const DISCORD = "https://discord.gg/FuusfrrDSW";
 export const PLAY =
   "https://play.google.com/store/apps/details?id=net.pktito.app";
 export const APPSTORE = "https://apps.apple.com/app/id6829990587";

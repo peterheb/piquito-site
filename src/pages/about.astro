@@ -2,8 +2,11 @@
 import { getEntry } from "astro:content";
 import Page from "../layouts/Page.astro";
 import { prepare } from "../lib/prose";
+import { DISCORD } from "../lib/site";
 const entry = (await getEntry("pages", "about"))!;
-const { lede, html } = prepare(entry.rendered?.html ?? "");
+// the Discord link, written in about.md as [text](DISCORD), takes its
+// address from site.ts, as the footer's does: one place to change it
+const { lede, html } = prepare((entry.rendered?.html ?? "").replaceAll('href="DISCORD"', `href="${DISCORD}"`));
 ---
 <Page title={entry.data.title} description={entry.data.description} heading={entry.data.title} lede={lede} current="about">
   <div class="mascot-stage" id="mascot-stage" slot="aside" hidden>
