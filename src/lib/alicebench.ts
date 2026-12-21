@@ -30,7 +30,7 @@
 // ran libpiquito 1.1.0's piquito-c, its first of two rounds; the iPhone and
 // iPad ran the app's bench (1.1.0's Debug build), the best of two. Every CPU
 // gave the same transcript. On the Snapdragon X2 Elite the start-up probe
-// picked neon-i8mm for GigaAM, not the neon-sve its row names.
+// picked neon-i8mm for GigaAM, where it had picked neon-sve for the others.
 
 export const BOOK_SECONDS = 10731.4;
 
@@ -43,10 +43,12 @@ export const MODELS = [
 export type ModelId = (typeof MODELS)[number]["id"];
 
 // x: × real time by model; seconds: the whole book as timed, where x rounds
-// too far to give it back
+// too far to give it back; paths: the path of a model that ran on another one
+// than the row's
 type Figures = Partial<Record<ModelId, number>>;
 export type Run = {
   path: string;
+  paths?: Partial<Record<ModelId, string>>;
   threads?: number;
   x: Figures;
   seconds?: Figures;
@@ -156,6 +158,7 @@ export const MACHINES: Machine[] = [
     about: "12 cores, Snapdragon X2 Elite",
     cpu: {
       path: "neon-sve",
+      paths: { gigaam: "neon-i8mm" },
       threads: 12,
       x: { nano: 146, "2b": 34.5, ultra: 95.1, gigaam: 51.5 },
     },
@@ -232,6 +235,7 @@ export const MACHINES: Machine[] = [
   },
 ];
 
+const ranOn = (run: Run, model: ModelId) => run.paths?.[model] ?? run.path;
 const has = (m: Machine, model: ModelId) =>
   m.cpu?.x[model] !== undefined || m.accel?.x[model] !== undefined;
 const top = (m: Machine, model: ModelId) =>
@@ -306,7 +310,7 @@ function figure(model: ModelId, shown: boolean) {
     }
     if (cpu !== undefined)
       marks.push(
-        `<i class="ab-mk ab-cpu" style="left:${pos(cpu)}%" title="${esc(tip(`CPU (${m.cpu!.path}, ${m.cpu!.threads} threads)`, cpu))}"></i>`,
+        `<i class="ab-mk ab-cpu" style="left:${pos(cpu)}%" title="${esc(tip(`CPU (${ranOn(m.cpu!, model)}, ${m.cpu!.threads} threads)`, cpu))}"></i>`,
       );
     if (accel !== undefined)
       marks.push(
@@ -371,7 +375,9 @@ export function tableMarkdown() {
           m.accel?.seconds?.[model.id],
         ],
         [
-          m.cpu ? `CPU (${m.cpu.path}, ${m.cpu.threads} threads)` : "",
+          m.cpu
+            ? `CPU (${ranOn(m.cpu, model.id)}, ${m.cpu.threads} threads)`
+            : "",
           m.cpu?.x[model.id],
           m.cpu?.seconds?.[model.id],
         ],
