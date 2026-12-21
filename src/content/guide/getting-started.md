@@ -16,7 +16,7 @@ On first launch, Piquito starts with your system language. Choose **Change** to 
 
 Piquito recommends one speech model for your languages and hardware, and explains why. Choose **Download**. This also downloads the speaker models (109 MB) so Piquito can tell voices apart.
 
-![Piquito's setup on a Mac: Your languages: English, with Change; Recommended and All models; the recommended model, Cohere nano, 472 MB, which covers English and 13 more languages; and Download · 472 MB, plus the speaker models, 109 MB.](/shots/setup-light.webp)
+![Piquito's setup on a Mac: Your languages: English, with Change; Recommended and All models; the recommended model, Cohere Transcribe 2 Nano, 449 MB, which covers English and 13 more languages, with the reason, The fastest of the most accurate models; and Download · 449 MB, plus the speaker models, 109 MB.](/shots/setup-light.webp)
 
 Want to see the other options first? Switch to **All models**. If you already have a model file, choose **All models**, then **Open a model file…** to pick it.
 

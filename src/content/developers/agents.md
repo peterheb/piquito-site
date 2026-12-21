@@ -17,7 +17,9 @@ Windows, save it as piquito-cli.exe, and on macOS or Linux,
 chmod +x it. Then run
 `piquito-cli download cohere-transcribe-2.0-nano` once (479 MB;
 14 languages, English, Chinese, Japanese, Korean and Arabic among
-them; use parakeet-ultra for a European language it lacks) and
+them; use parakeet-ultra for a European language it lacks, or
+gigaam-multilingual-v2 for Russian, Romanian or a language of
+Central Asia or the Caucasus) and
 transcribe with `piquito-cli -q --json FILE`, reading the JSON
 from stdout.
 ```
@@ -47,7 +49,7 @@ Checksums are at `https://piquito.net/download/sha256sums`. Linux requires glibc
 
 ## Choosing a model
 
-Start with `cohere-transcribe-2.0-nano`. It covers 14 languages: English, Spanish, French, German, Italian, Portuguese, Dutch, Polish, Greek, Arabic, Chinese, Japanese, Korean, and Vietnamese. For European languages it doesn't cover (such as Swedish, Czech, or Russian), use `parakeet-ultra` (24 European languages). `cohere-transcribe-2.0` is more accurate than nano but slower. `parakeet-tdt-0.6b-v2` is English-only. See [Choosing a model](/guide/choosing-a-model) for the full breakdown.
+Start with `cohere-transcribe-2.0-nano`. It covers 14 languages: English, Spanish, French, German, Italian, Portuguese, Dutch, Polish, Greek, Arabic, Chinese, Japanese, Korean, and Vietnamese. For European languages it doesn't cover (such as Swedish, Czech, or Ukrainian), use `parakeet-ultra` (24 European languages). For Russian and Romanian, `gigaam-multilingual-v2` is more accurate, and it's the only model for Armenian, Azerbaijani, Bashkir, Belarusian, Georgian, Kazakh, Kyrgyz, Tajik, Tatar, Turkmen, and Uzbek. `cohere-transcribe-2.0` is more accurate than nano but slower. `parakeet-tdt-0.6b-v2` is English-only. See [Choosing a model](/guide/choosing-a-model) for the full breakdown.
 
 ## Machine-readable docs
 
