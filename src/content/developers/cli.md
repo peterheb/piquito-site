@@ -54,6 +54,7 @@ Every argument after `--` is treated as a file, even if it starts with `-`.
 | `cohere-transcribe-2.0-nano` | Cohere nano                               |
 | `cohere-transcribe-2.0`      | Cohere 2B                                 |
 | `parakeet-ultra`             | Parakeet Ultra                            |
+| `gigaam-multilingual-v2`     | GigaAM                                    |
 | `parakeet-tdt-0.6b-v2`       | Parakeet v2                               |
 | `parakeet-tdt-0.6b-v3`       | Parakeet v3, replaced by Ultra in the app |
 | `nemotron-3-diarization`     | The speaker model, for `--speakers`       |

@@ -8,7 +8,7 @@ AliceBench v1 gives a single number for how fast a machine transcribes with Piqu
 
 <div data-alicebench></div>
 
-Measurements taken in December 2026, over the whole book, the best of two or three runs, without the one-time model load. The GPU figures are from Piquito 1.0.1 and the rest from 1.0.0. NVIDIA GPUs run through CUDA, AMD and Intel GPUs through Vulkan, and the iPhone and iPad figures come from the app. Every CPU gave the same transcript, byte for byte, for each model.
+Measurements taken in December 2026, over the whole book, the best of two or three runs, without the one-time model load. GigaAM's figures are from Piquito 1.1.0, the other GPU figures from 1.0.1 and the rest from 1.0.0. NVIDIA GPUs run through CUDA, AMD and Intel GPUs through Vulkan, and the iPhone and iPad figures come from the app. Every CPU gave the same transcript, byte for byte, for each model.
 
 ## Run it on your machine
 

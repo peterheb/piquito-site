@@ -21,12 +21,12 @@ Piquito retries rough patches once on its own; a mark means the retry still miss
 ## Fixing a passage
 
 1. Choose **Try another model…** on the mark.
-2. Pick a model. Models are ranked by their dots for the transcript's language, and Piquito offers to download any you don't have yet.
+2. Pick a model. Models are listed with their accuracy and speed for the transcript's language, and Piquito offers to download any you don't have yet.
 3. Choose **Transcribe**.
 
 Only that passage changes. The previous version is saved under **Earlier versions**, so you can switch back anytime.
 
-![The Transcribe again dialog for the passage 6:53–7:03: Language English, This passage or Whole recording, Cohere nano and Cohere 2B with their dots, and Cancel and Transcribe.](/shots/again-light.webp)
+![The Transcribe again dialog for the passage 6:53–7:03: Language English, This passage or Whole recording, Cohere Transcribe 2 Nano and Cohere Transcribe 2 (2B) with their accuracy bars and speed bolts, and Cancel and Transcribe.](/shots/again-light.webp)
 
 ## Redoing the whole recording
 

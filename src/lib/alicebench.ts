@@ -1,6 +1,7 @@
 // AliceBench v1 as the site shows it: each machine's figures for the three
-// models 1.0 recommends, drawn as a chart a model on the developers' AliceBench
-// page (a menu picks the model) and as a table a model in that page's Markdown.
+// models 1.0 recommends and for GigaAM, drawn as a chart a model on the
+// developers' AliceBench page (a menu picks the model) and as a table a model
+// in that page's Markdown.
 // × real time is the book's 10,731.4 s over the time taken.
 //
 // Most figures are Piquito 1.0.0's, 2026-12-15: the released piquito-cli 1.0.0's
@@ -21,6 +22,15 @@
 // the Radeon 8060S and the Iris Xe over the CPU by itself. The CPUs beside them
 // keep 1.0.0's figures: one round of nano on each with 1.0.1 gave the same
 // transcripts, 3 to 5% slower.
+//
+// GigaAM's figures are Piquito 1.1.0's, 2026-12-21: the released
+// piquito-cli 1.1.0's `bench --json` by the same steps, the model's file the
+// catalog's (its SHA-256 checked), the best of three rounds (two on the
+// Cortex-A76, Intel Core i7-1185G7 and Snapdragon X2 Elite). The Galaxy S25
+// ran libpiquito 1.1.0's piquito-c, its first of two rounds; the iPhone and
+// iPad ran the app's bench (1.1.0's Debug build), the best of two. Every CPU
+// gave the same transcript. On the Snapdragon X2 Elite the start-up probe
+// picked neon-i8mm for GigaAM, where it had picked neon-sve for the others.
 
 export const BOOK_SECONDS = 10731.4;
 
@@ -28,14 +38,17 @@ export const MODELS = [
   { id: "nano", name: "Cohere nano", file: "cohere-transcribe-2.0-nano" },
   { id: "2b", name: "Cohere 2B", file: "cohere-transcribe-2.0" },
   { id: "ultra", name: "Parakeet Ultra", file: "parakeet-ultra" },
+  { id: "gigaam", name: "GigaAM", file: "gigaam-multilingual-v2" },
 ] as const;
 export type ModelId = (typeof MODELS)[number]["id"];
 
 // x: × real time by model; seconds: the whole book as timed, where x rounds
-// too far to give it back
+// too far to give it back; paths: the path of a model that ran on another one
+// than the row's
 type Figures = Partial<Record<ModelId, number>>;
 export type Run = {
   path: string;
+  paths?: Partial<Record<ModelId, string>>;
   threads?: number;
   x: Figures;
   seconds?: Figures;
@@ -56,12 +69,12 @@ export const MACHINES: Machine[] = [
     cpu: {
       path: "neon-sme",
       threads: 36,
-      x: { nano: 703, "2b": 197, ultra: 579 },
+      x: { nano: 703, "2b": 197, ultra: 579, gigaam: 336 },
     },
     accel: {
       kind: "Neural Engine",
       path: "Neural Engine",
-      x: { nano: 1255, "2b": 410, ultra: 918 },
+      x: { nano: 1255, "2b": 410, ultra: 918, gigaam: 354 },
     },
   },
   {
@@ -71,12 +84,12 @@ export const MACHINES: Machine[] = [
     cpu: {
       path: "avx512-vnni",
       threads: 16,
-      x: { nano: 428, "2b": 111, ultra: 381 },
+      x: { nano: 428, "2b": 111, ultra: 381, gigaam: 183 },
     },
     accel: {
       kind: "GPU",
       path: "CUDA, RTX 5090",
-      x: { nano: 2113, "2b": 1068, ultra: 2857 },
+      x: { nano: 2113, "2b": 1068, ultra: 2857, gigaam: 2281 },
     },
   },
   {
@@ -86,12 +99,12 @@ export const MACHINES: Machine[] = [
     cpu: {
       path: "neon-sve",
       threads: 20,
-      x: { nano: 286, "2b": 75.4, ultra: 219 },
+      x: { nano: 286, "2b": 75.4, ultra: 219, gigaam: 124 },
     },
     accel: {
       kind: "GPU",
       path: "CUDA, GB10",
-      x: { nano: 1007, "2b": 424, ultra: 1122 },
+      x: { nano: 1007, "2b": 424, ultra: 1122, gigaam: 645 },
     },
   },
   {
@@ -101,12 +114,12 @@ export const MACHINES: Machine[] = [
     cpu: {
       path: "neon-sme",
       threads: 12,
-      x: { nano: 346, "2b": 88.8, ultra: 246 },
+      x: { nano: 346, "2b": 88.8, ultra: 246, gigaam: 128 },
     },
     accel: {
       kind: "Neural Engine",
       path: "Neural Engine",
-      x: { nano: 697, "2b": 199, ultra: 477 },
+      x: { nano: 697, "2b": 199, ultra: 477, gigaam: 200 },
     },
   },
   {
@@ -116,12 +129,12 @@ export const MACHINES: Machine[] = [
     cpu: {
       path: "avx2-vnni",
       threads: 14,
-      x: { nano: 95.0, "2b": 21.9, ultra: 62.8 },
+      x: { nano: 95.0, "2b": 21.9, ultra: 62.8, gigaam: 32.6 },
     },
     accel: {
       kind: "GPU",
       path: "CUDA, RTX 3060 Laptop",
-      x: { nano: 545, "2b": 180, ultra: 559 },
+      x: { nano: 545, "2b": 180, ultra: 559, gigaam: 297 },
     },
   },
   {
@@ -131,12 +144,12 @@ export const MACHINES: Machine[] = [
     cpu: {
       path: "avx512-vnni",
       threads: 16,
-      x: { nano: 396, "2b": 97.5, ultra: 293 },
+      x: { nano: 396, "2b": 97.5, ultra: 293, gigaam: 145 },
     },
     accel: {
       kind: "GPU",
       path: "Vulkan, Radeon 8060S",
-      x: { nano: 752, "2b": 240, ultra: 677 },
+      x: { nano: 752, "2b": 240, ultra: 677, gigaam: 327 },
     },
   },
   {
@@ -145,13 +158,14 @@ export const MACHINES: Machine[] = [
     about: "12 cores, Snapdragon X2 Elite",
     cpu: {
       path: "neon-sve",
+      paths: { gigaam: "neon-i8mm" },
       threads: 12,
-      x: { nano: 146, "2b": 34.5, ultra: 95.1 },
+      x: { nano: 146, "2b": 34.5, ultra: 95.1, gigaam: 51.5 },
     },
     accel: {
       kind: "NPU",
       path: "NPU",
-      x: { nano: 403, "2b": 98.9, ultra: 319 },
+      x: { nano: 403, "2b": 98.9, ultra: 319, gigaam: 172 },
     },
   },
   {
@@ -165,7 +179,7 @@ export const MACHINES: Machine[] = [
     accel: {
       kind: "Neural Engine",
       path: "Neural Engine",
-      x: { nano: 303, "2b": 22.7, ultra: 324 },
+      x: { nano: 303, "2b": 22.7, ultra: 324, gigaam: 130 },
       seconds: { "2b": 472.2 },
     },
   },
@@ -176,7 +190,7 @@ export const MACHINES: Machine[] = [
     accel: {
       kind: "Neural Engine",
       path: "Neural Engine",
-      x: { nano: 228, "2b": 46.6, ultra: 228 },
+      x: { nano: 228, "2b": 46.6, ultra: 228, gigaam: 136 },
     },
   },
   {
@@ -186,12 +200,12 @@ export const MACHINES: Machine[] = [
     cpu: {
       path: "neon-i8mm",
       threads: 8,
-      x: { nano: 56.3, "2b": 11.4, ultra: 35.5 },
+      x: { nano: 56.3, "2b": 11.4, ultra: 35.5, gigaam: 19.5 },
     },
     accel: {
       kind: "NPU",
       path: "NPU",
-      x: { nano: 273, "2b": 54.4, ultra: 203 },
+      x: { nano: 273, "2b": 54.4, ultra: 203, gigaam: 128 },
     },
   },
   {
@@ -201,12 +215,12 @@ export const MACHINES: Machine[] = [
     cpu: {
       path: "avx512-vnni",
       threads: 4,
-      x: { nano: 85.0, "2b": 18.5, ultra: 51.8 },
+      x: { nano: 85.0, "2b": 18.5, ultra: 51.8, gigaam: 27.2 },
     },
     accel: {
       kind: "GPU",
       path: "Vulkan, Iris Xe",
-      x: { nano: 161, "2b": 44.1, ultra: 91.8 },
+      x: { nano: 161, "2b": 44.1, ultra: 91.8, gigaam: 47.6 },
     },
   },
   {
@@ -216,11 +230,12 @@ export const MACHINES: Machine[] = [
     cpu: {
       path: "neon-dp-a76",
       threads: 4,
-      x: { nano: 21.7, "2b": 5.3, ultra: 15.8 },
+      x: { nano: 21.7, "2b": 5.3, ultra: 15.8, gigaam: 8.4 },
     },
   },
 ];
 
+const ranOn = (run: Run, model: ModelId) => run.paths?.[model] ?? run.path;
 const has = (m: Machine, model: ModelId) =>
   m.cpu?.x[model] !== undefined || m.accel?.x[model] !== undefined;
 const top = (m: Machine, model: ModelId) =>
@@ -295,7 +310,7 @@ function figure(model: ModelId, shown: boolean) {
     }
     if (cpu !== undefined)
       marks.push(
-        `<i class="ab-mk ab-cpu" style="left:${pos(cpu)}%" title="${esc(tip(`CPU (${m.cpu!.path}, ${m.cpu!.threads} threads)`, cpu))}"></i>`,
+        `<i class="ab-mk ab-cpu" style="left:${pos(cpu)}%" title="${esc(tip(`CPU (${ranOn(m.cpu!, model)}, ${m.cpu!.threads} threads)`, cpu))}"></i>`,
       );
     if (accel !== undefined)
       marks.push(
@@ -360,7 +375,9 @@ export function tableMarkdown() {
           m.accel?.seconds?.[model.id],
         ],
         [
-          m.cpu ? `CPU (${m.cpu.path}, ${m.cpu.threads} threads)` : "",
+          m.cpu
+            ? `CPU (${ranOn(m.cpu, model.id)}, ${m.cpu.threads} threads)`
+            : "",
           m.cpu?.x[model.id],
           m.cpu?.seconds?.[model.id],
         ],

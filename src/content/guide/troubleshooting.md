@@ -8,16 +8,19 @@ Most error messages tell you what to do next. Here's what they mean and how to f
 
 ## Opening a file
 
-| Message                                           | Try this                                                                                 |
-| ------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| File not found                                    | The file moved after you added it. Add it again from its new location.                   |
-| Not audio or video                                | The file isn't a media recording, regardless of its extension.                           |
-| No audio track                                    | The video has no sound.                                                                  |
-| Can't read this file. Installing ffmpeg may help. | [Install ffmpeg](/guide/files#when-a-file-wont-open).                                    |
-| Can't read this file                              | The file may be damaged.                                                                 |
-| This Windows has no Media Foundation…             | On Windows N, install the Media Feature Pack (Settings → Optional features) or `ffmpeg`. |
-| Couldn't start ffmpeg                             | Check that `ffmpeg -version` works in a terminal, or reinstall `ffmpeg`.                 |
-| Can't convert this audio                          | Convert the file to WAV or MP3 and try again.                                            |
+| Message                               | Try this                                                                                                                                           |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| File not found                        | The file moved after you added it. Add it again from its new location.                                                                             |
+| Not audio or video                    | The file isn't a media recording, regardless of its extension.                                                                                     |
+| No audio track                        | The video has no sound.                                                                                                                            |
+| Install ffmpeg to open this file      | [Install ffmpeg](/guide/files#when-a-file-wont-open), then choose **Try again**.                                                                   |
+| macOS doesn't support …               | Convert the file to MP3 or MP4, then open that copy.                                                                                               |
+| Can't open this file                  | The file may be damaged. If it plays in other apps, install `ffmpeg`. On Windows N, install the Media Feature Pack (Settings → Optional features). |
+| ffmpeg couldn't convert this file     | The file may be damaged or incomplete.                                                                                                             |
+| Can't read this file                  | The file may be damaged.                                                                                                                           |
+| This Windows has no Media Foundation… | On Windows N, install the Media Feature Pack (Settings → Optional features) or `ffmpeg`.                                                           |
+| Couldn't start ffmpeg                 | Reinstall `ffmpeg`, then choose **Try again**.                                                                                                     |
+| Can't convert this audio              | Convert the file to WAV or MP3 and try again.                                                                                                      |
 
 ## Downloading a model
 
