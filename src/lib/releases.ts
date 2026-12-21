@@ -8,6 +8,17 @@ export type Release = { version: string; date: string; notes: string[] };
 
 export const RELEASES: Release[] = [
   {
+    version: "1.1.0",
+    date: "December 21, 2026",
+    notes: [
+      "More accurate Russian and Romanian with GigaAM Multilingual v2 by ai-sage, which also adds 11 languages: Kazakh, Uzbek, Kyrgyz, Belarusian, Bashkir, Georgian, Armenian, Azerbaijani, Tajik, Turkmen and Tatar.",
+      "The model list shows how accurate each model is in your languages and how fast it runs on your device, and says why the recommended model is the one.",
+      "Windows and Linux: laptops with Intel Arc 140V or 130V graphics transcribe on the GPU.",
+      "Better support for screen readers and the keyboard.",
+      "Minor UI improvements and bug fixes.",
+    ],
+  },
+  {
     version: "1.0.1",
     date: "December 16, 2026",
     notes: [
