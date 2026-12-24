@@ -1029,6 +1029,17 @@ h2.lead {
 .ab[hidden] {
   display: none;
 }
+/* which version each figure is from, under the charts, in the charts' own
+   small size: the script between them is what chartHtml ends with */
+.ab-charts + script + p + ul {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+.ab-charts + script + p + ul li {
+  line-height: 1.5;
+  margin-top: 2px;
+}
 .ab-pick {
   display: flex;
   align-items: center;

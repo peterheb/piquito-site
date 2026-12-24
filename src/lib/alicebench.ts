@@ -4,7 +4,7 @@
 // in that page's Markdown.
 // × real time is the book's 10,731.4 s over the time taken.
 //
-// Most figures are Piquito 1.0.0's, 2026-12-15: the released piquito-cli 1.0.0's
+// Most of the other machines' figures are Piquito 1.0.0's, 2026-12-15: the released piquito-cli 1.0.0's
 // `bench --json` through the page's script's steps (scripts/alicebench.sh and
 // .ps1 at v1.0.0) for each model and each path a machine has (--cpu, --gpu,
 // --npu), the model's own copy as the script downloads it, the model's load and
@@ -17,13 +17,13 @@
 // i7-12800H's are 1.0.0's too, 2026-12-17. Every CPU gave the same transcript
 // for each model.
 //
-// The GPUs' figures are Piquito 1.0.1's, 2026-12-17, by the same steps: the best
+// Their GPUs' figures are Piquito 1.0.1's, 2026-12-17, by the same steps: the best
 // of three rounds, of two on the RTX 3060 Laptop. 1.0.1 was the first to pick
 // the Radeon 8060S and the Iris Xe over the CPU by itself. The CPUs beside them
 // keep 1.0.0's figures: one round of nano on each with 1.0.1 gave the same
 // transcripts, 3 to 5% slower.
 //
-// GigaAM's figures are Piquito 1.1.0's, 2026-12-21: the released
+// Their GigaAM figures are Piquito 1.1.0's, 2026-12-21: the released
 // piquito-cli 1.1.0's `bench --json` by the same steps, the model's file the
 // catalog's (its SHA-256 checked), the best of three rounds (two on the
 // Cortex-A76, Intel Core i7-1185G7 and Snapdragon X2 Elite). The Galaxy S25
@@ -32,10 +32,14 @@
 // gave the same transcript. On the Snapdragon X2 Elite the start-up probe
 // picked neon-i8mm for GigaAM, where it had picked neon-sve for the others.
 //
-// The Mac Studio's GPU figures are Piquito 1.2.0's, 2026-12-24: piquito-cli
-// 1.2.0's `bench --json --gpu` by the same steps, the best of three rounds.
-// 1.2.0 is the first to run on a Mac's GPU, and picks it there by itself; its
-// Neural Engine's were nano 1255, 2B 410, Ultra 918 and GigaAM 354.
+// The Macs' figures are all Piquito 1.2.0's, 2026-12-24: the released
+// piquito-cli 1.2.0's `bench --json` by the same steps on every path (--cpu,
+// --npu, --gpu), the best of three rounds, each round's transcripts the same
+// bytes. 1.2.0 is the first to run on a Mac's GPU, through Metal, and only on
+// the M5 and M6 generations. On the M5 Ultra it picks the GPU by itself; its
+// Neural Engine's figures were nano 1228, 2B 409, Ultra 904 and GigaAM 352. On
+// the M6 the Neural Engine is the faster, and is what the app picks; its GPU's
+// were nano 645, 2B 208, Ultra 711 and GigaAM 330.
 
 export const BOOK_SECONDS = 10731.4;
 
@@ -74,12 +78,12 @@ export const MACHINES: Machine[] = [
     cpu: {
       path: "neon-sme",
       threads: 36,
-      x: { nano: 703, "2b": 197, ultra: 579, gigaam: 336 },
+      x: { nano: 794, "2b": 209, ultra: 577, gigaam: 334 },
     },
     accel: {
       kind: "GPU",
       path: "Metal, M5 Ultra",
-      x: { nano: 1472, "2b": 741, ultra: 2296, gigaam: 1463 },
+      x: { nano: 1464, "2b": 741, ultra: 2269, gigaam: 1456 },
     },
   },
   {
@@ -114,17 +118,32 @@ export const MACHINES: Machine[] = [
   },
   {
     id: "m4pro",
-    name: "Mac mini",
+    name: "Mac mini (2024)",
     about: "12 cores, Apple M4 Pro",
     cpu: {
       path: "neon-sme",
       threads: 12,
-      x: { nano: 346, "2b": 88.8, ultra: 246, gigaam: 128 },
+      x: { nano: 334, "2b": 90.8, ultra: 244, gigaam: 134 },
     },
     accel: {
       kind: "Neural Engine",
       path: "Neural Engine",
-      x: { nano: 697, "2b": 199, ultra: 477, gigaam: 200 },
+      x: { nano: 699, "2b": 199, ultra: 477, gigaam: 200 },
+    },
+  },
+  {
+    id: "m6",
+    name: "Mac mini (2026)",
+    about: "12 cores, Apple M6",
+    cpu: {
+      path: "neon-sme",
+      threads: 12,
+      x: { nano: 291, "2b": 58.8, ultra: 189, gigaam: 90.1 },
+    },
+    accel: {
+      kind: "Neural Engine",
+      path: "Neural Engine",
+      x: { nano: 794, "2b": 254, ultra: 765, gigaam: 387 },
     },
   },
   {
