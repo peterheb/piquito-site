@@ -31,6 +31,11 @@
 // iPad ran the app's bench (1.1.0's Debug build), the best of two. Every CPU
 // gave the same transcript. On the Snapdragon X2 Elite the start-up probe
 // picked neon-i8mm for GigaAM, where it had picked neon-sve for the others.
+//
+// The Mac Studio's GPU figures are Piquito 1.2.0's, 2026-12-24: piquito-cli
+// 1.2.0's `bench --json --gpu` by the same steps, the best of three rounds.
+// 1.2.0 is the first to run on a Mac's GPU, and picks it there by itself; its
+// Neural Engine's were nano 1255, 2B 410, Ultra 918 and GigaAM 354.
 
 export const BOOK_SECONDS = 10731.4;
 
@@ -72,9 +77,9 @@ export const MACHINES: Machine[] = [
       x: { nano: 703, "2b": 197, ultra: 579, gigaam: 336 },
     },
     accel: {
-      kind: "Neural Engine",
-      path: "Neural Engine",
-      x: { nano: 1255, "2b": 410, ultra: 918, gigaam: 354 },
+      kind: "GPU",
+      path: "Metal, M5 Ultra",
+      x: { nano: 1472, "2b": 741, ultra: 2296, gigaam: 1463 },
     },
   },
   {

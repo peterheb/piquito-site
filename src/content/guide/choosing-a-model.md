@@ -16,6 +16,7 @@ Open speech models improve quickly. New ones are added when they're clearly more
 | Cohere Transcribe 2 (2B)<br><small>Cohere, December 2026</small>             | ~2.2 GB  | Same 14; more accurate, slower             |
 | Parakeet Ultra<br><small>Moondream, from NVIDIA's v3, September 2026</small> | ~650 MB  | 24 European                                |
 | GigaAM Multilingual v2<br><small>ai-sage, November 2026</small>              | ~790 MB  | 20, including Russian, Kazakh and Georgian |
+| Haas-ja-v1.5<br><small>Third Intelligence, December 2026</small>             | ~630 MB  | Japanese                                   |
 | Parakeet v2<br><small>NVIDIA, May 2025</small>                               | ~620 MB  | English                                    |
 
 Download sizes vary slightly by device, because Piquito fetches the version built for your hardware; a Mac's are a little smaller than the sizes above, for example. Models use Piquito's own `.pkf` format, with an extra file built for Apple's Neural Engine or a Snapdragon NPU where your device has one.
@@ -24,9 +25,10 @@ Download sizes vary slightly by device, because Piquito fetches the version buil
 
 | Your language                                                                                                                         | Piquito recommends                                                                           |
 | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| English, French, German, Dutch, Italian, Spanish, Japanese, Korean, Vietnamese                                                        | **Cohere Transcribe 2 nano**                                                                 |
+| English, French, German, Dutch, Italian, Spanish, Korean, Vietnamese                                                                  | **Cohere Transcribe 2 nano**                                                                 |
 | Chinese, Greek, Polish, Arabic                                                                                                        | **Cohere Transcribe 2 (2B)** where it runs well; otherwise nano                              |
 | Portuguese                                                                                                                            | **Cohere Transcribe 2 (2B)** where it runs well; otherwise GigaAM, or nano on slower devices |
+| Japanese                                                                                                                              | **Haas-ja-v1.5** where it runs well; otherwise Cohere Transcribe 2 nano                      |
 | Russian, Romanian                                                                                                                     | **GigaAM Multilingual v2** where it runs well; otherwise Parakeet Ultra                      |
 | Bulgarian, Croatian, Czech, Danish, Estonian, Finnish, Hungarian, Latvian, Lithuanian, Maltese, Slovak, Slovenian, Swedish, Ukrainian | **Parakeet Ultra**                                                                           |
 | Armenian, Azerbaijani, Bashkir, Belarusian, Georgian, Kazakh, Kyrgyz, Tajik, Tatar, Turkmen, Uzbek                                    | **GigaAM Multilingual v2**, the only model for these languages                               |
@@ -42,7 +44,17 @@ If no model runs that fast on your device, it picks the fastest.
 
 The first time it starts, Piquito runs a short test to estimate how fast each model will be on your processor and graphics card. For Apple's Neural Engine and Snapdragon NPUs, it uses speeds we measured on devices that have them.
 
+If you speak Japanese and another language, Piquito recommends two models, one of them Haas, and downloads both together.
+
 Accuracy comes from an internal set of everyday recordings in each language. Every voice, accent, and microphone is different, so treat the recommendation as a starting point rather than a rule. It's a good idea to try other models on your own recordings to see which works best.
+
+## Automatic
+
+With Haas and a general model both on your device, the model menu starts with **Automatic**. Piquito listens to the start of each recording, uses Haas when it's Japanese, and uses the other model for everything else.
+
+![The model menu on a Mac, under Cohere nano + Haas: Automatic, Chosen by language, checked; Cohere Transcribe 2 Nano; Haas-ja-v1.5, Japanese only; and Manage models….](/shots/automatic-light.webp)
+
+To use one model for every recording, choose it in the menu instead.
 
 ## Reading the ratings
 
@@ -88,7 +100,7 @@ You don't have to download models through Piquito. To use a `.pkf` file you alre
 
 ## Languages
 
-Find your language to see which models transcribe it. Cohere Transcribe 2 nano and 2B cover the same languages. Parakeet v2 isn't in the table because it transcribes English only.
+Find your language to see which models transcribe it. Cohere Transcribe 2 nano and 2B cover the same languages. Two models aren't in the table because they transcribe one language each: Haas (Japanese) and Parakeet v2 (English).
 
 | Language    | Cohere<br>Transcribe 2 | Parakeet<br>Ultra | GigaAM |
 | ----------- | :--------------------: | :---------------: | :----: |
