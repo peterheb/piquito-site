@@ -30,14 +30,14 @@ Only that passage changes. The previous version is saved under **Earlier version
 
 ## Redoing the whole recording
 
-Choose **Transcribe again…** at the top of a transcript to redo the entire file. This is the right move when:
+To redo the entire file, open the menu by the recording's name, which shows its language (**English**, for example), and choose **Transcribe again…**. This is the right move when:
 
 - Piquito guessed the wrong language,
 - you want a larger model for the whole recording, or
 - there are marks throughout the transcript.
 
-You can also change the language here.
+You can also change the language before you start.
 
 ## Earlier versions
 
-Every time you transcribe again, Piquito keeps the version you had before. Open **Earlier versions** to compare or restore a previous take.
+Every time you transcribe again, Piquito keeps the version you had before. The same menu lists them all, with the model and the time of each, and choosing one shows it.

@@ -26,20 +26,20 @@ For a server or sandbox, download it standalone from [For AI agents](/developers
 
 ## Options
 
-| Option                                      | Effect                                                                                                                |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `-m`, `--model MODEL`                       | A model's full name, or the path to a `.pkf` file. Default: the app's active model.                                   |
-| `--txt`, `--md`, `--srt`, `--vtt`, `--json` | Output format. Default: `txt`.                                                                                        |
-| `--times`                                   | Include each sentence's start time in `txt` and `md`.                                                                 |
-| `--speakers`                                | Label each speaker's turns (`Speaker 1`, etc.). Requires `download nemotron-3-diarization`.                           |
-| `--diarizer FILE`                           | Use a specific speaker model `.pkf` instead of the downloaded one. Enables `--speakers`.                              |
-| `-o`, `--output PATH`                       | For one file, the output file path. For multiple files, or a path that is a folder or ends in `/`, the output folder. |
-| `-t`, `--threads N`                         | Thread count. Default: one per core.                                                                                  |
-| `--cpu`                                     | Run on the CPU. Produces byte-identical transcripts across every machine.                                             |
-| `--gpu`                                     | Run on a GPU (Linux or Windows): CUDA on NVIDIA RTX 30 series or newer, Vulkan on any other.                          |
-| `--npu`                                     | Run on a Mac's Neural Engine, or a Snapdragon PC's NPU on Windows on Arm.                                             |
-| `-q`, `--quiet`                             | Suppress progress output.                                                                                             |
-| `-h`, `--help`, `--version`                 | Show usage or version.                                                                                                |
+| Option                                      | Effect                                                                                                                     |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `-m`, `--model MODEL`                       | A model's full name, or the path to a `.pkf` file. Default: the app's active model.                                        |
+| `--txt`, `--md`, `--srt`, `--vtt`, `--json` | Output format. Default: `txt`.                                                                                             |
+| `--times`                                   | Include each sentence's start time in `txt` and `md`.                                                                      |
+| `--speakers`                                | Label each speaker's turns (`Speaker 1`, etc.). Requires `download nemotron-3-diarization`.                                |
+| `--diarizer FILE`                           | Use a specific speaker model `.pkf` instead of the downloaded one. Enables `--speakers`.                                   |
+| `-o`, `--output PATH`                       | For one file, the output file path. For multiple files, or a path that is a folder or ends in `/`, the output folder.      |
+| `-t`, `--threads N`                         | Thread count. Default: one per core.                                                                                       |
+| `--cpu`                                     | Run on the CPU. Produces byte-identical transcripts across every machine.                                                  |
+| `--gpu`                                     | Run on a GPU: CUDA on NVIDIA RTX 30 series or newer, Metal on Macs with M5 chips or newer (macOS 26), Vulkan on any other. |
+| `--npu`                                     | Run on a Mac's Neural Engine, or a Snapdragon PC's NPU on Windows on Arm.                                                  |
+| `-q`, `--quiet`                             | Suppress progress output.                                                                                                  |
+| `-h`, `--help`, `--version`                 | Show usage or version.                                                                                                     |
 
 Every argument after `--` is treated as a file, even if it starts with `-`.
 
@@ -55,13 +55,14 @@ Every argument after `--` is treated as a file, even if it starts with `-`.
 | `cohere-transcribe-2.0`      | Cohere 2B                                 |
 | `parakeet-ultra`             | Parakeet Ultra                            |
 | `gigaam-multilingual-v2`     | GigaAM                                    |
+| `haas-ja-v1.5`               | Haas, for Japanese                        |
 | `parakeet-tdt-0.6b-v2`       | Parakeet v2                               |
 | `parakeet-tdt-0.6b-v3`       | Parakeet v3, replaced by Ultra in the app |
 | `nemotron-3-diarization`     | The speaker model, for `--speakers`       |
 
 An unknown name exits with code 2 and suggests a match: `-m nano` prints `no model nano; did you mean cohere-transcribe-2.0-nano?`.
 
-`download` saves into the app's models folder, and the app starts using the model if it doesn't have one yet. Because the app may update or remove its models, use `--to DIR` to keep an independent copy. On an Apple silicon Mac with macOS 15 or later, `download` fetches the Neural Engine edition, and `download --cpu` fetches the CPU file (see [Choosing a model](/guide/choosing-a-model)).
+`download` saves into the app's models folder, and the app starts using the model if it doesn't have one yet. Because the app may update or remove its models, use `--to DIR` to keep an independent copy. On an Apple silicon Mac with macOS 15 or later, `download` fetches the Neural Engine edition (or, on an M5 Ultra, the GPU's), and `download --cpu` fetches the CPU file (see [Choosing a model](/guide/choosing-a-model)).
 
 | System  | Models folder                                  |
 | ------- | ---------------------------------------------- |

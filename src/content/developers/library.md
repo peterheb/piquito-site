@@ -66,7 +66,7 @@ Each build compiles every backend for its CPU family and selects the fastest one
 | `avx2`        | Haswell and later                                          |
 | `ref`         | Scalar C, works anywhere (`make BACKEND=ref`)              |
 
-On Linux and Windows, the encoder also runs on a GPU when faster—using CUDA on NVIDIA RTX 30 series and newer, or Vulkan on other GPUs. Drivers are loaded at runtime, so building requires no GPU toolkit. Apple's Neural Engine and Qualcomm's NPUs are supported in builds that enable them. Every accelerator backend is tested against the CPU reference.
+On Linux and Windows, the encoder also runs on a GPU when faster—using CUDA on NVIDIA RTX 30 series and newer, or Vulkan on other GPUs. Drivers are loaded at runtime, so building requires no GPU toolkit. On a Mac with an M5 or newer and macOS 26, it can use the GPU through Metal. Apple's Neural Engine and Qualcomm's NPUs are supported in builds that enable them. Every accelerator backend is tested against the CPU reference.
 
 ## Accuracy
 
