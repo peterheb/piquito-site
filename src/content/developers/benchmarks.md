@@ -16,6 +16,7 @@ Measured in December 2026 over the whole book, the best of two or three runs, wi
 - Everything else: 1.0.0
 - GPUs run through CUDA (NVIDIA), Metal (Apple) or Vulkan (AMD and Intel)
 - iPhone and iPad figures come from the app
+- Haas, which only transcribes Japanese, runs at about Parakeet Ultra's speed
 
 ## Run it on your machine
 
