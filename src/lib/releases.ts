@@ -9,7 +9,7 @@ export type Release = { version: string; date: string; notes: string[] };
 export const RELEASES: Release[] = [
   {
     version: "1.2.0",
-    date: "December 2026",
+    date: "December 24, 2026",
     notes: [
       "The app is now in Japanese too.",
       "More accurate Japanese with Haas-ja-v1.5 by Third Intelligence. If you also record in other languages, Piquito uses it beside another model and chooses one for each recording.",
